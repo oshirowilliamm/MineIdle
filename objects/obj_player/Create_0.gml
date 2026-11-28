@@ -91,8 +91,6 @@ controla_player = function()
     ajusta_direcao();
 }
 
-
-
 //auxilio pro estado
 define_sprite = function(_spr_front, _spr_side, _spr_back)
 {
@@ -140,8 +138,6 @@ define_sprite = function(_spr_front, _spr_side, _spr_back)
         sprite_index = _sprite;
     }
 }
-
-
 
 //metodos de mineração
 usa_equipamento = function()
@@ -209,8 +205,6 @@ fim_animacao_minerar = function()
         }
     }
 }
-
-
 
 //metodos de estado
 estado_parado = function()
@@ -312,11 +306,9 @@ estado_desativado = function()
     vspd = 0; 
 }
 
-
-
 #region Outros Métodos
     
-    //metodos de stamina
+    //stamina
     efeito_stamina = function()
     {
         //se estiver fora da mina, recarrega a stamina
@@ -327,9 +319,15 @@ estado_desativado = function()
         //se estiver na mina
         else
         {
+            //perdendo stamina aos poucos
+            if (!global.transicao)
+            {
+                global.dados.stamina_atual -= 1 / FPS;
+            }
+            
+            //se acabar, vai pro estado de desmaio
             if (estado != estado_desmaio)
             {
-                //se acabar, vai pro estado de desmaio
                 if (global.dados.stamina_atual <= 0)
                 {
                     estado = estado_desmaio;
@@ -345,17 +343,7 @@ estado_desativado = function()
         }
     }
     
-    
-    
-    //metodos de mochila
-    mochila_cheia = function()
-    {
-        if (global.mochila.peso_atual >= upgrade_valor("equip_mochila"))
-        {
-            estado = estado_desmaio;
-        }
-    }
-    
+    //mochila
     descarrega_mochila = function()
     {
         if (room != rm_vila) return;
@@ -381,8 +369,6 @@ estado_desativado = function()
         global.mochila.itens = {};
         global.mochila.peso_atual = 0;
     }
-    
-    
     
     //metodos de room e posição
     player_spawn_posicao = function()
@@ -514,13 +500,10 @@ estado_desativado = function()
         }
     }
     
-    
-    
     //metodo com os metodos 
     outras_funcoes = function()
     {
         efeito_stamina();
-        mochila_cheia();
         consulta_transicao();
         em_room_loja();
         ajusta_depth();

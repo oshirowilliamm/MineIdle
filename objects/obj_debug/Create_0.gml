@@ -54,7 +54,6 @@ depth = -99999;
     //guardando o estado anterior pra só agir quando mudar
     noclip_anterior     = false;
     mochila_anterior    = false;
-    mochila_max_salvo   = 0;
 
     //picareta
     nivel_picareta_dbg      = global.nivel_picareta;
@@ -342,6 +341,21 @@ depth = -99999;
         if (!noclip) log_debug("Teleportado. Se ficou preso na parede, liga o noclip (F5).");
     }
 
+    //soma o peso dos itens que estão na mochila
+    recalcula_peso = function()
+    {
+        var _chaves = struct_get_names(global.mochila.itens);
+        var _peso = 0;
+
+        for (var i = 0; i < array_length(_chaves); i++)
+        {
+            var _item = _chaves[i];
+            _peso += global.mochila.itens[$ _item] * global.minerios[$ _item].peso;
+        }
+
+        global.mochila.peso_atual = _peso;
+    }
+
     aplica_cheats = function()
     {
         //noclip (aplica todo frame porque o player refaz as colisões ao trocar de sala)
@@ -353,20 +367,11 @@ depth = -99999;
         noclip_anterior = noclip;
 
         //stamina infinita
-        if (stamina_infinita) global.dados.stamina_atual = global.dados.stamina_max;
+        if (stamina_infinita) global.dados.stamina_atual = upgrade_valor("status_stamina");
 
-        //mochila infinita (força todo frame; ao desligar, recalcula pelo upgrade)
-        if (mochila_infinita && !mochila_anterior) mochila_max_salvo = global.mochila.max_peso;
-        if (mochila_infinita)
-        {
-            global.mochila.max_peso = 999999;
-        }
-        else if (mochila_anterior)
-        {
-            var _up = global.upgrades[$ "equip_mochila"];
-            if (_up != undefined && _up.level_atual > 0) _up.aplica_efeito();
-            else global.mochila.max_peso = mochila_max_salvo;
-        }
+        //mochila infinita (zera o peso todo frame; ao desligar, soma os itens de novo)
+        if (mochila_infinita) global.mochila.peso_atual = 0;
+        else if (mochila_anterior) recalcula_peso();
         mochila_anterior = mochila_infinita;
 
         //escuridão
@@ -454,7 +459,7 @@ depth = -99999;
     {
         var _pedra = global.pedra_atual;
         var _peso  = global.minerios[$ _pedra].peso;
-        var _qtd   = floor((global.mochila.max_peso - global.mochila.peso_atual) / _peso);
+        var _qtd   = floor((upgrade_valor("equip_mochila") - global.mochila.peso_atual) / _peso);
         if (_qtd <= 0) return;
 
         global.mochila.itens[$ _pedra] = (global.mochila.itens[$ _pedra] ?? 0) + _qtd;
@@ -476,7 +481,6 @@ depth = -99999;
         {
             var _up = global.upgrades[$ _chaves[i]];
             _up.level_atual = _maximo ? _up.level_max : 0;
-            _up.aplica_efeito();
         }
     }
 
@@ -607,11 +611,6 @@ depth = -99999;
         dbg_checkbox(ref_create(id, "noclip"), "Noclip (F5)");
         dbg_checkbox(ref_create(id, "stamina_infinita"), "Stamina infinita (F6)");
         dbg_checkbox(ref_create(id, "mochila_infinita"), "Mochila infinita");
-        dbg_slider(ref_create(global.dados, "speed_player"), 1, 10, "Velocidade", .5);
-        dbg_slider(ref_create(global.dados, "alcance_lanterna"), .1, 5, "Lanterna", .1);
-        dbg_slider(ref_create(global.dados, "chance_critico"), 0, 100, "Chance crítico %", 1);
-        dbg_slider(ref_create(global.dados, "chance_drop"), 0, 100, "Chance drop duplo %", 1);
-        dbg_slider(ref_create(global.dados, "ima_drop"), 0, 300, "Ímã dos drops", 5);
 
         dbg_section("Picareta", false);
         dbg_slider_int(ref_create(id, "nivel_picareta_dbg"), 0, array_length(global.tipos_picareta) - 1, "Tipo");
@@ -641,6 +640,16 @@ depth = -99999;
         dbg_same_line();
         dbg_button("Resetar todos", reseta_upgrades);
         dbg_button("Desbloquear lojas", desbloqueia_lojas);
+
+        //um slider de level pra cada upgrade
+        var _chaves = struct_get_names(global.upgrades);
+        array_sort(_chaves, true);
+
+        for (var u = 0; u < array_length(_chaves); u++)
+        {
+            var _up = global.upgrades[$ _chaves[u]];
+            dbg_slider_int(ref_create(_up, "level_atual"), 0, _up.level_max, _up.nome);
+        }
 
         dbg_section("Salas", false);
         for (var i = 0; i < array_length(salas_debug); i++)
@@ -976,8 +985,8 @@ depth = -99999;
 
         var _txt = string("{0}\nx {1}  y {2}\ndepth {3}\nstamina {4}/{5}\nmochila {6}/{7}",
             nome_estado(_p), round(_p.x), round(_p.y), _p.depth,
-            round(global.dados.stamina_atual), global.dados.stamina_max,
-            global.mochila.peso_atual, global.mochila.max_peso);
+            round(global.dados.stamina_atual), upgrade_valor("status_stamina"),
+            global.mochila.peso_atual, upgrade_valor("equip_mochila"));
 
         caixa_texto(_gx + 40, _gy - 120, _txt, c_white, .5);
     }
@@ -1015,9 +1024,9 @@ depth = -99999;
         var _linha = floor((_b.y - Y_INICIAL) / BLOCO_HEIGHT);
         var _regen = (_b.vida < _b.max_vida) ? string_format(_b.timer / game_get_speed(gamespeed_fps), 1, 1) + "s" : "-";
 
-        var _txt = string("{0} ({1})\nvida {2}/{3}\nregenera em {4}\nstamina por golpe {5}\ncoluna {6}  linha {7}\ndepth {8}",
+        var _txt = string("{0} ({1})\nvida {2}/{3}\nregenera em {4}\ncoluna {5}  linha {6}\ndepth {7}",
             _b.dados.nome, _b.tipo_bloco, _b.vida, _b.max_vida, _regen,
-            _b.custo_stamina, _col, _linha, _b.depth);
+            _col, _linha, _b.depth);
 
         var _mx = device_mouse_x_to_gui(0) + 30;
         var _my = device_mouse_y_to_gui(0) + 30;

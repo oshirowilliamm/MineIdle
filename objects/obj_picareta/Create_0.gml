@@ -156,9 +156,8 @@ aplica_golpe = function()
                 toca_som(snd_critico, .1);
             }
             
-            //aplicando dano e tirando stamina
+            //aplicando dano
             bloco.recebe_dano(_dano, _critico);
-            global.dados.stamina_atual -= bloco.custo_stamina;
             
             //efeito de numero
             efeito_numero(_dano, _critico);

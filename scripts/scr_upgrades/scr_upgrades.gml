@@ -36,7 +36,7 @@ global.upgrades =
         custo_base:     20,
         level_max:      1,
         aumento_custo:  1.5,
-        valor_base:     100,
+        valor_base:     50,
         incremento:     50
     }),
     
@@ -121,19 +121,6 @@ global.upgrades =
         aumento_custo:  1.5,
         valor_base:     0,
         incremento:     5,
-        sufixo:         "%"
-    }),
-    
-    acao_custo_stamina: new cria_upgrade(
-    {
-        nome:           "Sapo Bruto!",
-        descricao:      "Minérios consomem menos estamina.",
-        sprite:         12,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
-        valor_base:     0,
-        incremento:     10,
         sufixo:         "%"
     }),
     

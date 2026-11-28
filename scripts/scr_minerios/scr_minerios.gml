@@ -14,21 +14,14 @@ function Minerio(_nome, _sprite, _cor, _valor, _peso = 1) constructor
 }
 
 //minerio bruto
-function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina, _tempo = 0)
+function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _tempo = 0)
 : Minerio(_nome, _sprite, _cor, _valor, _peso) constructor
 {
     vida = _vida;
-    stamina = _stamina;
     
     static get_valor = function()
     {
         return valor * (1 + upgrade_valor("venda_valor_bruto") / 100);
-    }
-    
-    static get_stamina = function()
-    {
-        var _valor = stamina - (stamina * (upgrade_valor("acao_custo_stamina") / 100));
-        return max(1, _valor);
     }
     
     if (_tempo > 0)
@@ -38,8 +31,8 @@ function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina, _tem
 }
 
 //bloco de pedra
-function Pedra(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina) 
-: MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina) constructor
+function Pedra(_nome, _sprite, _cor, _valor, _peso, _vida) 
+: MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida) constructor
 {
     static get_valor = function()
     {
@@ -68,11 +61,11 @@ global.minerios =
         
         //brutos
         //nome, index da sprite, cor, valor, peso, vida, stamina perdida, tempo pra refinação
-        b1_pedra:    new Pedra("Stone", 0, cor_b1_pedra, 1, 1,  10, 2),
-        b1_rocha1:   new MinerioBruto("Ametilita", 1, cor_b1_rocha1,   10, 4,  25, 3,   3),
-        b1_rocha2:   new MinerioBruto("Malacuru",  2, cor_b1_rocha2,   40, 6,  60, 5,   6),
-        b1_cristal1: new MinerioBruto("Pererita",  3, cor_b1_cristal1, 150, 8,  120, 8,  12), 
-        b1_cristal2: new MinerioBruto("Diarã",     4, cor_b1_cristal2, 600, 10, 300, 12, 24),
+        b1_pedra:    new Pedra("Stone", 0, cor_b1_pedra, 1, 1,  10),
+        b1_rocha1:   new MinerioBruto("Ametilita", 1, cor_b1_rocha1,   10, 4,  25,   3),
+        b1_rocha2:   new MinerioBruto("Malacuru",  2, cor_b1_rocha2,   40, 6,  60,   6),
+        b1_cristal1: new MinerioBruto("Pererita",  3, cor_b1_cristal1, 150, 8,  120, 12), 
+        b1_cristal2: new MinerioBruto("Diarã",     4, cor_b1_cristal2, 600, 10, 300, 24),
         
         //puros
         //nome, index da sprite, cor, valor, peso, tempo pra refinação

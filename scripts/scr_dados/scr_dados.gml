@@ -4,7 +4,7 @@ global.dados =
     moeda: 0,
     
     //stamina
-    stamina_atual: 100,
+    stamina_atual: 50,
 }
 
 global.surf_minerio = -1;
