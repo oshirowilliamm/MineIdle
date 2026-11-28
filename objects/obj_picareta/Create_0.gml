@@ -149,7 +149,7 @@ aplica_golpe = function()
             var _critico = false;
             
             //calculando o dano critico se tiver
-            if (random(100) < global.dados.chance_critico)
+            if (random(100) < upgrade_valor("acao_chance_critico"))
             {
                 _dano += global.picareta.dano * 2;
                 _critico = true;

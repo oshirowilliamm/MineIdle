@@ -56,8 +56,9 @@ aplica_velocidade = function()
         var _dir = point_direction(0, 0, _xaxis, _yaxis);
         
         //aplicando as velocidades
-        hspd = lengthdir_x(global.dados.speed_player, _dir);
-        vspd = lengthdir_y(global.dados.speed_player, _dir);
+        var _spd = upgrade_valor("status_velocidade") * 2 / 100;
+        hspd = lengthdir_x(_spd, _dir);
+        vspd = lengthdir_y(_spd, _dir);
     }
     //se ta parado, fica parado
     else
@@ -321,7 +322,7 @@ estado_desativado = function()
         //se estiver fora da mina, recarrega a stamina
         if (!array_contains(global.rooms_mina, room))
         {
-            global.dados.stamina_atual = global.dados.stamina_max;
+            global.dados.stamina_atual = upgrade_valor("status_stamina");
         }
         //se estiver na mina
         else
@@ -349,7 +350,7 @@ estado_desativado = function()
     //metodos de mochila
     mochila_cheia = function()
     {
-        if (global.mochila.peso_atual >= global.mochila.max_peso)
+        if (global.mochila.peso_atual >= upgrade_valor("equip_mochila"))
         {
             estado = estado_desmaio;
         }

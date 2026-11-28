@@ -1,7 +1,6 @@
 //inventario da mochila
 global.mochila = 
 {
-    max_peso: 30,
     peso_atual: 0,
     itens: {},
 };

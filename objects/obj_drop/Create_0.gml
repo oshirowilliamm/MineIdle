@@ -15,7 +15,7 @@ grav = .3;
 flutuando = false;
 
 //variaveis de coleta
-raio_player = global.dados.ima_drop;
+raio_player = upgrade_valor("equip_ima_coleta");
 raio_coleta = 10;
 tempo_andar = 30;
 timer_andar = tempo_andar;
@@ -104,7 +104,7 @@ atrai = function()
     if (!instance_exists(obj_player)) return;
     
     //validações
-    var _verifica_peso = global.mochila.peso_atual < global.mochila.max_peso;
+    var _verifica_peso = global.mochila.peso_atual < upgrade_valor("equip_mochila");
     var _timer_acabou = timer_andar <= 0;
     var _dist = point_distance(x, y, obj_player.x, obj_player.yy);
     var _dentro_raio = _dist <= raio_player;

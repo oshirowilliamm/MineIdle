@@ -9,12 +9,12 @@ function Minerio(_nome, _sprite, _cor, _valor, _peso = 1) constructor
     
     static get_valor = function()
     {
-        return valor * (1 + global.dados.mult_venda_refinado / 100);
+        return valor * (1 + upgrade_valor("venda_valor_refinado") / 100);
     }
 }
 
 //minerio bruto
-function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina, _pedras = 0)
+function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina, _tempo = 0)
 : Minerio(_nome, _sprite, _cor, _valor, _peso) constructor
 {
     vida = _vida;
@@ -22,18 +22,18 @@ function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina, _ped
     
     static get_valor = function()
     {
-        return valor * (1 + global.dados.mult_venda_bruto / 100);
+        return valor * (1 + upgrade_valor("venda_valor_bruto") / 100);
     }
     
     static get_stamina = function()
     {
-        var _valor = stamina - (stamina * (global.dados.minerio_menos_stamina / 100));
+        var _valor = stamina - (stamina * (upgrade_valor("acao_custo_stamina") / 100));
         return max(1, _valor);
     }
     
-    if (_pedras > 0)
+    if (_tempo > 0)
     {
-        pedras = _pedras;
+        tempo_refina = _tempo * FPS;
     }
 }
 
@@ -48,17 +48,17 @@ function Pedra(_nome, _sprite, _cor, _valor, _peso, _vida, _stamina)
 }
 
 //minerio puro
-function MinerioPuro(_nome, _sprite, _cor, _valor, _peso, _pedras = 0) 
+function MinerioPuro(_nome, _sprite, _cor, _valor, _peso, _tempo = 0) 
 : Minerio(_nome, _sprite, _cor, _valor, _peso) constructor 
 {
     static get_valor = function()
     {
-        return valor * (1 + global.dados.mult_venda_puro / 100);
+        return valor * (1 + upgrade_valor("venda_valor_puro") / 100);
     }
     
-    if (_pedras > 0) 
+    if (_tempo > 0) 
     {
-        pedras = _pedras;
+        tempo_refina = _tempo * FPS;
     }
 }
 
@@ -67,19 +67,19 @@ global.minerios =
     #region Bioma 1
         
         //brutos
-        //nome, index da sprite, cor, valor, peso, vida, stamina perdida, pedras e minerios pra refinação
+        //nome, index da sprite, cor, valor, peso, vida, stamina perdida, tempo pra refinação
         b1_pedra:    new Pedra("Stone", 0, cor_b1_pedra, 1, 1,  10, 2),
-        b1_rocha1:   new MinerioBruto("Ametilita", 1, cor_b1_rocha1,   10, 4,  25, 3,   10),
-        b1_rocha2:   new MinerioBruto("Malacuru",  2, cor_b1_rocha2,   40, 6,  60, 5,   25),
-        b1_cristal1: new MinerioBruto("Pererita",  3, cor_b1_cristal1, 150, 8,  120, 8,  50), 
-        b1_cristal2: new MinerioBruto("Diarã",     4, cor_b1_cristal2, 600, 10, 300, 12, 100),
+        b1_rocha1:   new MinerioBruto("Ametilita", 1, cor_b1_rocha1,   10, 4,  25, 3,   3),
+        b1_rocha2:   new MinerioBruto("Malacuru",  2, cor_b1_rocha2,   40, 6,  60, 5,   6),
+        b1_cristal1: new MinerioBruto("Pererita",  3, cor_b1_cristal1, 150, 8,  120, 8,  12), 
+        b1_cristal2: new MinerioBruto("Diarã",     4, cor_b1_cristal2, 600, 10, 300, 12, 24),
         
         //puros
-        //nome, index da sprite, cor, valor, peso, pedras e minerios pra refinação
-        b1_rocha1_puro:   new MinerioPuro("Pure Ametilita", 0, cor_b1_rocha1,   50, 4,   15),
-        b1_rocha2_puro:   new MinerioPuro("Pure Malacuru",  1, cor_b1_rocha2,   200, 6,  30),
-        b1_cristal1_puro: new MinerioPuro("Pure Pererita",  2, cor_b1_cristal1, 800, 8,  60),
-        b1_cristal2_puro: new MinerioPuro("Pure Diarã",     3, cor_b1_cristal2, 3500, 10, 120),
+        //nome, index da sprite, cor, valor, peso, tempo pra refinação
+        b1_rocha1_puro:   new MinerioPuro("Pure Ametilita", 0, cor_b1_rocha1,   50, 4,   6),
+        b1_rocha2_puro:   new MinerioPuro("Pure Malacuru",  1, cor_b1_rocha2,   200, 6,  12),
+        b1_cristal1_puro: new MinerioPuro("Pure Pererita",  2, cor_b1_cristal1, 800, 8,  24),
+        b1_cristal2_puro: new MinerioPuro("Pure Diarã",     3, cor_b1_cristal2, 3500, 10, 36),
         
         //refinados
         //nome, index da sprite, cor, valor, peso

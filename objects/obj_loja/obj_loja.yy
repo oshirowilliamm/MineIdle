@@ -10,8 +10,8 @@
   "name":"obj_loja",
   "overriddenProperties":[],
   "parent":{
-    "name":"Vila",
-    "path":"folders/Objects/Vila.yy",
+    "name":"Shop",
+    "path":"folders/Objects/Vila/Shop.yy",
   },
   "parentObjectId":{
     "name":"obj_interagiveis",

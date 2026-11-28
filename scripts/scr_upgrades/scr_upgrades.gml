@@ -1,16 +1,15 @@
-function cria_upgrade(_nome, _desc, _sprite, _custo, _level_max, _aumento_custo, _valor, _incremento, _variavel, _sufixo = "") constructor
+function cria_upgrade(_info) constructor
 {
-    nome            = _nome;
-    descricao       = _desc;
-    sprite          = _sprite;
-    custo_base      = _custo;
-    level_max       = _level_max;
+    nome            = _info.nome;
+    descricao       = _info.descricao;
+    sprite          = _info.sprite;
+    custo_base      = _info.custo_base;
+    level_max       = _info.level_max;
     level_atual     = 0;
-    aumento_custo   = _aumento_custo;   //porcentagem
-    valor_base      = _valor;           //valor que vai aumentar no efeito
-    incremento      = _incremento;      //incremento do prox valor
-    sufixo          = _sufixo;
-    alvo            = _variavel         //variavel do efeito do upgrade
+    aumento_custo   = _info.aumento_custo;      //multiplicador do custo
+    valor_base      = _info.valor_base;         //valor no level 0
+    incremento      = _info.incremento;         //quanto soma por level
+    sufixo          = _info[$ "sufixo"] ?? "";  //opcional
     
     //calcula o custo do prox nivel
     static get_custo = function()
@@ -18,103 +17,207 @@ function cria_upgrade(_nome, _desc, _sprite, _custo, _level_max, _aumento_custo,
         return custo_base * power(aumento_custo, level_atual);
     }
     
-    //calcula o prox valor do efeito
+    //calcula o valor do efeito
     static get_valor = function(_level = level_atual)
     {
         return valor_base + (_level * incremento);
-    }
-    
-    //aplica o efeito na variavel
-    static aplica_efeito = function()
-    {
-        var _valor = get_valor(level_atual);
-        
-        //se o alvo for um texto, só aplica
-        if (is_string(alvo) == true)
-        {
-            global.dados[$ alvo] = _valor;
-        }
-        //se for uma função, roda a função
-        else if (is_callable(alvo) == true)
-        {
-            alvo(_valor);
-        }
     }
 }
 
 global.upgrades =
 {
-    // STATUS (atributos base do sapo)
-    status_stamina: new cria_upgrade("Estamina I", //nome
-    "Aumenta sua capacidade de estamina.", //descrição
-    0, 20, 1, 1.5, 50, 50, "stamina_max"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel
+    #region STATUS (atributos base do sapo)
     
-    status_velocidade: new cria_upgrade("Velocidade Anfíbia", //nome
-    "Aumenta sua velocidade de movimentação.", //descrição
-    5, 30, 3, 1.5, 100, 10, //sprite, custo, level max, aumento do custo, valor base, incremento
-    function(_val)
+    status_stamina: new cria_upgrade(
     {
-        var _mult = _val / 100;
-        global.dados.speed_player = 2 * _mult;
-    }, "%"), //variavel, sufixo
+        nome:           "Estamina I",
+        descricao:      "Aumenta sua capacidade de estamina.",
+        sprite:         0,
+        custo_base:     20,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     100,
+        incremento:     50
+    }),
     
-    
-    
-    //EQUIP (ferramentas e utilitários)
-    equip_mochila: new cria_upgrade("Mochila I", //nome
-    "Aumenta a capacidade da sua mochila na mina.", //descrição
-    1, 30, 5, 1.6, 20, 10, //sprite, custo, level max, aumento do custo, valor base, incremento
-    function(_val)
+    status_velocidade: new cria_upgrade(
     {
-        global.mochila.max_peso = _val;
-    }, "kg"), //variavel, sufixo
+        nome:           "Velocidade Anfíbia",
+        descricao:      "Aumenta sua velocidade de movimentação.",
+        sprite:         5,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     100,
+        incremento:     10,
+        sufixo:         "%"
+    }),
     
-    equip_alcance_lanterna: new cria_upgrade("Alcance da Lanterna", //nome
-    "Aumenta o alcance da lanterna.", //descrição
-    2, 30, 3, 1.5, .3, .1, "alcance_lanterna"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel
+    #endregion
     
-    equip_ima_coleta: new cria_upgrade("Imã de Coleta", //nome
-    "Aumenta o alcance de coleta dos minérios.", //descrição
-    6, 30, 3, 1.5, 25, 5, "ima_drop"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel
+    #region EQUIP (ferramentas e utilitários)
     
+    equip_mochila: new cria_upgrade(
+    {
+        nome:           "Mochila I",
+        descricao:      "Aumenta a capacidade da sua mochila na mina.",
+        sprite:         1,
+        custo_base:     30,
+        level_max:      5,
+        aumento_custo:  1.6,
+        valor_base:     30,
+        incremento:     10,
+        sufixo:         "kg"
+    }),
     
+    equip_alcance_lanterna: new cria_upgrade(
+    {
+        nome:           "Alcance da Lanterna",
+        descricao:      "Aumenta o alcance da lanterna.",
+        sprite:         2,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     .3,
+        incremento:     .1
+    }),
     
-    //AÇÃO (ato de minerar)
-    acao_chance_critico: new cria_upgrade("Chance de Crítico", //nome
-    "Ao minerar, tem chance de um golpe crítico que causa o dobro de dano.", //descrição
-    3, 50, 5, 1.5, 0, 5, "chance_critico", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    equip_ima_coleta: new cria_upgrade(
+    {
+        nome:           "Imã de Coleta",
+        descricao:      "Aumenta o alcance de coleta dos minérios.",
+        sprite:         6,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     25,
+        incremento:     5
+    }),
     
-    acao_drop_duplo: new cria_upgrade("Chance do Drop", //nome
-    "Chance do bloco deixar 2 drops em vez de 1.", //descrição
-    4, 30, 3, 1.5, 0, 5, "chance_drop", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    #endregion
     
-    acao_custo_stamina: new cria_upgrade("Sapo Bruto!", //nome
-    "Minérios consomem menos estamina.", //descrição
-    12, 30, 3, 1.5, 0, 10, "minerio_menos_stamina", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    #region AÇÃO (ato de minerar)
     
+    acao_chance_critico: new cria_upgrade(
+    {
+        nome:           "Chance de Crítico",
+        descricao:      "Ao minerar, tem chance de um golpe crítico que causa o dobro de dano.",
+        sprite:         3,
+        custo_base:     50,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     5,
+        sufixo:         "%"
+    }),
     
+    acao_drop_duplo: new cria_upgrade(
+    {
+        nome:           "Chance do Drop",
+        descricao:      "Chance do bloco deixar 2 drops em vez de 1.",
+        sprite:         4,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     5,
+        sufixo:         "%"
+    }),
     
-    //MINA (geração do mundo)
-    mina_mais_minerios: new cria_upgrade("Mais Minérios", //nome
-    "Aparece mais minérios do que pedras.", //descrição
-    7, 30, 3, 1.5, 0, 10, "mais_minerio", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    acao_custo_stamina: new cria_upgrade(
+    {
+        nome:           "Sapo Bruto!",
+        descricao:      "Minérios consomem menos estamina.",
+        sprite:         12,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     10,
+        sufixo:         "%"
+    }),
     
-    mina_minerios_raros: new cria_upgrade("Minérios Raros!", //nome
-    "Minérios raros começam a aparecer antes.", //descrição
-    8, 30, 3, 1.5, 0, 10, "minerio_antes", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    #endregion
     
+    #region MINA (geração do mundo)
     
+    mina_mais_minerios: new cria_upgrade(
+    {
+        nome:           "Mais Minérios",
+        descricao:      "Aparece mais minérios do que pedras.",
+        sprite:         7,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     10,
+        sufixo:         "%"
+    }),
     
-    //VENDA (multiplicadores de dinheiro)
-    venda_valor_bruto: new cria_upgrade("Aumenta Valor do Minério", //nome
-    "Aumenta o valor de venda dos minérios.", //descrição
-    9, 30, 3, 1.5, 0, 50, "mult_venda_bruto", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    mina_minerios_raros: new cria_upgrade(
+    {
+        nome:           "Minérios Raros!",
+        descricao:      "Minérios raros começam a aparecer antes.",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     10,
+        sufixo:         "%"
+    }),
     
-    venda_valor_puro: new cria_upgrade("Aumenta Valor do Minério Puro", //nome
-    "Aumenta o valor de venda dos minérios puros.", //descrição
-    10, 30, 3, 1.5, 0, 50, "mult_venda_puro", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    #endregion
     
-    venda_valor_refinado: new cria_upgrade("Aumenta Valor do Minério Refinado", //nome
-    "Aumenta o valor de venda dos minérios refinados.", //descrição
-    11, 30, 3, 1.5, 0, 50, "mult_venda_refinado", "%"), //sprite, custo, level max, aumento do custo, valor base, incremento, variavel, sufixo
+    #region VENDA (multiplicadores de dinheiro)
+    
+    venda_valor_bruto: new cria_upgrade(
+    {
+        nome:           "Aumenta Valor do Minério",
+        descricao:      "Aumenta o valor de venda dos minérios.",
+        sprite:         9,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%"
+    }),
+    
+    venda_valor_puro: new cria_upgrade(
+    {
+        nome:           "Aumenta Valor do Minério Puro",
+        descricao:      "Aumenta o valor de venda dos minérios puros.",
+        sprite:         10,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%"
+    }),
+    
+    venda_valor_refinado: new cria_upgrade(
+    {
+        nome:           "Aumenta Valor do Minério Refinado",
+        descricao:      "Aumenta o valor de venda dos minérios refinados.",
+        sprite:         11,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%"
+    })
+    
+    #endregion
+}
+
+
+//função para consultar o upgrade
+function upgrade_valor(_id)
+{
+    var _valor = global.upgrades[$ _id].get_valor();
+    
+    return _valor;
 }

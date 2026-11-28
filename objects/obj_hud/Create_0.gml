@@ -66,7 +66,7 @@ escala_vila = new efeito_escala();
         
         //porcentagem
         peso_desenhado = lerp(peso_desenhado, global.mochila.peso_atual, .1);
-        var _porc = string(round((peso_desenhado / global.mochila.max_peso) * 100));
+        var _porc = string(round((peso_desenhado / upgrade_valor("equip_mochila")) * 100));
         var _texto = "";
         
         if (_porc < 100)
@@ -111,7 +111,7 @@ escala_vila = new efeito_escala();
             var _wbar = sprite_get_width(spr_barra) + 40;
             var _hbar = sprite_get_height(spr_barra) + 8;
             
-            var _porc = clamp(peso_desenhado / global.mochila.max_peso, 0, 1);
+            var _porc = clamp(peso_desenhado / upgrade_valor("equip_mochila"), 0, 1);
             
             draw_sprite_stretched(spr_barra, 0, _xbar, _ybar, _wbar, _hbar);
             draw_sprite_stretched(spr_barra, 1, _xbar, _ybar, _wbar * _porc, _hbar);
@@ -122,7 +122,7 @@ escala_vila = new efeito_escala();
             
             if (_porc < .99)
             {
-                var _texto = string("{0}kg / {1}kg", round(peso_desenhado), global.mochila.max_peso)
+                var _texto = string("{0}kg / {1}kg", round(peso_desenhado), upgrade_valor("equip_mochila"))
                 texto_scribble(_xcap, _ycap, _texto,,, 1);
             }
             else
@@ -206,7 +206,7 @@ escala_vila = new efeito_escala();
         draw_sprite_ext(spr_mochila, 1, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
         
         //adicionando os minerios na mochila de acordo com o peso
-        var _porc = (global.mochila.peso_atual / global.mochila.max_peso) * 100;
+        var _porc = (global.mochila.peso_atual / upgrade_valor("equip_mochila")) * 100;
         var _index = 0;
         
         //se tiver em 100%, a mochila treme
@@ -274,7 +274,7 @@ escala_vila = new efeito_escala();
         {
             var _x = device_mouse_x_to_gui(0) + 25;
             var _y = 90;
-            var _texto = string("[wheel]{0} / {1}[/]", round(global.dados.stamina_atual), global.dados.stamina_max)
+            var _texto = string("[wheel]{0} / {1}[/]", round(global.dados.stamina_atual), upgrade_valor("status_stamina"))
             
             texto_scribble(_x - 20, _y, _texto,,, 1, 1);
         }
@@ -286,7 +286,7 @@ escala_vila = new efeito_escala();
         if (!array_contains(global.rooms_mina, room)) return;
         
         //pegando valor da stamina e dividindo em blocos
-        var _porc = clamp(global.dados.stamina_atual / global.dados.stamina_max, 0, 1);
+        var _porc = clamp(global.dados.stamina_atual / upgrade_valor("status_stamina"), 0, 1);
         var _porc_blocos = ceil(_porc * 9);
         stamina_desenhada = lerp(stamina_desenhada, _porc, .1);
         

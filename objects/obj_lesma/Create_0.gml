@@ -205,7 +205,7 @@ desenha_slots = function()
             if (i == obj_refinaria.indice_digestao)
             {
                 //pegando o valor da barra
-                var _digestao = 1 - obj_refinaria.timer_digestao / obj_refinaria.tempo_digestao;
+                var _digestao = obj_refinaria.timer_digestao / obj_refinaria.tempo_digestao;
                 
                 //desenhando a barra
                 var _wbar = sprite_get_width(spr_barra_refinacao);

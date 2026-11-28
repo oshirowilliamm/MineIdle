@@ -63,8 +63,6 @@ checa_estado = function()
     }
 }
 
-
-
 //metodos de interação
 comprando = function()
 {
@@ -84,9 +82,6 @@ comprando = function()
             
             //atualizando o estado, pra verificar o level
             checa_estado();
-            
-            //efeito
-            dados.aplica_efeito();
             
             //efeitos
             escala.squash(.6, 1.5);
@@ -140,8 +135,6 @@ selecao = function()
         }
     }
 }
-
-
 
 //metodos de desenho
 desenha_linha_tracejada = function(_x1, _y1, _x2, _y2, _grossura, _cor, _tam = 1)

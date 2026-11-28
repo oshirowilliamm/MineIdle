@@ -4,7 +4,7 @@ qtd_slot = 2;
 //variaveis da digestão
 fila = [];
 fila_max = 10;
-tempo_digestao = FPS * 3;
+tempo_digestao = 0;
 timer_digestao = 0;
 indice_digestao = -1;
 
@@ -119,7 +119,7 @@ cagar = function(_item)
     instance_create_depth(_x, _y, -(y + 35), obj_drop_refinado, _struct);
 }
 
-//tempo até o item ser refinado
+//digestao do minerio
 digerindo = function()
 {
     indice_digestao = -1;
@@ -139,21 +139,22 @@ digerindo = function()
     //se o item ainda não chegou no slot, reseta o timer
     if (indice_digestao <= -1)
     {
-        timer_digestao = tempo_digestao;
+        timer_digestao = 0;
         return;
     }
-    //se não, começa o timer
-    else
-    {
-        timer_digestao--;
-    }
     
-    //chegou o timer
-    if (timer_digestao <= 0)
+    //slot que ta sendo digerido
+    var _slot = fila[indice_digestao];
+    
+    //pegando o tempo de refinação do minerio
+    tempo_digestao = global.minerios[$ _slot.item].tempo_refina;
+    
+    //contando o tempo
+    timer_digestao++;
+    
+    //quando o terminar de digerir
+    if (timer_digestao >= tempo_digestao)
     {
-        //tirando o item da fila
-        var _slot = fila[indice_digestao];
-        
         //chamando o cagar
         cagar(_slot.item);
         
@@ -167,7 +168,7 @@ digerindo = function()
             array_delete(fila, indice_digestao, 1);
         } 
         
-        //resetando timer
-        timer_digestao = tempo_digestao;
+        //zerando timer
+        timer_digestao = 0;
     }
 }
