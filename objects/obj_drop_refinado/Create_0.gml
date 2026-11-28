@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+visible = room == rm_vila;
+
 //movimento
 hspd = random_range(-7, -2);
 vspd = random_range(-1, 1);

@@ -1,0 +1,173 @@
+//variaveis do slot
+qtd_slot = 2;
+
+//variaveis da digestão
+fila = [];
+fila_max = 10;
+tempo_digestao = FPS * 3;
+timer_digestao = 0;
+indice_digestao = -1;
+
+
+
+
+//coloca o minerio na fila
+entra_fila = function(_item, _sprite, _index)
+{
+    //verificando se ja tem slots disponiveis
+    for (var i = 0; i < array_length(fila); i++)
+    {
+        var _slot = fila[i];
+        
+        //se o item desse slot for o mesmo e ta antes do limite, soma o qtd
+        if (_slot.item == _item && _slot.qtd < fila_max)
+        {
+            _slot.qtd++;
+            return;
+        }
+    }
+    
+    //criando o slot se ele n foi criado
+    if (array_length(fila) < qtd_slot)
+    {
+        //colocando as infos no slot
+        var _struct = 
+        {
+            item: _item,
+            sprite: _sprite,
+            index: _index,
+            qtd: 1,
+            qtd_visual: 0
+        }
+        
+        //colocando o slot na fila
+        array_push(fila, _struct);
+    }
+}
+
+//se chegou na boca, ativa o visual
+chegou_boca = function(_item)
+{
+    for (var i = 0; i < array_length(fila); i++)
+    {
+        var _slot = fila[i];
+        
+        //pegando o slot do item
+        if (_slot.item == _item)
+        {
+            //aplicando o qtd visual
+            if (_slot.qtd_visual < _slot.qtd)
+            {
+                _slot.qtd_visual++;
+                return;
+            }
+        }
+    }
+}
+
+//avisa se o slot esta lotado ou não
+tem_espaco = function(_item)
+{
+    for (var i = 0; i < array_length(fila); i++)
+    {
+        var _slot = fila[i];
+        
+        //se o slot do item da existe e caber, retorna true
+        if (_slot.item == _item && _slot.qtd < fila_max)
+        {
+            return true;
+        }
+    }
+    
+    //se tem mais um slot sobrando, retorna true
+    if (array_length(fila) < qtd_slot)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+//dropa o item refinado
+cagar = function(_item)
+{
+    var _tipo, _categoria, _sprite;
+    
+    //definindo se o resultado é um puro ou refinado
+    if (string_pos("_puro", _item) == 0)
+    {
+        _tipo = _item + "_puro";
+        _categoria = "puros";
+        _sprite = spr_puros;
+    }
+    else
+    {
+        _tipo = string_replace(_item, "_puro", "") + "_refinado";
+        _categoria = "refinados";
+        _sprite = spr_refinados;
+    }
+    
+    //infos do drop
+    var _struct = {tipo: _tipo, index: global.minerios[$ _tipo].sprite, categoria: _categoria, sprite_index: _sprite};
+    
+    //criando o drop
+    var _x = x + random_range(23, 29);
+    var _y = y + random_range(32, 38);
+    
+    instance_create_depth(_x, _y, -(y + 35), obj_drop_refinado, _struct);
+}
+
+//tempo até o item ser refinado
+digerindo = function()
+{
+    indice_digestao = -1;
+    
+    //pegando o slot que ja tenha chegado na boca
+    for (var i = 0; i < array_length(fila); i++)
+    {
+        var _slot = fila[i];
+        
+        if (_slot.qtd_visual > 0)
+        {
+            indice_digestao = i;
+            break;
+        }
+    }
+    
+    //se o item ainda não chegou no slot, reseta o timer
+    if (indice_digestao <= -1)
+    {
+        timer_digestao = tempo_digestao;
+        return;
+    }
+    //se não, começa o timer
+    else
+    {
+        timer_digestao--;
+    }
+    
+    //chegou o timer
+    if (timer_digestao <= 0)
+    {
+        //tirando o item da fila
+        var _slot = fila[indice_digestao];
+        
+        //chamando o cagar
+        cagar(_slot.item);
+        
+        //tirando qtd
+        _slot.qtd--;
+        _slot.qtd_visual--;
+        
+        //tirando o slot se zerar
+        if (_slot.qtd <= 0)
+        {
+            array_delete(fila, indice_digestao, 1);
+        } 
+        
+        //resetando timer
+        timer_digestao = tempo_digestao;
+    }
+}

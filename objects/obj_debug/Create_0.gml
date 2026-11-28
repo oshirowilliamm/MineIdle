@@ -71,7 +71,7 @@ depth = -99999;
     colisoes_vazias = [];
 
     //salas que aparecem nos botões
-    salas_debug = [rm_vila, rm_mina, rm_shop, rm_shop_picareta, rm_upgrade, rm_refinacao];
+    salas_debug = [rm_vila, rm_mina, rm_shop, rm_shop_picareta, rm_upgrade];
 
     //escala do texto na GUI (a GUI é 1920x1080)
     txt_escala = 1.5;

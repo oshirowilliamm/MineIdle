@@ -41,7 +41,7 @@ bloqueando_item = function()
         }
         
         //bloqueando se n tem espaço na fila
-        if (obj_lesma.tem_espaco(item) == false)
+        if (obj_refinaria.tem_espaco(item) == false)
         {
             bloqueado = true;
         }
@@ -137,7 +137,7 @@ interage_refina = function()
             global.inventario_global[$ categoria][$item]--;
             
             //colocando o minerio na fila
-            obj_lesma.entra_fila(item, sprite, minerio.sprite);
+            obj_refinaria.entra_fila(item, sprite, minerio.sprite);
             
             //efeitos
             escala_efeito.squash(.6, 1.4);

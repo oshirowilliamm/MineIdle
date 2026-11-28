@@ -10,16 +10,6 @@ boca_aberta = false;
 tempo_boca = 12;
 timer_boca = 0; 
 
-//variaveis do slot
-qtd_slot = 2;
-
-//variaveis da digestão
-fila = [];
-fila_max = 10;
-tempo_digestao = FPS * 3;
-timer_digestao = 0;
-indice_digestao = -1;
-
 //variaveis do desenho
 desenho = false;
 escala = global.escala_hud;
@@ -53,111 +43,6 @@ sai_refinacao = function()
     obj_player.estado = obj_player.estado_parado;
     global.refinacao_aberta = false;
     desenho = false;
-}
-
-//funções auxiliares
-entra_fila = function(_item, _sprite, _index)
-{
-    //verificando se ja tem slots disponiveis
-    for (var i = 0; i < array_length(fila); i++)
-    {
-        var _slot = fila[i];
-        
-        //se o item desse slot for o mesmo e ta antes do limite, soma o qtd
-        if (_slot.item == _item && _slot.qtd < fila_max)
-        {
-            _slot.qtd++;
-            return;
-        }
-    }
-    
-    //criando o slot se ele n foi criado
-    if (array_length(fila) < qtd_slot)
-    {
-        //colocando as infos no slot
-        var _struct = 
-        {
-            item: _item,
-            sprite: _sprite,
-            index: _index,
-            qtd: 1,
-            qtd_visual: 0
-        }
-        
-        //colocando o slot na fila
-        array_push(fila, _struct);
-    }
-}
-
-chegou_boca = function(_item)
-{
-    for (var i = 0; i < array_length(fila); i++)
-    {
-        var _slot = fila[i];
-        
-        //pegando o slot do item
-        if (_slot.item == _item)
-        {
-            //aplicando o qtd visual
-            if (_slot.qtd_visual < _slot.qtd)
-            {
-                _slot.qtd_visual++;
-                return;
-            }
-        }
-    }
-}
-
-tem_espaco = function(_item)
-{
-    for (var i = 0; i < array_length(fila); i++)
-    {
-        var _slot = fila[i];
-        
-        //se o slot do item da existe e caber, retorna true
-        if (_slot.item == _item && _slot.qtd < fila_max)
-        {
-            return true;
-        }
-    }
-    
-    //se tem mais um slot sobrando, retorna true
-    if (array_length(fila) < qtd_slot)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
-}
-
-cagar = function(_item)
-{
-    var _tipo, _categoria, _sprite;
-    
-    //definindo se o resultado é um puro ou refinado
-    if (string_pos("_puro", _item) == 0)
-    {
-        _tipo = _item + "_puro";
-        _categoria = "puros";
-        _sprite = spr_puros;
-    }
-    else
-    {
-        _tipo = string_replace(_item, "_puro", "") + "_refinado";
-        _categoria = "refinados";
-        _sprite = spr_refinados;
-    }
-    
-    //infos do drop
-    var _struct = {tipo: _tipo, index: global.minerios[$ _tipo].sprite, categoria: _categoria, sprite_index: _sprite};
-    
-    //criando o drop
-    var _x = x + random_range(23, 29);
-    var _y = y + random_range(32, 38);
-    
-    instance_create_depth(_x, _y, -(y + 35), obj_drop_refinado, _struct);
 }
 
 //estados
@@ -209,58 +94,6 @@ abrindo_boca = function()
     }
 }
 
-digerindo = function()
-{
-    indice_digestao = -1;
-    
-    //pegando o slot que ja tenha chegado na boca
-    for (var i = 0; i < array_length(fila); i++)
-    {
-        var _slot = fila[i];
-        
-        if (_slot.qtd_visual > 0)
-        {
-            indice_digestao = i;
-            break;
-        }
-    }
-    
-    //se o item ainda não chegou no slot, reseta o timer
-    if (indice_digestao <= -1)
-    {
-        timer_digestao = tempo_digestao;
-        return;
-    }
-    //se não, começa o timer
-    else
-    {
-        timer_digestao--;
-    }
-    
-    //chegou o timer
-    if (timer_digestao <= 0)
-    {
-        //tirando o item da fila
-        var _slot = fila[indice_digestao];
-        
-        //chamando o cagar
-        cagar(_slot.item);
-        
-        //tirando qtd
-        _slot.qtd--;
-        _slot.qtd_visual--;
-        
-        //tirando o slot se zerar
-        if (_slot.qtd <= 0)
-        {
-            array_delete(fila, indice_digestao, 1);
-        } 
-        
-        //resetando timer
-        timer_digestao = tempo_digestao;
-    }
-}
-
 //definindo estado
 estado = parada;
 
@@ -290,9 +123,8 @@ estado_atual = function()
         //se a refinação está fechada, habilita o E
         acao = !global.refinacao_aberta ? entra_refinacao : noone;
         
-        //funções da lesma
+        //estado da lesma
         estado();
-        digerindo();
         
         //fechando a boca sempre q n tiver nada impedindo
         boca_aberta = false;
@@ -335,8 +167,10 @@ desenha_lesma = function()
 
 desenha_slots = function()
 {
+    if (!instance_exists(obj_refinaria)) return;
+    
     //efeito de aparecer os slots
-    if (desenho || array_length(fila) > 0)
+    if (desenho || array_length(obj_refinaria.fila) > 0)
     {
         alpha = lerp(alpha, .8, .1);
     }
@@ -346,7 +180,7 @@ desenha_slots = function()
     }
     
     //desenhando os slots
-    var _w = 28 * qtd_slot + 4;
+    var _w = 28 * obj_refinaria.qtd_slot + 4;
     var _h = sprite_get_height(spr_slot_refinacao);
     var _x = x - _w / 2;
     var _y = y - 55;
@@ -354,9 +188,9 @@ desenha_slots = function()
     draw_sprite_stretched_ext(spr_slot_refinacao, 0, _x, _y, _w, _h, c_white, alpha);
     
     //desenhando os minerios
-    for (var i = 0; i < array_length(fila); i++)
+    for (var i = 0; i < array_length(obj_refinaria.fila); i++)
     {
-        var _slot = fila[i];
+        var _slot = obj_refinaria.fila[i];
         
         //so mostra se tiver o qtd visual
         if (_slot.qtd_visual > 0)
@@ -368,10 +202,10 @@ desenha_slots = function()
             draw_sprite_ext(_slot.sprite, _slot.index, _xitem, _yitem, 1, 1, 0, c_white, alpha);
             texto_scribble(_xitem + 7, _yitem, _slot.qtd_visual, .5,, 1);
             
-            if (i == indice_digestao)
+            if (i == obj_refinaria.indice_digestao)
             {
                 //pegando o valor da barra
-                var _digestao = 1 - timer_digestao / tempo_digestao;
+                var _digestao = 1 - obj_refinaria.timer_digestao / obj_refinaria.tempo_digestao;
                 
                 //desenhando a barra
                 var _wbar = sprite_get_width(spr_barra_refinacao);
@@ -385,4 +219,12 @@ desenha_slots = function()
             }
         }
     }
+}
+
+
+
+//criando a refinaria
+if (!instance_exists(obj_refinaria))
+{
+    instance_create_depth(x, y, 0, obj_refinaria);
 }

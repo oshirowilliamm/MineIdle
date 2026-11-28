@@ -66,7 +66,7 @@ indo_boca = function()
     if (_dist < 10)
     {
         //avisando a lesma que o minerio chegou na boca pra ativar o visual
-        obj_lesma.chegou_boca(item);
+        obj_refinaria.chegou_boca(item);
         
         //se destruindo
         instance_destroy();
