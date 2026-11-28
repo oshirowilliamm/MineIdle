@@ -1,2 +1,2 @@
-draw_self();
+desenha_lesma();
 desenha_slots();
