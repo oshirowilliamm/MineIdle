@@ -213,7 +213,7 @@ global.upgrades =
     {
         nome:           "Minérios Raros!",
         descricao:      "Minérios raros começam a aparecer antes.",
-        sprite:         8,
+        sprite:         9,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
@@ -275,13 +275,51 @@ global.upgrades =
     {
         nome:           "Velocidade da Digestão I",
         descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]50%[/].",
-        sprite:         9,
+        sprite:         8,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     0,
         incremento:     50,
         sufixo:         "%"
+    }),
+    
+    espacos_barriga: new cria_upgrade(
+    {
+        nome:           "Espaços na Barriga I",
+        descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]1[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     1,
+        incremento:     1
+    }),
+    
+    espacos_barriga2: new cria_upgrade(
+    {
+        nome:           "Espaços na Barriga II",
+        descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]2[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     2,
+        soma_em:        "espacos_barriga"
+    }),
+    
+    espacos_barriga3: new cria_upgrade(
+    {
+        nome:           "Espaços na Barriga III",
+        descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]1[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     2,
+        soma_em:        "espacos_barriga"
     }),
     
     #endregion

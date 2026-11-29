@@ -1,6 +1,3 @@
-//variaveis do slot
-qtd_slot = 2;
-
 //variaveis da digestão
 fila = [];
 fila_max = 10;
@@ -28,7 +25,7 @@ entra_fila = function(_item, _sprite, _index)
     }
     
     //criando o slot se ele n foi criado
-    if (array_length(fila) < qtd_slot)
+    if (array_length(fila) < upgrade_valor("espacos_barriga"))
     {
         //colocando as infos no slot
         var _struct = 
@@ -80,7 +77,7 @@ tem_espaco = function(_item)
     }
     
     //se tem mais um slot sobrando, retorna true
-    if (array_length(fila) < qtd_slot)
+    if (array_length(fila) < upgrade_valor("espacos_barriga"))
     {
         return true;
     }

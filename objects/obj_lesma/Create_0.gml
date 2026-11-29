@@ -180,7 +180,7 @@ desenha_slots = function()
     }
     
     //desenhando os slots
-    var _w = 28 * obj_refinaria.qtd_slot + 4;
+    var _w = 28 * upgrade_valor("espacos_barriga") + 4;
     var _h = sprite_get_height(spr_slot_refinacao);
     var _x = x - _w / 2;
     var _y = y - 55;
