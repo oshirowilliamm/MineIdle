@@ -166,8 +166,6 @@ digerindo = function()
             array_delete(fila, indice_digestao, 1);
         } 
         
-        show_debug_message(tempo_digestao / FPS)
-        
         //zerando timer
         timer_digestao = 0;
     }

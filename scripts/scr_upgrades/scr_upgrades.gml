@@ -340,7 +340,7 @@ global.upgrades =
     espacos_barriga3: new cria_upgrade(
     {
         nome:           "Espaços na Barriga III",
-        descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]1[/].",
+        descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]2[/].",
         sprite:         8,
         custo_base:     30,
         level_max:      1,
