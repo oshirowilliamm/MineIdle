@@ -28,6 +28,7 @@ scribble_color_set("cor_critico", #EE2F37);
 scribble_color_set("cor_minerio", #68377B);
 scribble_color_set("cor_venda", #FDBE12);
 scribble_color_set("cor_lanterna", #F27F48);
+scribble_color_set("cor_lesma", #C9B9A6);
 
 //minerios
 #macro cor_b1_pedra     #292961

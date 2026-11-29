@@ -268,6 +268,23 @@ global.upgrades =
     }),
     
     #endregion
+    
+    #region REFINAÇÃO LESMA
+    
+    velocidade_digestao: new cria_upgrade(
+    {
+        nome:           "Velocidade da Digestão I",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]50%[/].",
+        sprite:         9,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%"
+    }),
+    
+    #endregion
 }
 
 

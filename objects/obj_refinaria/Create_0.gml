@@ -146,8 +146,10 @@ digerindo = function()
     //slot que ta sendo digerido
     var _slot = fila[indice_digestao];
     
-    //pegando o tempo de refinação do minerio
-    tempo_digestao = global.minerios[$ _slot.item].tempo_refina;
+    //pegando o tempo de digestão
+    var _tempo_minerio = global.minerios[$ _slot.item].tempo_refina;
+    var _velocidade_upgrade = 1 + upgrade_valor("velocidade_digestao") / 100;
+    tempo_digestao = _tempo_minerio / _velocidade_upgrade;
     
     //contando o tempo
     timer_digestao++;
@@ -167,6 +169,8 @@ digerindo = function()
         {
             array_delete(fila, indice_digestao, 1);
         } 
+        
+        show_debug_message(tempo_digestao / FPS)
         
         //zerando timer
         timer_digestao = 0;
