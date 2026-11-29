@@ -24,7 +24,7 @@ scribble_color_set("cor_upgrade_vermelho", #EE2F37);
 scribble_color_set("cor_valor", #4dcb1f);
 scribble_color_set("cor_stamina", #42CC9B);
 scribble_color_set("cor_mochila", #8F563B);
-scribble_color_set("cor_critico", #EE2F37);
+scribble_color_set("cor_picareta", #EE2F37);
 scribble_color_set("cor_minerio", #68377B);
 scribble_color_set("cor_venda", #FDBE12);
 scribble_color_set("cor_lanterna", #F27F48);

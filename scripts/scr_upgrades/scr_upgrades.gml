@@ -151,12 +151,53 @@ global.upgrades =
     
     #endregion
     
-    #region AÇÃO (ato de minerar)
+    #region MINERAR (picareta e dano)
+    
+    dano_picareta: new cria_upgrade(
+    {
+        nome:           "Dano da Picareta I",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]5%[/].",
+        sprite:         9,
+        custo_base:     50,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     5,
+        sufixo:         "%"
+    }),
+    
+    dano_picareta2: new cria_upgrade(
+    {
+        nome:           "Dano da Picareta II",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]10%[/].",
+        sprite:         9,
+        custo_base:     50,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     10,
+        sufixo:         "%",
+        soma_em:        "dano_picareta"
+    }),
+    
+    dano_picareta3: new cria_upgrade(
+    {
+        nome:           "Dano da Picareta III",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/].",
+        sprite:         9,
+        custo_base:     50,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%",
+        soma_em:        "dano_picareta"
+    }),
     
     chance_critico: new cria_upgrade(
     {
         nome:           "Golpe Crítico",
-        descricao:      "Aumenta a [cor_critico]chance de crítico[/] da picareta em [cor_valor]5%[/].",
+        descricao:      "Aumenta a [cor_picareta]chance de crítico[/] da picareta em [cor_valor]5%[/].",
         sprite:         3,
         custo_base:     50,
         level_max:      5,
@@ -169,7 +210,7 @@ global.upgrades =
     critico_stamina: new cria_upgrade(
     {
         nome:           "Estamina de Crítico",
-        descricao:      "Sempre que você der um [cor_critico]dano crítico[/], tem [cor_valor]5%[/] de chance de recuperar [cor_stamina]estamina[/]",
+        descricao:      "Sempre que você der um [cor_picareta]dano crítico[/], tem [cor_valor]5%[/] de chance de recuperar [cor_stamina]estamina[/]",
         sprite:         0,
         custo_base:     30,
         level_max:      3,
@@ -230,7 +271,7 @@ global.upgrades =
     {
         nome:           "Valor dos Minérios I",
         descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]50%[/].",
-        sprite:         9,
+        sprite:         10,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
@@ -243,7 +284,7 @@ global.upgrades =
     {
         nome:           "Valor dos Minérios II",
         descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]100%[/].",
-        sprite:         9,
+        sprite:         10,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
@@ -257,7 +298,7 @@ global.upgrades =
     {
         nome:           "Valor dos Minérios III",
         descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]500%[/].",
-        sprite:         9,
+        sprite:         10,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
