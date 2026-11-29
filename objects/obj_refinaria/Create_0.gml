@@ -1,6 +1,5 @@
 //variaveis da digestão
 fila = [];
-fila_max = 10;
 tempo_digestao = 0;
 timer_digestao = 0;
 indice_digestao = -1;
@@ -17,7 +16,7 @@ entra_fila = function(_item, _sprite, _index)
         var _slot = fila[i];
         
         //se o item desse slot for o mesmo e ta antes do limite, soma o qtd
-        if (_slot.item == _item && _slot.qtd < fila_max)
+        if (_slot.item == _item && _slot.qtd < upgrade_valor("capacidade_slot"))
         {
             _slot.qtd++;
             return;
@@ -70,7 +69,7 @@ tem_espaco = function(_item)
         var _slot = fila[i];
         
         //se o slot do item da existe e caber, retorna true
-        if (_slot.item == _item && _slot.qtd < fila_max)
+        if (_slot.item == _item && _slot.qtd < upgrade_valor("capacidade_slot"))
         {
             return true;
         }

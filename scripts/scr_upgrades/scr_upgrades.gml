@@ -274,14 +274,42 @@ global.upgrades =
     velocidade_digestao: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão I",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]50%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]100%[/].",
         sprite:         8,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     50,
+        incremento:     100,
         sufixo:         "%"
+    }),
+    
+    velocidade_digestao2: new cria_upgrade(
+    {
+        nome:           "Velocidade da Digestão II",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]200%[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     200,
+        sufixo:         "%",
+        soma_em:        "velocidade_digestao"
+    }),
+    
+    velocidade_digestao3: new cria_upgrade(
+    {
+        nome:           "Velocidade da Digestão III",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]500%[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     500,
+        sufixo:         "%",
+        soma_em:        "velocidade_digestao"
     }),
     
     espacos_barriga: new cria_upgrade(
@@ -320,6 +348,44 @@ global.upgrades =
         valor_base:     0,
         incremento:     2,
         soma_em:        "espacos_barriga"
+    }),
+    
+    capacidade_slot: new cria_upgrade(
+    {
+        nome:           "Capacidade Digestiva I",
+        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]5[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     5,
+        incremento:     5
+    }),
+    
+    capacidade_slot2: new cria_upgrade(
+    {
+        nome:           "Capacidade Digestiva II",
+        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]10[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     10,
+        soma_em:        "capacidade_slot"
+    }),
+    
+    capacidade_slot3: new cria_upgrade(
+    {
+        nome:           "Capacidade Digestiva III",
+        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]10[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     10,
+        soma_em:        "capacidade_slot"
     }),
     
     #endregion
