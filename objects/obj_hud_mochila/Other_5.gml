@@ -1,0 +1,1 @@
+recolhe_itens();

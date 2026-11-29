@@ -1,0 +1,41 @@
+escala = new efeito_escala();
+
+
+
+
+selecao = function(_x, _y, _xscale, _yscale)
+{
+    if (mouse_sobre_ui(_x, _y, spr_caixa_vila, _xscale, _yscale))
+    {
+        global.mouse_hud = true;
+        escala.atualiza(1.1, 1.1);
+        
+        if (global.mouse_pressed)
+        {
+            cria_transicao(rm_vila);
+        }
+    }
+    else
+    {
+        global.mouse_hud = false;
+        escala.retorna();
+    }
+}
+
+desenha_botao_vila = function()
+{
+    if (!array_contains(global.rooms_mina, room)) return;
+    
+    var _x = display_get_gui_width() - 150;
+    var _y = display_get_gui_height() - 80;
+    var _xscale = global.escala_hud * escala.xscale;
+    var _yscale = global.escala_hud * escala.yscale;
+    
+    //fundo
+    draw_sprite_ext(spr_caixa_vila, 0, _x, _y, _xscale, _yscale, 0, c_white, 1);
+    
+    //simbolo da vila
+    texto_scribble(_x, _y - 8, "Go Back", 2 * escala.xscale, 2 * escala.yscale, 1, 1);
+    
+    selecao(_x, _y, _xscale, _yscale);
+}

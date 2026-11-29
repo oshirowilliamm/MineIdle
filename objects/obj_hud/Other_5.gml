@@ -1,1 +1,0 @@
-mochila_recolhe_itens();

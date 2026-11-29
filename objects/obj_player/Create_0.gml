@@ -25,6 +25,9 @@ golpe_aplicado = false;
 picareta = instance_create_depth(x, y, depth, obj_picareta);
 picareta.dono = id;
 
+//variaveis de stamina
+dano_stamina = 1 / FPS;
+
 //variaveis para tecla de interação
 tecla = noone;
 alcance_tecla = 30;
@@ -56,7 +59,7 @@ aplica_velocidade = function()
         var _dir = point_direction(0, 0, _xaxis, _yaxis);
         
         //aplicando as velocidades
-        var _spd = upgrade_valor("status_velocidade") * 2 / 100;
+        var _spd = upgrade_valor("velocidade") * 2 / 100;
         hspd = lengthdir_x(_spd, _dir);
         vspd = lengthdir_y(_spd, _dir);
     }
@@ -314,7 +317,7 @@ estado_desativado = function()
         //se estiver fora da mina, recarrega a stamina
         if (!array_contains(global.rooms_mina, room))
         {
-            global.dados.stamina_atual = upgrade_valor("status_stamina");
+            global.dados.stamina_atual = upgrade_valor("stamina");
         }
         //se estiver na mina
         else
@@ -322,7 +325,7 @@ estado_desativado = function()
             //perdendo stamina aos poucos
             if (!global.transicao)
             {
-                global.dados.stamina_atual -= 1 / FPS;
+                global.dados.stamina_atual -= dano_stamina;
             }
             
             //se acabar, vai pro estado de desmaio

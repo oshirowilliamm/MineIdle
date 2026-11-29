@@ -12,6 +12,8 @@ bloco = noone;
 seletor = noone;
 
 
+
+
 //metodos auxiliares
 segue_player = function()
 {
@@ -93,9 +95,6 @@ linha_mineracao = function()
     }
 }
 
-
-
-//metodos de mineração
 inicia_golpe = function()
 {
     visible = true;
@@ -106,6 +105,7 @@ encerra_golpe = function()
     visible = false;
 }
 
+//metodos de mineração
 efeito_numero = function(_dano, _critico)
 {
     var _variaveis = {};
@@ -128,6 +128,8 @@ efeito_numero = function(_dano, _critico)
             cor: cor_negativo,
             scale_inicial: 1.5
         }
+        
+        toca_som(snd_critico, .1);
     }
     
     //criando o numero
@@ -138,6 +140,39 @@ efeito_numero = function(_dano, _critico)
     instance_create_depth(_x, _y, -9999, obj_efx_numero, _variaveis);
 }
 
+critico = function()
+{
+    //se aconteceu o critico, retorna true ou false
+    return random(100) < upgrade_valor("chance_critico");
+    //return random(100) < 100;
+}
+
+calcula_dano = function(_critico)
+{
+    var _dano = global.picareta.dano;
+    
+    //se tiver critico, recalcula o dano
+    if (_critico)
+    {
+        _dano += global.picareta.dano * 2;
+    }
+    
+    return _dano;
+}
+
+stamina_critico = function(_critico)
+{
+    if (_critico)
+    {
+        //calculando porcentagem do critico_stamina
+        if (random(100) < upgrade_valor("critico_stamina"))
+        {
+            //chamando o metodo da stamina
+            obj_hud_stamina.recupera_stamina();
+        }
+    }
+}
+
 aplica_golpe = function()
 {
     if (global.dados.stamina_atual > 0)
@@ -145,19 +180,15 @@ aplica_golpe = function()
         //dando dano
         if (bloco)
         {
-            var _dano = global.picareta.dano;
-            var _critico = false;
-            
-            //calculando o dano critico se tiver
-            if (random(100) < upgrade_valor("acao_chance_critico"))
-            {
-                _dano += global.picareta.dano * 2;
-                _critico = true;
-                toca_som(snd_critico, .1);
-            }
+            //pegando o dano e o critico
+            var _critico = critico();
+            var _dano = calcula_dano(_critico);
             
             //aplicando dano
             bloco.recebe_dano(_dano, _critico);
+            
+            //critico stamina
+            stamina_critico(_critico);
             
             //efeito de numero
             efeito_numero(_dano, _critico);
@@ -167,8 +198,6 @@ aplica_golpe = function()
         cooldown_atual = global.picareta.cooldown;
     }
 }
-
-
 
 //metodos de selecao
 meu_seletor = function()

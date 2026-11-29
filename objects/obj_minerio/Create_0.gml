@@ -55,7 +55,7 @@ cria_drop = function(_minerio)
     var _qtd = 1;
     
     //verificando a chance de dropar mais de um
-    if (random(100) < upgrade_valor("acao_drop_duplo"))
+    if (random(100) < upgrade_valor("drop_duplo"))
     {
         _qtd += 1;
         toca_som(snd_drop_duplo, .2);

@@ -367,7 +367,7 @@ depth = -99999;
         noclip_anterior = noclip;
 
         //stamina infinita
-        if (stamina_infinita) global.dados.stamina_atual = upgrade_valor("status_stamina");
+        if (stamina_infinita) global.dados.stamina_atual = upgrade_valor("stamina");
 
         //mochila infinita (zera o peso todo frame; ao desligar, soma os itens de novo)
         if (mochila_infinita) global.mochila.peso_atual = 0;
@@ -459,7 +459,7 @@ depth = -99999;
     {
         var _pedra = global.pedra_atual;
         var _peso  = global.minerios[$ _pedra].peso;
-        var _qtd   = floor((upgrade_valor("equip_mochila") - global.mochila.peso_atual) / _peso);
+        var _qtd   = floor((upgrade_valor("mochila") - global.mochila.peso_atual) / _peso);
         if (_qtd <= 0) return;
 
         global.mochila.itens[$ _pedra] = (global.mochila.itens[$ _pedra] ?? 0) + _qtd;
@@ -985,8 +985,8 @@ depth = -99999;
 
         var _txt = string("{0}\nx {1}  y {2}\ndepth {3}\nstamina {4}/{5}\nmochila {6}/{7}",
             nome_estado(_p), round(_p.x), round(_p.y), _p.depth,
-            round(global.dados.stamina_atual), upgrade_valor("status_stamina"),
-            global.mochila.peso_atual, upgrade_valor("equip_mochila"));
+            round(global.dados.stamina_atual), upgrade_valor("stamina"),
+            global.mochila.peso_atual, upgrade_valor("mochila"));
 
         caixa_texto(_gx + 40, _gy - 120, _txt, c_white, .5);
     }

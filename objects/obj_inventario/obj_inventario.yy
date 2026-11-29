@@ -10,8 +10,8 @@
   "name":"obj_inventario",
   "overriddenProperties":[],
   "parent":{
-    "name":"HUD",
-    "path":"folders/Objects/HUD.yy",
+    "name":"Inventario",
+    "path":"folders/Objects/Vila/Inventario.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -6,10 +6,11 @@ function cria_upgrade(_info) constructor
     custo_base      = _info.custo_base;
     level_max       = _info.level_max;
     level_atual     = 0;
-    aumento_custo   = _info.aumento_custo;      //multiplicador do custo
-    valor_base      = _info.valor_base;         //valor no level 0
-    incremento      = _info.incremento;         //quanto soma por level
-    sufixo          = _info[$ "sufixo"] ?? "";  //opcional
+    aumento_custo   = _info.aumento_custo;          //multiplicador do custo
+    valor_base      = _info.valor_base;             //valor no level 0
+    incremento      = _info.incremento;             //quanto soma por level
+    sufixo          = _info[$ "sufixo"] ?? "";      //sufixo na descrição
+    soma_em         = _info[$ "soma_em"] ?? "";     //se for upgrade repetido, soma seu valor
     
     //calcula o custo do prox nivel
     static get_custo = function()
@@ -28,19 +29,45 @@ global.upgrades =
 {
     #region STATUS (atributos base do sapo)
     
-    status_stamina: new cria_upgrade(
+    stamina: new cria_upgrade(
     {
         nome:           "Estamina I",
-        descricao:      "Aumenta sua capacidade de estamina.",
+        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]10[/].",
         sprite:         0,
         custo_base:     20,
         level_max:      1,
         aumento_custo:  1.5,
         valor_base:     50,
-        incremento:     50
+        incremento:     10
     }),
     
-    status_velocidade: new cria_upgrade(
+    stamina2: new cria_upgrade(
+    {
+        nome:           "Estamina II",
+        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]50[/].",
+        sprite:         0,
+        custo_base:     20,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     50,
+        soma_em:        "stamina"
+    }),
+    
+    stamina3: new cria_upgrade(
+    {
+        nome:           "Estamina III",
+        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]100[/].",
+        sprite:         0,
+        custo_base:     20,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     100,
+        soma_em:        "stamina"
+    }),
+    
+    velocidade: new cria_upgrade(
     {
         nome:           "Velocidade Anfíbia",
         descricao:      "Aumenta sua velocidade de movimentação.",
@@ -57,10 +84,10 @@ global.upgrades =
     
     #region EQUIP (ferramentas e utilitários)
     
-    equip_mochila: new cria_upgrade(
+    mochila: new cria_upgrade(
     {
         nome:           "Mochila I",
-        descricao:      "Aumenta a capacidade da sua mochila na mina.",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]10kg[/].",
         sprite:         1,
         custo_base:     30,
         level_max:      5,
@@ -70,38 +97,66 @@ global.upgrades =
         sufixo:         "kg"
     }),
     
-    equip_alcance_lanterna: new cria_upgrade(
+    mochila2: new cria_upgrade(
     {
-        nome:           "Alcance da Lanterna",
-        descricao:      "Aumenta o alcance da lanterna.",
+        nome:           "Mochila II",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]50kg[/].",
+        sprite:         1,
+        custo_base:     30,
+        level_max:      5,
+        aumento_custo:  1.6,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "kg",
+        soma_em:        "mochila"
+    }),
+    
+    mochila3: new cria_upgrade(
+    {
+        nome:           "Mochila III",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]100kg[/].",
+        sprite:         1,
+        custo_base:     30,
+        level_max:      5,
+        aumento_custo:  1.6,
+        valor_base:     0,
+        incremento:     100,
+        sufixo:         "kg",
+        soma_em:        "mochila"
+    }),
+    
+    alcance_lanterna: new cria_upgrade(
+    {
+        nome:           "Lanterna",
+        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]10[/].",
         sprite:         2,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
-        valor_base:     .3,
-        incremento:     .1
+        valor_base:     30,
+        incremento:     10
     }),
     
-    equip_ima_coleta: new cria_upgrade(
+    alcance_coleta: new cria_upgrade(
     {
-        nome:           "Imã de Coleta",
-        descricao:      "Aumenta o alcance de coleta dos minérios.",
+        nome:           "Ímã de Coleta",
+        descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]20[/].",
         sprite:         6,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     25,
-        incremento:     5
+        incremento:     20
     }),
     
     #endregion
     
     #region AÇÃO (ato de minerar)
     
-    acao_chance_critico: new cria_upgrade(
+    chance_critico: new cria_upgrade(
     {
-        nome:           "Chance de Crítico",
-        descricao:      "Ao minerar, tem chance de um golpe crítico que causa o dobro de dano.",
+        nome:           "Golpe Crítico",
+        descricao:      "Aumenta a [cor_critico]chance de crítico[/] da picareta em [cor_valor]5%[/].",
         sprite:         3,
         custo_base:     50,
         level_max:      5,
@@ -111,10 +166,23 @@ global.upgrades =
         sufixo:         "%"
     }),
     
-    acao_drop_duplo: new cria_upgrade(
+    critico_stamina: new cria_upgrade(
     {
-        nome:           "Chance do Drop",
-        descricao:      "Chance do bloco deixar 2 drops em vez de 1.",
+        nome:           "Estamina de Crítico",
+        descricao:      "Sempre que você der um [cor_critico]dano crítico[/], tem [cor_valor]5%[/] de chance de recuperar [cor_stamina]estamina[/]",
+        sprite:         0,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     5,
+        sufixo:         "%"
+    }),
+    
+    drop_duplo: new cria_upgrade(
+    {
+        nome:           "Drop Duplo",
+        descricao:      "Aumenta a chance do minério deixar [cor_minerio]2 drops[/] em [cor_valor]5%[/].",
         sprite:         4,
         custo_base:     30,
         level_max:      3,
@@ -128,7 +196,7 @@ global.upgrades =
     
     #region MINA (geração do mundo)
     
-    mina_mais_minerios: new cria_upgrade(
+    mais_minerios: new cria_upgrade(
     {
         nome:           "Mais Minérios",
         descricao:      "Aparece mais minérios do que pedras.",
@@ -141,7 +209,7 @@ global.upgrades =
         sufixo:         "%"
     }),
     
-    mina_minerios_raros: new cria_upgrade(
+    raros_mais_cedo: new cria_upgrade(
     {
         nome:           "Minérios Raros!",
         descricao:      "Minérios raros começam a aparecer antes.",
@@ -158,10 +226,10 @@ global.upgrades =
     
     #region VENDA (multiplicadores de dinheiro)
     
-    venda_valor_bruto: new cria_upgrade(
+    valor_minerio: new cria_upgrade(
     {
-        nome:           "Aumenta Valor do Minério",
-        descricao:      "Aumenta o valor de venda dos minérios.",
+        nome:           "Valor dos Minérios I",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]50%[/].",
         sprite:         9,
         custo_base:     30,
         level_max:      3,
@@ -171,31 +239,33 @@ global.upgrades =
         sufixo:         "%"
     }),
     
-    venda_valor_puro: new cria_upgrade(
+    valor_minerio2: new cria_upgrade(
     {
-        nome:           "Aumenta Valor do Minério Puro",
-        descricao:      "Aumenta o valor de venda dos minérios puros.",
-        sprite:         10,
+        nome:           "Valor dos Minérios II",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]100%[/].",
+        sprite:         9,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     50,
-        sufixo:         "%"
+        incremento:     100,
+        sufixo:         "%",
+        soma_em:        "valor_minerio"
     }),
     
-    venda_valor_refinado: new cria_upgrade(
+    valor_minerio3: new cria_upgrade(
     {
-        nome:           "Aumenta Valor do Minério Refinado",
-        descricao:      "Aumenta o valor de venda dos minérios refinados.",
-        sprite:         11,
+        nome:           "Valor dos Minérios III",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]500%[/].",
+        sprite:         9,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     50,
-        sufixo:         "%"
-    })
+        incremento:     500,
+        sufixo:         "%",
+        soma_em:        "valor_minerio"
+    }),
     
     #endregion
 }
@@ -204,7 +274,22 @@ global.upgrades =
 //função para consultar o upgrade
 function upgrade_valor(_id)
 {
+    //pegando o valor do upgrade
     var _valor = global.upgrades[$ _id].get_valor();
     
+    //se for upgrade repetido, soma os valores
+    var _chaves = struct_get_names(global.upgrades);
+    
+    for (var i = 0; i < array_length(_chaves); i++)
+    {
+        var _upgrade = global.upgrades[$ _chaves[i]];
+        
+        if (_upgrade.soma_em == _id)
+        {
+            _valor += _upgrade.get_valor();
+        }
+    }
+    
+    //retornando o valor
     return _valor;
 }

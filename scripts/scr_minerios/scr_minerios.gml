@@ -9,7 +9,7 @@ function Minerio(_nome, _sprite, _cor, _valor, _peso = 1) constructor
     
     static get_valor = function()
     {
-        return valor * (1 + upgrade_valor("venda_valor_refinado") / 100);
+        return valor * (1 + upgrade_valor("valor_minerio") / 100);
     }
 }
 
@@ -21,7 +21,7 @@ function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _tempo = 0)
     
     static get_valor = function()
     {
-        return valor * (1 + upgrade_valor("venda_valor_bruto") / 100);
+        return valor * (1 + upgrade_valor("valor_minerio") / 100);
     }
     
     if (_tempo > 0)
@@ -46,7 +46,7 @@ function MinerioPuro(_nome, _sprite, _cor, _valor, _peso, _tempo = 0)
 {
     static get_valor = function()
     {
-        return valor * (1 + upgrade_valor("venda_valor_puro") / 100);
+        return valor * (1 + upgrade_valor("valor_minerio") / 100);
     }
     
     if (_tempo > 0) 

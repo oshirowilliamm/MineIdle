@@ -95,7 +95,8 @@ cria_info = function()
     //so mostra se n esta bloqueado
     if (estado == "bloqueado") return;
     
-    info = instance_create_depth(x, y, -999, obj_upgrade_info, {dados_upgrade: dados});
+    var _struct = {dados_upgrade: dados, id_upgrade: upgrade};
+    info = instance_create_depth(x, y, -999, obj_upgrade_info, _struct);
 }
 
 selecao = function()

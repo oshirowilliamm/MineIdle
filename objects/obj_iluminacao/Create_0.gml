@@ -21,8 +21,8 @@ luz_player = function(_cam_x, _cam_y)
         var _flick = random_range(-0.01, 0.01);
         
         //dados da iluminação
-        var _alcance = upgrade_valor("equip_alcance_lanterna");
-        var _brilho = (_alcance* 2) + (_flick * 2);
+        var _alcance = upgrade_valor("alcance_lanterna") / 100;
+        var _brilho = (_alcance * 2) + (_flick * 2);
         var _escala = _alcance + _flick;
         
         //se tiver na vila, o alcance fica grandão

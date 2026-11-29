@@ -15,7 +15,7 @@ grav = .3;
 flutuando = false;
 
 //variaveis de coleta
-raio_player = upgrade_valor("equip_ima_coleta");
+raio_player = upgrade_valor("alcance_coleta");
 raio_coleta = 10;
 tempo_andar = 30;
 timer_andar = tempo_andar;
@@ -73,9 +73,9 @@ coleta = function(_dist)
     if (_dist <= raio_coleta)
     {
         //mandando o drop pra mochila
-        if (instance_exists(obj_hud))
+        if (instance_exists(obj_hud_mochila))
         {
-            array_push(obj_hud.itens_caindo, 
+            array_push(obj_hud_mochila.itens_caindo, 
             {
                 vspd: 0,
                 y: -5,
@@ -104,7 +104,7 @@ atrai = function()
     if (!instance_exists(obj_player)) return;
     
     //validações
-    var _verifica_peso = global.mochila.peso_atual < upgrade_valor("equip_mochila");
+    var _verifica_peso = global.mochila.peso_atual < upgrade_valor("mochila");
     var _timer_acabou = timer_andar <= 0;
     var _dist = point_distance(x, y, obj_player.x, obj_player.yy);
     var _dentro_raio = _dist <= raio_player;
