@@ -42,6 +42,7 @@ pega_chances = function(_minerio)
         rocha1: _minerio.rocha1.chance * _upgrade_minerio1,
         rocha2: _minerio.rocha2.chance * _upgrade_minerio2,
         cristal: _minerio.cristal.chance * _upgrade_cristal,
+        explosivo: upgrade_valor("bloco_explosivo")
     }
     
     //nas primeiras runs n tem o minerio 2
@@ -61,7 +62,7 @@ tem_minerio = function(_col, _linha)
     
     //bloco invalido
     var _tipo = global.blocos_struct[_col][_linha];
-    if (_tipo == undefined || _tipo == "vazio") return false;
+    if (_tipo == undefined || _tipo == "vazio" || _tipo == "explosivo") return false;
     
     //retornando se for rocha
     return global.minerios[$ _tipo].tipo == "rocha";
@@ -110,6 +111,10 @@ sorteia_bloco = function(_col, _linha)
     _limite += _chances.rocha1;
     if (_sorteio < _limite) return _minerios.rocha1.nome;
     
+    //se for bloco explosivo
+    _limite += _chances.explosivo;
+    if (_sorteio < _limite) return "explosivo";
+    
     //se for veia
     var _veia = minerios_veias(_col, _linha);
     if (_veia != undefined) return _veia;
@@ -138,8 +143,16 @@ cria_bloco = function(_col, _linha)
     var _tipo = global.blocos_struct[_col, _linha];
     if (_tipo == "vazio") return;
     
-    //criando o bloco
-    instance_create_layer(_x, _y, layer, obj_minerio, {tipo_bloco: _tipo});
+    //criando bloco explosivo
+    if (_tipo == "explosivo")
+    {
+        instance_create_layer(_x, _y, layer, obj_bloco_explosivo);
+    }
+    //criando bloco normal
+    else
+    {
+        instance_create_layer(_x, _y, layer, obj_minerio, {tipo_bloco: _tipo});
+    }
 }
 
 //criando os blocos apenas perto da camera

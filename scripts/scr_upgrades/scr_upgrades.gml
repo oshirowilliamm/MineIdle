@@ -287,6 +287,19 @@ global.upgrades =
         sufixo:         "%"
     }),
     
+    bloco_explosivo: new cria_upgrade(
+    {
+        nome:           "Blocos Explosivos!",
+        descricao:      "Aumenta a chance de aparecer [cor_picareta]blocos explosivos[/] em [cor_valor]2%[/].",
+        sprite:         7,
+        custo_base:     30,
+        level_max:      3,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     2,
+        sufixo:         "%"
+    }),
+    
     #endregion
     
     #region VENDA (multiplicadores de dinheiro)

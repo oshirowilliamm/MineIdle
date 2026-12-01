@@ -3,5 +3,5 @@ morre();
 regenera_vida();
 
 //efeitos
-retorna_squash();
+escala.retorna();
 retorna_efeito_brilho();

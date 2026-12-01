@@ -1,7 +1,7 @@
 depth = -y;
 
 //efeitos
-inicia_efeito_squash();
+escala = new efeito_escala();
 inicia_efeito_brilho();
 
 //se o gerador n passou o tipo_bloco, coloca o padrão como a pedra 1
@@ -46,6 +46,8 @@ recebe_dano = function(_dano, _critico = false)
     if (_dano <= 0)
     {
         toca_som(snd_hit_bloco_errado, .2);
+        screenshake(2);
+        escala.squash(.8);
         return;
     }
     
@@ -64,7 +66,7 @@ recebe_dano = function(_dano, _critico = false)
     //efeitos
     toca_som(snd_hit_bloco, .4);
     screenshake(2);
-    efeito_squash(.8, .8);
+    escala.squash(.8);
     aplica_efeito_brilho(_critico ? cor_negativo : c_white);
 }
 
@@ -89,15 +91,20 @@ cria_drop = function()
     }
 }
 
+marca_quebrado = function()
+{
+    //marcando o bloco como quebrado na struct
+    var _col   = floor((x - X_INICIAL) / BLOCO_WIDTH);
+    var _linha = floor((y - Y_INICIAL) / BLOCO_HEIGHT);
+    
+    global.blocos_struct[_col][_linha] = "vazio";
+}
+
 morre = function()
 {
     if (vida <= 0)
     {
-        //marcando o bloco como quebrado na struct
-        var _col   = floor((x - X_INICIAL) / BLOCO_WIDTH);
-        var _linha = floor((y - Y_INICIAL) / BLOCO_HEIGHT);
-        
-        global.blocos_struct[_col][_linha] = "vazio";
+        marca_quebrado();
         
         //efeitos
         toca_som(snd_bloco_destruindo);
