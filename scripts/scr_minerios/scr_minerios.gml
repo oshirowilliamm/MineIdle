@@ -10,6 +10,7 @@ function cria_minerio(_info) constructor
     vida            = _info[$ "vida"] ?? 0;
     tempo_refina    = _info[$ "tempo_refina"] ?? 0;
     tem_upgrade     = _info[$ "tem_upgrade"] ?? true;
+    picareta        = _info[$ "picareta"] ?? 0;
     
     //calcula o valor de venda
     static get_valor = function()
@@ -60,7 +61,8 @@ global.minerios =
         valor:          40,
         peso:           6,
         vida:           200,
-        tempo_refina:   6 * FPS
+        tempo_refina:   6 * FPS,
+        picareta:       1
     }),
     
     b1_cristal: new cria_minerio(
@@ -72,7 +74,8 @@ global.minerios =
         valor:          600,
         peso:           10,
         vida:           700,
-        tempo_refina:   24 * FPS
+        tempo_refina:   24 * FPS,
+        picareta:       1
     }),
     
     //puros

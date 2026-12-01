@@ -1,0 +1,1 @@
+texto_scribble_ext(x, y, texto, .5,, 1, 1,, alpha,, typist);

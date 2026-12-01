@@ -125,6 +125,7 @@
     {"id":{"name":"fnt_pixel","path":"fonts/fnt_pixel/fnt_pixel.yy",},},
     {"id":{"name":"fnt_upgrade_info","path":"fonts/fnt_upgrade_info/fnt_upgrade_info.yy",},},
     {"id":{"name":"scribble_fallback_font","path":"fonts/scribble_fallback_font/scribble_fallback_font.yy",},},
+    {"id":{"name":"obj_aviso_picareta","path":"objects/obj_aviso_picareta/obj_aviso_picareta.yy",},},
     {"id":{"name":"obj_balanca","path":"objects/obj_balanca/obj_balanca.yy",},},
     {"id":{"name":"obj_barril1","path":"objects/obj_barril1/obj_barril1.yy",},},
     {"id":{"name":"obj_botao_mult","path":"objects/obj_botao_mult/obj_botao_mult.yy",},},

@@ -182,18 +182,38 @@ aplica_golpe = function()
         //dando dano
         if (bloco)
         {
-            //pegando o dano e o critico
-            var _critico = critico();
-            var _dano = calcula_dano(_critico);
-            
-            //aplicando dano
-            bloco.recebe_dano(_dano, _critico);
-            
-            //critico stamina
-            stamina_critico(_critico);
-            
-            //efeito de numero
-            efeito_numero(_dano, _critico);
+            //se tem a picareta necessária pra quebrar 
+            if (global.nivel_picareta >= bloco.dados.picareta)
+            {
+                //pegando o dano e o critico
+                var _critico = critico();
+                var _dano = calcula_dano(_critico);
+                
+                //aplicando dano
+                bloco.recebe_dano(_dano, _critico);
+                
+                //critico stamina
+                stamina_critico(_critico);
+                
+                //efeito de numero
+                efeito_numero(_dano, _critico);
+            }
+            //se n tem
+            else
+            {
+                //da 0 de dano
+                bloco.recebe_dano(0, false);
+                
+                //efeito do aviso
+                var _x = obj_player.x;
+                var _y = obj_player.yy - 20;
+                var _struct = {texto: "Preciso de uma picareta melhor!"};
+                
+                if (!instance_exists(obj_aviso_picareta))
+                {
+                    instance_create_depth(_x, _y, -9999, obj_aviso_picareta, _struct);
+                }
+            }
         }
         
         //aplicando o cooldown
