@@ -1,4 +1,4 @@
-alpha = 1;
+alpha = .9;
 angle = 0;
 
 //variaveis de movimentação

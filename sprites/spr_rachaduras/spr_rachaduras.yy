@@ -29,8 +29,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Minerios",
-    "path":"folders/Sprites/Minerios.yy",
+    "name":"Blocos",
+    "path":"folders/Sprites/Minerios/Blocos.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

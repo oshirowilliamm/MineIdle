@@ -32,7 +32,12 @@ scribble_color_set("cor_lesma", #C9B9A6);
 
 //minerios
 #macro cor_b1_pedra     #292961
+scribble_color_set("cor_b1_pedra", #292961);
 #macro cor_b1_rocha1    #68377B
+scribble_color_set("cor_b1_rocha1", #68377B);
 #macro cor_b1_rocha2    #D7897A
+scribble_color_set("cor_b1_rocha2", #D7897A);
 #macro cor_b1_cristal1  #4B8623
-#macro cor_b1_cristal2  #D259AC
+scribble_color_set("cor_b1_cristal1", #4B8623);
+#macro cor_b1_cristal  #D259AC
+scribble_color_set("cor_b1_cristal", #D259AC);

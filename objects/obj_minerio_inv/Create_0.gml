@@ -35,7 +35,7 @@ bloqueando_item = function()
     if (global.refinacao_aberta)
     {
         //tirando a interação das pedras e dos refinados
-        if (string_pos("_pedra", item) != 0 || categoria == "refinados")
+        if (minerio.tipo == "pedra" || categoria == "refinados")
         {
             bloqueado = true;
         }
@@ -86,7 +86,7 @@ interage_shop = function()
     }
     
     //vendendo minerio
-    if (global.mouse_pressed)
+    if (global.mouse_clicado)
     {
         var _qtd = global.inventario_global[$ categoria][$item];
         var _qtd_venda = 0;

@@ -16,5 +16,5 @@ global.inventario_global =
 //ordem dos minerios no livros
 global.paginas_livro = 
 [
-    ["b1_pedra", "b1_rocha1", "b1_rocha2", "b1_cristal1", "b1_cristal2"],
+    ["b1_pedra", "b1_rocha1", "b1_rocha2", "b1_cristal"],
 ]

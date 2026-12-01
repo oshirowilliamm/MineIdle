@@ -11,7 +11,8 @@ y_livro = (display_get_gui_height() / 2) + 60;
 texto_xscale = .15;
 texto_yscale = .15;
 espaco_x = 130;
-espaco_y = 110;
+espaco_y = 130;
+espaco_y_linha = 65;
 
 //variaveis de controle
 inventario = false;
@@ -88,7 +89,7 @@ cria_pagina = function()
         var _item = _pagina[i];
         
         //centralizando so a pedra
-        if (string_pos("_pedra", _item) != 0)
+        if (global.minerios[$ _item].tipo == "pedra")
         {
             var _infos = {item: _item, categoria: "minerios", sprite: spr_minerios};
             instance_create_depth(_x + espaco_x, _yinicial, -9999, obj_minerio_inv, _infos);
@@ -123,7 +124,7 @@ desenha_linhas = function()
 {
     if (!desenhar) return;
     
-    var _total_linhas = 5;
+    var _total_linhas = array_length(global.paginas_livro[pagina_atual]);
     
     var _x1 = x_livro + 48;
     var _x2 = x_livro + 420;
@@ -131,7 +132,7 @@ desenha_linhas = function()
     
     for (var i = 0; i < _total_linhas; i++)
     {
-        var _y =  _yinicial + (i * espaco_y) + 50;
+        var _y =  _yinicial + (i * espaco_y) + espaco_y_linha;
         draw_line_width_colour(_x1, _y, _x2, _y, 4, #DEC6A4, #DEC6A4);
     }
 }
@@ -145,7 +146,7 @@ desenha_inventario = function()
     desenha_linhas();
     
     //selo
-    draw_sprite_ext(spr_selo, 0, x_geral - 223, y_livro + 243, escala, escala, 0, c_white, 1);
+    draw_sprite_ext(spr_selo, 0, x_geral - 221, y_livro + 225, escala, escala, 0, c_white, 1);
     
     //interagindo
     if (mouse_sobre_ui(x_livro, y_livro, spr_livro, escala))

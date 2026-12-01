@@ -50,10 +50,16 @@ depth = -99999;
     mochila_infinita    = false;
     sem_escuridao       = false;
     velocidade_jogo     = 60;
+    turbo_player        = false;
+
+    //quanto o turbo soma nos upgrades de velocidade e lanterna
+    turbo_velocidade    = 200;
+    turbo_lanterna      = 150;
 
     //guardando o estado anterior pra só agir quando mudar
     noclip_anterior     = false;
     mochila_anterior    = false;
+    turbo_anterior      = false;
 
     //picareta
     nivel_picareta_dbg      = global.nivel_picareta;
@@ -374,6 +380,15 @@ depth = -99999;
         else if (mochila_anterior) recalcula_peso();
         mochila_anterior = mochila_infinita;
 
+        //turbo: soma no valor base só quando liga e tira quando desliga
+        if (turbo_player != turbo_anterior)
+        {
+            var _sinal = turbo_player ? 1 : -1;
+            global.upgrades.velocidade.valor_base       += turbo_velocidade * _sinal;
+            global.upgrades.alcance_lanterna.valor_base += turbo_lanterna * _sinal;
+        }
+        turbo_anterior = turbo_player;
+
         //escuridão
         with (obj_iluminacao) visible = !other.sem_escuridao;
 
@@ -440,7 +455,7 @@ depth = -99999;
                 soma_item("minerios", _item, 10);
 
                 //pedra não tem puro nem refinado
-                if (string_pos("_pedra", _item) != 0) continue;
+                if (global.minerios[$ _item].tipo == "pedra") continue;
 
                 soma_item("puros", _item + "_puro", 10);
                 soma_item("refinados", _item + "_refinado", 10);
@@ -498,7 +513,6 @@ depth = -99999;
 
     desbloqueia_lojas = function()
     {
-        global.refinacao_bloqueada = false;
         global.upgrades_bloqueado  = false;
         log_debug("Refinação e upgrades desbloqueados");
     }
@@ -611,6 +625,7 @@ depth = -99999;
         dbg_checkbox(ref_create(id, "noclip"), "Noclip (F5)");
         dbg_checkbox(ref_create(id, "stamina_infinita"), "Stamina infinita (F6)");
         dbg_checkbox(ref_create(id, "mochila_infinita"), "Mochila infinita");
+        dbg_checkbox(ref_create(id, "turbo_player"), "Turbo (velocidade e lanterna)");
 
         dbg_section("Picareta", false);
         dbg_slider_int(ref_create(id, "nivel_picareta_dbg"), 0, array_length(global.tipos_picareta) - 1, "Tipo");
@@ -1022,7 +1037,7 @@ depth = -99999;
 
         var _col   = floor((_b.x - X_INICIAL) / BLOCO_WIDTH);
         var _linha = floor((_b.y - Y_INICIAL) / BLOCO_HEIGHT);
-        var _regen = (_b.vida < _b.max_vida) ? string_format(_b.timer / game_get_speed(gamespeed_fps), 1, 1) + "s" : "-";
+        var _regen = (_b.vida < _b.max_vida) ? string_format(_b.timer_regen / game_get_speed(gamespeed_fps), 1, 1) + "s" : "-";
 
         var _txt = string("{0} ({1})\nvida {2}/{3}\nregenera em {4}\ncoluna {5}  linha {6}\ndepth {7}",
             _b.dados.nome, _b.tipo_bloco, _b.vida, _b.max_vida, _regen,

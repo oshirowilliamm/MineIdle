@@ -19,7 +19,6 @@ global.pedra_atual = "b1_pedra";
 
 //variavel para desbloquear as lojas
 global.refinacao_aberta = false;
-global.refinacao_bloqueada = false;
 global.upgrades_bloqueado = false;
 
 //variavel do botão de multiplicação do shop

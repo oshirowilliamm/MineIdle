@@ -45,7 +45,7 @@ brilho_minerio = function(_cam_x, _cam_y)
     with (obj_minerio) 
     {
         //tirando a pedra
-        if (string_pos("_pedra", tipo_bloco) == 0)
+        if (dados.tipo != "pedra")
         {
             //posição
             var _x = x - _cam_x;

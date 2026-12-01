@@ -1,85 +1,144 @@
-//minerio base e refinado
-function Minerio(_nome, _sprite, _cor, _valor, _peso = 1) constructor 
+//função criadora de minerios
+function cria_minerio(_info) constructor
 {
-    nome    = _nome;
-    sprite  = _sprite;
-    cor     = _cor;
-    valor   = _valor;
-    peso    = _peso;
+    nome            = _info.nome;
+    tipo            = _info.tipo;   //pedra, rocha ou cristal
+    sprite          = _info.sprite;
+    cor             = _info.cor;
+    valor           = _info.valor;
+    peso            = _info[$ "peso"] ?? 1;
+    vida            = _info[$ "vida"] ?? 0;
+    tempo_refina    = _info[$ "tempo_refina"] ?? 0;
+    tem_upgrade     = _info[$ "tem_upgrade"] ?? true;
     
+    //calcula o valor de venda
     static get_valor = function()
     {
+        //se n recebe upgrade, retorna o valor base
+        if (!tem_upgrade) return valor;
+        
+        //valor com upgrade
         return valor * (1 + upgrade_valor("valor_minerio") / 100);
-    }
-}
-
-//minerio bruto
-function MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida, _tempo = 0)
-: Minerio(_nome, _sprite, _cor, _valor, _peso) constructor
-{
-    vida = _vida;
-    
-    static get_valor = function()
-    {
-        return valor * (1 + upgrade_valor("valor_minerio") / 100);
-    }
-    
-    if (_tempo > 0)
-    {
-        tempo_refina = _tempo * FPS;
-    }
-}
-
-//bloco de pedra
-function Pedra(_nome, _sprite, _cor, _valor, _peso, _vida) 
-: MinerioBruto(_nome, _sprite, _cor, _valor, _peso, _vida) constructor
-{
-    static get_valor = function()
-    {
-        return valor;
-    }
-}
-
-//minerio puro
-function MinerioPuro(_nome, _sprite, _cor, _valor, _peso, _tempo = 0) 
-: Minerio(_nome, _sprite, _cor, _valor, _peso) constructor 
-{
-    static get_valor = function()
-    {
-        return valor * (1 + upgrade_valor("valor_minerio") / 100);
-    }
-    
-    if (_tempo > 0) 
-    {
-        tempo_refina = _tempo * FPS;
     }
 }
 
 global.minerios = 
 {
     #region Bioma 1
-        
-        //brutos
-        //nome, index da sprite, cor, valor, peso, vida, stamina perdida, tempo pra refinação
-        b1_pedra:    new Pedra("Stone", 0, cor_b1_pedra, 1, 1,  10),
-        b1_rocha1:   new MinerioBruto("Ametilita", 1, cor_b1_rocha1,   10, 4,  25,   3),
-        b1_rocha2:   new MinerioBruto("Malacuru",  2, cor_b1_rocha2,   40, 6,  60,   6),
-        b1_cristal1: new MinerioBruto("Pererita",  3, cor_b1_cristal1, 150, 8,  120, 12), 
-        b1_cristal2: new MinerioBruto("Diarã",     4, cor_b1_cristal2, 600, 10, 300, 24),
-        
-        //puros
-        //nome, index da sprite, cor, valor, peso, tempo pra refinação
-        b1_rocha1_puro:   new MinerioPuro("Pure Ametilita", 0, cor_b1_rocha1,   50, 4,   6),
-        b1_rocha2_puro:   new MinerioPuro("Pure Malacuru",  1, cor_b1_rocha2,   200, 6,  12),
-        b1_cristal1_puro: new MinerioPuro("Pure Pererita",  2, cor_b1_cristal1, 800, 8,  24),
-        b1_cristal2_puro: new MinerioPuro("Pure Diarã",     3, cor_b1_cristal2, 3500, 10, 36),
-        
-        //refinados
-        //nome, index da sprite, cor, valor, peso
-        b1_rocha1_refinado:   new Minerio("Ametilita Bar",  0, cor_b1_rocha1,   60, 4),
-        b1_rocha2_refinado:   new Minerio("Malacuru Bar",   1, cor_b1_rocha2,   250, 6),
-        b1_cristal1_refinado: new Minerio("Pererita Jewel", 2, cor_b1_cristal1, 1000, 8),
-        b1_cristal2_refinado: new Minerio("Diarã Jewel",    3, cor_b1_cristal2, 4000, 10),
-        
-     #endregion
+    
+    //brutos
+    b1_pedra: new cria_minerio(
+    {
+        nome:           "Stone",
+        tipo:           "pedra",
+        sprite:         0,
+        cor:            cor_b1_pedra,
+        valor:          1,
+        peso:           1,
+        vida:           50,
+        tem_upgrade:    false
+    }),
+    
+    b1_rocha1: new cria_minerio(
+    {
+        nome:           "Ametilita",
+        tipo:           "rocha",
+        sprite:         1,
+        cor:            cor_b1_rocha1,
+        valor:          10,
+        peso:           4,
+        vida:           100,
+        tempo_refina:   3 * FPS
+    }),
+    
+    b1_rocha2: new cria_minerio(
+    {
+        nome:           "Malacuru",
+        tipo:           "rocha",
+        sprite:         2,
+        cor:            cor_b1_rocha2,
+        valor:          40,
+        peso:           6,
+        vida:           200,
+        tempo_refina:   6 * FPS
+    }),
+    
+    b1_cristal: new cria_minerio(
+    {
+        nome:           "Diarã",
+        tipo:           "cristal",
+        sprite:         3,
+        cor:            cor_b1_cristal,
+        valor:          600,
+        peso:           10,
+        vida:           700,
+        tempo_refina:   24 * FPS
+    }),
+    
+    //puros
+    b1_rocha1_puro: new cria_minerio(
+    {
+        nome:           "Pure Ametilita",
+        tipo:           "rocha",
+        sprite:         0,
+        cor:            cor_b1_rocha1,
+        valor:          50,
+        peso:           4,
+        tempo_refina:   6 * FPS
+    }),
+    
+    b1_rocha2_puro: new cria_minerio(
+    {
+        nome:           "Pure Malacuru",
+        tipo:           "rocha",
+        sprite:         1,
+        cor:            cor_b1_rocha2,
+        valor:          200,
+        peso:           6,
+        tempo_refina:   12 * FPS
+    }),
+    
+    b1_cristal_puro: new cria_minerio(
+    {
+        nome:           "Pure Diarã",
+        tipo:           "cristal",
+        sprite:         2,
+        cor:            cor_b1_cristal,
+        valor:          1000,
+        peso:           10,
+        tempo_refina:   36 * FPS
+    }),
+    
+    //refinados
+    b1_rocha1_refinado: new cria_minerio(
+    {
+        nome:           "Ametilita Bar",
+        tipo:           "rocha",
+        sprite:         0,
+        cor:            cor_b1_rocha1,
+        valor:          60,
+        peso:           4
+    }),
+    
+    b1_rocha2_refinado: new cria_minerio(
+    {
+        nome:           "Malacuru Bar",
+        tipo:           "rocha",
+        sprite:         1,
+        cor:            cor_b1_rocha2,
+        valor:          250,
+        peso:           6
+    }),
+    
+    b1_cristal_refinado: new cria_minerio(
+    {
+        nome:           "Diarã Jewel",
+        tipo:           "cristal",
+        sprite:         2,
+        cor:            cor_b1_cristal,
+        valor:          2000,
+        peso:           10
+    }),
+    
+    #endregion
 }

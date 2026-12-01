@@ -5,6 +5,7 @@ global.dados =
     
     //stamina
     stamina_atual: 50,
+    
+    //run atual
+    run_atual: 0
 }
-
-global.surf_minerio = -1;

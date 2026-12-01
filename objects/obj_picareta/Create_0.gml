@@ -149,14 +149,14 @@ critico = function()
 
 calcula_dano = function(_critico)
 {
+    //calculando o dano
     var _upgrade = 1 + upgrade_valor("dano_picareta") / 100;
     var _dano = global.picareta.dano * _upgrade;
-    var _dano_total = _dano;
     
     //se tiver critico, recalcula o dano
     if (_critico)
     {
-        _dano += _dano * 2;
+        _dano *= 2;
     }
     
     return _dano;

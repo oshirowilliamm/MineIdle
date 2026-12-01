@@ -41,7 +41,7 @@ drops_caindo = function(_xmochila, _ymochila)
         _item.y += _item.vspd;
         
         //desenhando a sprite
-        draw_sprite_ext(spr_minerios_pequenos, _item.frame, _xmochila, _item.y, global.escala_hud, global.escala_hud, 0, c_white, 1);
+        draw_sprite_ext(spr_minerios_sacola, _item.frame, _xmochila, _item.y, global.escala_hud, global.escala_hud, 0, c_white, 1);
         
         //apagando se chegou na mochila
         if (_item.y >= _ymochila)
@@ -172,7 +172,7 @@ infos = function(_xmochila, _ymochila)
             var _y = _y_inicial + (_linha * _espaco_y);
             
             //sprite
-            draw_sprite_ext(spr_minerios_pequenos, _dados.sprite, _x, _y, global.escala_hud, global.escala_hud, 0, c_white, 1);
+            draw_sprite_ext(spr_minerios_sacola, _dados.sprite, _x, _y, global.escala_hud, global.escala_hud, 0, c_white, 1);
             
             //quantidade
             texto_scribble(_x + 20, _y, "x" + string(_qtd), 1);

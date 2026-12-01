@@ -156,19 +156,6 @@ global.upgrades =
     dano_picareta: new cria_upgrade(
     {
         nome:           "Dano da Picareta I",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]5%[/].",
-        sprite:         9,
-        custo_base:     50,
-        level_max:      5,
-        aumento_custo:  1.5,
-        valor_base:     0,
-        incremento:     5,
-        sufixo:         "%"
-    }),
-    
-    dano_picareta2: new cria_upgrade(
-    {
-        nome:           "Dano da Picareta II",
         descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]10%[/].",
         sprite:         9,
         custo_base:     50,
@@ -176,13 +163,12 @@ global.upgrades =
         aumento_custo:  1.5,
         valor_base:     0,
         incremento:     10,
-        sufixo:         "%",
-        soma_em:        "dano_picareta"
+        sufixo:         "%"
     }),
     
-    dano_picareta3: new cria_upgrade(
+    dano_picareta2: new cria_upgrade(
     {
-        nome:           "Dano da Picareta III",
+        nome:           "Dano da Picareta II",
         descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/].",
         sprite:         9,
         custo_base:     50,
@@ -190,6 +176,20 @@ global.upgrades =
         aumento_custo:  1.5,
         valor_base:     0,
         incremento:     50,
+        sufixo:         "%",
+        soma_em:        "dano_picareta"
+    }),
+    
+    dano_picareta3: new cria_upgrade(
+    {
+        nome:           "Dano da Picareta III",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]100%[/].",
+        sprite:         9,
+        custo_base:     50,
+        level_max:      5,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     100,
         sufixo:         "%",
         soma_em:        "dano_picareta"
     }),
@@ -240,26 +240,50 @@ global.upgrades =
     mais_minerios: new cria_upgrade(
     {
         nome:           "Mais Minérios",
-        descricao:      "Aparece mais minérios do que pedras.",
+        descricao:      "Aumenta a chance de aparecer [cor_minerio]minério[/] em [cor_valor]50%[/].",
         sprite:         7,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     10,
+        incremento:     50,
         sufixo:         "%"
     }),
     
-    raros_mais_cedo: new cria_upgrade(
+    desbloqueia_picaretas: new cria_upgrade(
     {
-        nome:           "Minérios Raros!",
-        descricao:      "Minérios raros começam a aparecer antes.",
-        sprite:         9,
+        nome:           "Abrir Loja de Picaretas",
+        descricao:      "Desbloqueia a [raibow]Loja de Picaretas[/].",
+        sprite:         10,
+        custo_base:     50,
+        level_max:      1,
+        aumento_custo:  1,
+        valor_base:     0,
+        incremento:     1   
+    }),
+    
+    desbloqueia_cristal: new cria_upgrade(
+    {
+        nome:           "Cristais!!",
+        descricao:      "Desbloqueia o [cor_b1_cristal]Cristal Diarã[/] na mina.",
+        sprite:         7,
+        custo_base:     500,
+        level_max:      1,
+        aumento_custo:  1,
+        valor_base:     0,
+        incremento:     1
+    }),
+    
+    mais_cristais: new cria_upgrade(
+    {
+        nome:           "Mais Cristais",
+        descricao:      "Aumenta a chance de aparecer [cor_minerio]cristais[/] em [cor_valor]50%[/].",
+        sprite:         7,
         custo_base:     30,
         level_max:      3,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     10,
+        incremento:     50,
         sufixo:         "%"
     }),
     
@@ -311,6 +335,18 @@ global.upgrades =
     #endregion
     
     #region REFINAÇÃO LESMA
+    
+    desbloqueia_lesma: new cria_upgrade(
+    {
+        nome:           "Desbloqueia a Refinação",
+        descricao:      "Desbloqueia a [rainbow]Lesma[/].",
+        sprite:         8,
+        custo_base:     30,
+        level_max:      1,
+        aumento_custo:  1,
+        valor_base:     1,
+        incremento:     1
+    }),
     
     velocidade_digestao: new cria_upgrade(
     {

@@ -2,9 +2,6 @@ event_inherited();
 
 estado = noone;
 
-//custo pra desbloqueio
-custo_desbloqueio = 100;
-
 //variavel da animação da boca
 boca_aberta = false;
 tempo_boca = 12;
@@ -98,24 +95,12 @@ abrindo_boca = function()
 estado = parada;
 
 //metodos para desbloquear a refinação
-desbloqueia = function()
-{
-    //desbloqueando
-    global.refinacao_bloqueada = false;
-    
-    //gastando a pedra
-    global.inventario_global.minerios[$ global.pedra_atual] -= custo_desbloqueio;
-}
-
 estado_atual = function()
 {
-    //se ta bloqueada, faz desbloquear
-    if (global.refinacao_bloqueada)
+    //se ta bloqueada, n tem ação
+    if (!upgrade_valor("desbloqueia_lesma"))
     {
-        var _pedra_atual = global.inventario_global.minerios[$ global.pedra_atual] ?? 0;
-        
-        //se eu tenho pedras pra comprar, habilita o E
-        acao = _pedra_atual >= custo_desbloqueio ? desbloqueia : noone;
+        acao = noone;
     }   
     //se desbloqueou, roda o estado da lesma
     else
@@ -137,31 +122,10 @@ desenha_lesma = function()
     draw_self();
     
     //loja bloqueada
-    if (global.refinacao_bloqueada)
+    if (!upgrade_valor("desbloqueia_lesma"))
     {
-        scribble_anim_wave(2, .1, .05);
-        
         //sombra
         draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, c_black, .9);
-        
-        //pegando o valor do custo e da pedra atual
-        var _dados = global.minerios[$ global.pedra_atual];
-        var _pedra_atual = global.inventario_global.minerios[$ global.pedra_atual] ?? 0;
-        
-        //mudando a cor de acordo com as pedras q tenho
-        var _cor_pedra = (_pedra_atual >= custo_desbloqueio)
-            ? "[cor_positivo]"
-            : "[cor_negativo]";
-        
-        var _y = y - 80;
-        
-        //sprite da pedra
-        var _sprite = string("[wave][scale, 1.5][{0},{1}][/]", spr_minerios, _dados.sprite);
-        texto_scribble(x, _y, _sprite, 1, 1, 1);
-        
-        //texto do custo
-        var _texto  = string("[wave]{2}{1}[/c] / {0}[/wave]", custo_desbloqueio, _pedra_atual, _cor_pedra);
-        texto_scribble(x, _y + 30, _texto, 1, 1, 1);
     }
 }
 
