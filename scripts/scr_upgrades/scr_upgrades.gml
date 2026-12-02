@@ -27,6 +27,18 @@ function cria_upgrade(_info) constructor
 
 global.upgrades =
 {
+    inicio: new cria_upgrade(
+    {
+        nome:           "Cogumelo Mágico!",
+        descricao:      "Desbloqueia os [cor_venda]upgrades[/].",
+        sprite:         0,
+        custo_base:     0,
+        level_max:      1,
+        aumento_custo:  1.5,
+        valor_base:     0,
+        incremento:     1
+    }),
+    
     #region STATUS (atributos base do sapo)
     
     stamina: new cria_upgrade(

@@ -28,10 +28,20 @@ centraliza_camera = function()
         var _h = cam_height * zoom_atual;
         
         //centralizando
-        //var _x = stamina.x - _w / 2;
-        //var _y = stamina.y - 30 - _h / 2;
-        var _x = 3520 - _w / 2;
-        var _y = 1968 - 30 - _h / 2;
+        var _x, _y;
+        
+        //upgrades normal
+        if (room = rm_upgrade)
+        {
+            _x = inicio.x - _w / 2;
+            _y = inicio.y - 30 - _h / 2;
+        }
+        //upgrades teste
+        else
+        {
+            _x = 3520 - _w / 2;
+            _y = 1968 - 30 - _h / 2;
+        }
         
         //travando os valores
         _x = clamp(_x, 0, room_width - _w);

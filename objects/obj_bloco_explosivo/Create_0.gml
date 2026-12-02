@@ -28,10 +28,7 @@ recebe_dano = function(_dano, _critico = false)
     estado = estado_pulsando;
 }
 
-estado_parado = function()
-{
-    
-}
+estado_parado = function(){}
 
 estado_pulsando = function()
 {

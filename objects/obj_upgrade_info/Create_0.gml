@@ -189,6 +189,15 @@ desenha_custo = function(_x, _y)
     var _xscale = escala_txt * escala_efeito.xscale;
     var _yscale = escala_txt * escala_efeito.yscale;
     
+    //se for de graça
+    if (dados.custo_base == 0)
+    {
+        var _texto = "[wave][cor_upgrade_verde]Grátis![/]";
+        texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);
+        
+        return;
+    }
+    
     //se está no level maximo
     if (dados.level_atual >= dados.level_max)
     {

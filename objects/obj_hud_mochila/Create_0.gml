@@ -145,7 +145,7 @@ infos = function(_xmochila, _ymochila)
         }
         else
         {
-            texto_scribble(_xcap, _ycap, "[shake][wheel]FULL[/]",, , 1, , cor_negativo);
+            texto_scribble(_xcap, _ycap, "[shake][wheel]CHEIO[/]",, , 1, , cor_negativo);
         }
         
         //variaveis pro desenho dos minerios

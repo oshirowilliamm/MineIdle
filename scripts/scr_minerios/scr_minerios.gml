@@ -30,7 +30,7 @@ global.minerios =
     //brutos
     b1_pedra: new cria_minerio(
     {
-        nome:           "Stone",
+        nome:           "Pedra",
         tipo:           "pedra",
         sprite:         0,
         cor:            cor_b1_pedra,
@@ -81,7 +81,7 @@ global.minerios =
     //puros
     b1_rocha1_puro: new cria_minerio(
     {
-        nome:           "Pure Ametilita",
+        nome:           "Ametilita Pura",
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
@@ -92,7 +92,7 @@ global.minerios =
     
     b1_rocha2_puro: new cria_minerio(
     {
-        nome:           "Pure Malacuru",
+        nome:           "Malacuru Pura",
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
@@ -103,7 +103,7 @@ global.minerios =
     
     b1_cristal_puro: new cria_minerio(
     {
-        nome:           "Pure Diarã",
+        nome:           "Diarã Pura",
         tipo:           "cristal",
         sprite:         2,
         cor:            cor_b1_cristal,
@@ -115,7 +115,7 @@ global.minerios =
     //refinados
     b1_rocha1_refinado: new cria_minerio(
     {
-        nome:           "Ametilita Bar",
+        nome:           "Barra de Ametilita",
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
@@ -125,7 +125,7 @@ global.minerios =
     
     b1_rocha2_refinado: new cria_minerio(
     {
-        nome:           "Malacuru Bar",
+        nome:           "Barra de Malacuru",
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
@@ -135,7 +135,7 @@ global.minerios =
     
     b1_cristal_refinado: new cria_minerio(
     {
-        nome:           "Diarã Jewel",
+        nome:           "Jóia Diarã",
         tipo:           "cristal",
         sprite:         2,
         cor:            cor_b1_cristal,
