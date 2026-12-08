@@ -9,3 +9,4 @@ global.dados =
     //run atual
     run_atual: 0
 }
+

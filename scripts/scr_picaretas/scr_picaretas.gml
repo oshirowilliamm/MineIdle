@@ -1,11 +1,41 @@
 //tipos de picaretas
 global.tipos_picareta =
 [
-    {nome: "Picareta de Pedra", dano: 10, cooldown: 30, preco: 0, comprada: true},
-    {nome: "Picareta de Ametilita", dano: 20, cooldown: 25, preco: 100, comprada: false},
-    {nome: "Picareta de Malacuru", dano: 40, cooldown: 22, preco: 1000, comprada: false},
-    {nome: "Picareta de Pererita", dano: 80, cooldown: 20, preco: 5000, comprada: false},
-    {nome: "Picareta de Diarã", dano: 120, cooldown: 18, preco: 10000, comprada: false},
+    {
+        nome: "Picareta de Pedra", 
+        dano: 10, 
+        cooldown: 30, 
+        preco: 0, 
+        minerio: "b1_pedra",
+        comprada: true
+    },
+    
+    {
+        nome: "Picareta de Ametilita", 
+        dano: 20, 
+        cooldown: 26, 
+        preco: 15, 
+        minerio: "b1_rocha1_refinado",
+        comprada: false
+    },
+    
+    {
+        nome: "Picareta de Malacuru", 
+        dano: 35, 
+        cooldown: 23, 
+        preco: 30, 
+        minerio: "b1_rocha2_refinado",
+        comprada: false
+    },
+    
+    {
+        nome: "Picareta de Diarã", 
+        dano: 60, 
+        cooldown: 20, 
+        preco: 10, 
+        minerio: "b1_cristal_refinado",
+        comprada: false
+    },
 ]
 
 //picareta atual

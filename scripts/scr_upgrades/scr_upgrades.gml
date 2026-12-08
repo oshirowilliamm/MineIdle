@@ -4,13 +4,13 @@ function cria_upgrade(_info) constructor
     descricao       = _info.descricao;
     sprite          = _info.sprite;
     custo_base      = _info.custo_base;
-    level_max       = _info.level_max;
+    level_max       = 5;
     level_atual     = 0;
-    aumento_custo   = _info.aumento_custo;          //multiplicador do custo
-    valor_base      = _info.valor_base;             //valor no level 0
-    incremento      = _info.incremento;             //quanto soma por level
-    sufixo          = _info[$ "sufixo"] ?? "";      //sufixo na descrição
-    soma_em         = _info[$ "soma_em"] ?? "";     //se for upgrade repetido, soma seu valor
+    aumento_custo   = 1.6;                  //multiplicador do custo
+    valor_base      = _info.valor_base;     //valor no level 0
+    incremento      = _info.incremento;     //quanto soma por level
+    sufixo          = "";                   //sufixo na descrição
+    soma_em         = "";                   //se for upgrade repetido, soma seu valor
     
     //calcula o custo do prox nivel
     static get_custo = function()
@@ -31,10 +31,9 @@ global.upgrades =
     {
         nome:           "Cogumelo Mágico!",
         descricao:      "Desbloqueia os [cor_venda]upgrades[/].",
-        sprite:         0,
+        sprite:         10,
         custo_base:     0,
         level_max:      1,
-        aumento_custo:  1.5,
         valor_base:     0,
         incremento:     1
     }),
@@ -46,11 +45,9 @@ global.upgrades =
         nome:           "Estamina I",
         descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]10[/].",
         sprite:         0,
-        custo_base:     20,
-        level_max:      1,
-        aumento_custo:  1.5,
+        custo_base:     25,
         valor_base:     50,
-        incremento:     10
+        incremento:     10  
     }),
     
     stamina2: new cria_upgrade(
@@ -58,9 +55,7 @@ global.upgrades =
         nome:           "Estamina II",
         descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]50[/].",
         sprite:         0,
-        custo_base:     20,
-        level_max:      5,
-        aumento_custo:  1.5,
+        custo_base:     1200,
         valor_base:     0,
         incremento:     50,
         soma_em:        "stamina"
@@ -69,26 +64,22 @@ global.upgrades =
     stamina3: new cria_upgrade(
     {
         nome:           "Estamina III",
-        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]100[/].",
+        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]150[/].",
         sprite:         0,
-        custo_base:     20,
-        level_max:      5,
-        aumento_custo:  1.5,
+        custo_base:     35000,
         valor_base:     0,
-        incremento:     100,
+        incremento:     150,
         soma_em:        "stamina"
     }),
     
     velocidade: new cria_upgrade(
     {
         nome:           "Velocidade Anfíbia",
-        descricao:      "Aumenta sua velocidade de movimentação.",
+        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]5 %[/].",
         sprite:         5,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     60,
         valor_base:     100,
-        incremento:     10,
+        incremento:     5,
         sufixo:         "%"
     }),
     
@@ -102,8 +93,6 @@ global.upgrades =
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]10kg[/].",
         sprite:         1,
         custo_base:     30,
-        level_max:      5,
-        aumento_custo:  1.6,
         valor_base:     30,
         incremento:     10,
         sufixo:         "kg"
@@ -112,13 +101,11 @@ global.upgrades =
     mochila2: new cria_upgrade(
     {
         nome:           "Mochila II",
-        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]50kg[/].",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]40kg[/].",
         sprite:         1,
-        custo_base:     30,
-        level_max:      5,
-        aumento_custo:  1.6,
+        custo_base:     1500,
         valor_base:     0,
-        incremento:     50,
+        incremento:     40,
         sufixo:         "kg",
         soma_em:        "mochila"
     }),
@@ -126,13 +113,11 @@ global.upgrades =
     mochila3: new cria_upgrade(
     {
         nome:           "Mochila III",
-        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]100kg[/].",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]120kg[/].",
         sprite:         1,
-        custo_base:     30,
-        level_max:      5,
-        aumento_custo:  1.6,
+        custo_base:     40000,
         valor_base:     0,
-        incremento:     100,
+        incremento:     120,
         sufixo:         "kg",
         soma_em:        "mochila"
     }),
@@ -140,25 +125,21 @@ global.upgrades =
     alcance_lanterna: new cria_upgrade(
     {
         nome:           "Lanterna",
-        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]10[/].",
+        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]6[/].",
         sprite:         2,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     40,
         valor_base:     30,
-        incremento:     10
+        incremento:     6
     }),
     
     alcance_coleta: new cria_upgrade(
     {
         nome:           "Ímã de Coleta",
-        descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]20[/].",
+        descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]10[/].",
         sprite:         6,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     40,
         valor_base:     25,
-        incremento:     20
+        incremento:     10
     }),
     
     #endregion
@@ -170,9 +151,7 @@ global.upgrades =
         nome:           "Dano da Picareta I",
         descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]10%[/].",
         sprite:         9,
-        custo_base:     50,
-        level_max:      5,
-        aumento_custo:  1.5,
+        custo_base:     40,
         valor_base:     0,
         incremento:     10,
         sufixo:         "%"
@@ -181,13 +160,11 @@ global.upgrades =
     dano_picareta2: new cria_upgrade(
     {
         nome:           "Dano da Picareta II",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/].",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]40%[/].",
         sprite:         9,
-        custo_base:     50,
-        level_max:      5,
-        aumento_custo:  1.5,
+        custo_base:     2000,
         valor_base:     0,
-        incremento:     50,
+        incremento:     40,
         sufixo:         "%",
         soma_em:        "dano_picareta"
     }),
@@ -195,15 +172,24 @@ global.upgrades =
     dano_picareta3: new cria_upgrade(
     {
         nome:           "Dano da Picareta III",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]100%[/].",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]120%[/].",
         sprite:         9,
-        custo_base:     50,
-        level_max:      5,
-        aumento_custo:  1.5,
+        custo_base:     50000,
         valor_base:     0,
-        incremento:     100,
+        incremento:     120,
         sufixo:         "%",
         soma_em:        "dano_picareta"
+    }),
+    
+    desbloqueia_picaretas: new cria_upgrade(
+    {
+        nome:           "Abrir Loja de Picaretas",
+        descricao:      "Desbloqueia a [rainbow]Loja de Picaretas[/].",
+        sprite:         10,
+        custo_base:     50,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     1
     }),
     
     chance_critico: new cria_upgrade(
@@ -211,9 +197,8 @@ global.upgrades =
         nome:           "Golpe Crítico",
         descricao:      "Aumenta a [cor_picareta]chance de crítico[/] da picareta em [cor_valor]5%[/].",
         sprite:         3,
-        custo_base:     50,
-        level_max:      5,
-        aumento_custo:  1.5,
+        custo_base:     80,
+        level_max:      3,
         valor_base:     0,
         incremento:     5,
         sufixo:         "%"
@@ -224,9 +209,8 @@ global.upgrades =
         nome:           "Estamina de Crítico",
         descricao:      "Sempre que você der um [cor_picareta]dano crítico[/], tem [cor_valor]5%[/] de chance de recuperar [cor_stamina]estamina[/]",
         sprite:         0,
-        custo_base:     30,
+        custo_base:     200,
         level_max:      3,
-        aumento_custo:  1.5,
         valor_base:     0,
         incremento:     5,
         sufixo:         "%"
@@ -237,9 +221,7 @@ global.upgrades =
         nome:           "Drop Duplo",
         descricao:      "Aumenta a chance do minério deixar [cor_minerio]2 drops[/] em [cor_valor]5%[/].",
         sprite:         4,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     100,
         valor_base:     0,
         incremento:     5,
         sufixo:         "%"
@@ -252,26 +234,12 @@ global.upgrades =
     mais_minerios: new cria_upgrade(
     {
         nome:           "Mais Minérios",
-        descricao:      "Aumenta a chance de aparecer [cor_minerio]minério[/] em [cor_valor]50%[/].",
+        descricao:      "Aumenta a chance de aparecer [cor_minerio]minério[/] em [cor_valor]30%[/].",
         sprite:         7,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     100,
         valor_base:     0,
-        incremento:     50,
+        incremento:     30,
         sufixo:         "%"
-    }),
-    
-    desbloqueia_picaretas: new cria_upgrade(
-    {
-        nome:           "Abrir Loja de Picaretas",
-        descricao:      "Desbloqueia a [raibow]Loja de Picaretas[/].",
-        sprite:         10,
-        custo_base:     50,
-        level_max:      1,
-        aumento_custo:  1,
-        valor_base:     0,
-        incremento:     1   
     }),
     
     desbloqueia_cristal: new cria_upgrade(
@@ -279,7 +247,7 @@ global.upgrades =
         nome:           "Cristais!!",
         descricao:      "Desbloqueia o [cor_b1_cristal]Cristal Diarã[/] na mina.",
         sprite:         7,
-        custo_base:     500,
+        custo_base:     800,
         level_max:      1,
         aumento_custo:  1,
         valor_base:     0,
@@ -289,26 +257,22 @@ global.upgrades =
     mais_cristais: new cria_upgrade(
     {
         nome:           "Mais Cristais",
-        descricao:      "Aumenta a chance de aparecer [cor_minerio]cristais[/] em [cor_valor]50%[/].",
+        descricao:      "Aumenta a chance de aparecer [cor_minerio]cristais[/] em [cor_valor]30%[/].",
         sprite:         7,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     600,
         valor_base:     0,
-        incremento:     50,
+        incremento:     30,
         sufixo:         "%"
     }),
     
     bloco_explosivo: new cria_upgrade(
     {
         nome:           "Blocos Explosivos!",
-        descricao:      "Aumenta a chance de aparecer [cor_picareta]blocos explosivos[/] em [cor_valor]2%[/].",
+        descricao:      "Aumenta a chance de aparecer [cor_picareta]blocos explosivos[/] em [cor_valor]1%[/].",
         sprite:         7,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     300,
         valor_base:     0,
-        incremento:     2,
+        incremento:     1,
         sufixo:         "%"
     }),
     
@@ -319,26 +283,22 @@ global.upgrades =
     valor_minerio: new cria_upgrade(
     {
         nome:           "Valor dos Minérios I",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]50%[/].",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]20%[/].",
         sprite:         10,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     80,
         valor_base:     0,
-        incremento:     50,
+        incremento:     20,
         sufixo:         "%"
     }),
     
     valor_minerio2: new cria_upgrade(
     {
         nome:           "Valor dos Minérios II",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]100%[/].",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]60%[/].",
         sprite:         10,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     3000,
         valor_base:     0,
-        incremento:     100,
+        incremento:     60,
         sufixo:         "%",
         soma_em:        "valor_minerio"
     }),
@@ -346,13 +306,11 @@ global.upgrades =
     valor_minerio3: new cria_upgrade(
     {
         nome:           "Valor dos Minérios III",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]500%[/].",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]200%[/].",
         sprite:         10,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     80000,
         valor_base:     0,
-        incremento:     500,
+        incremento:     200,
         sufixo:         "%",
         soma_em:        "valor_minerio"
     }),
@@ -366,36 +324,31 @@ global.upgrades =
         nome:           "Desbloqueia a Refinação",
         descricao:      "Desbloqueia a [rainbow]Lesma[/].",
         sprite:         8,
-        custo_base:     30,
+        custo_base:     120,
         level_max:      1,
-        aumento_custo:  1,
-        valor_base:     1,
+        valor_base:     0,
         incremento:     1
     }),
     
     velocidade_digestao: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão I",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]100%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]25%[/].",
         sprite:         8,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     60,
         valor_base:     0,
-        incremento:     100,
+        incremento:     25,
         sufixo:         "%"
     }),
     
     velocidade_digestao2: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão II",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]200%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]75%[/].",
         sprite:         8,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     1200,
         valor_base:     0,
-        incremento:     200,
+        incremento:     75,
         sufixo:         "%",
         soma_em:        "velocidade_digestao"
     }),
@@ -403,13 +356,11 @@ global.upgrades =
     velocidade_digestao3: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão III",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]500%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]200%[/].",
         sprite:         8,
-        custo_base:     30,
-        level_max:      3,
-        aumento_custo:  1.5,
+        custo_base:     30000,
         valor_base:     0,
-        incremento:     500,
+        incremento:     200,
         sufixo:         "%",
         soma_em:        "velocidade_digestao"
     }),
@@ -419,9 +370,8 @@ global.upgrades =
         nome:           "Espaços na Barriga I",
         descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]1[/].",
         sprite:         8,
-        custo_base:     30,
+        custo_base:     120,
         level_max:      1,
-        aumento_custo:  1.5,
         valor_base:     1,
         incremento:     1
     }),
@@ -431,9 +381,8 @@ global.upgrades =
         nome:           "Espaços na Barriga II",
         descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]2[/].",
         sprite:         8,
-        custo_base:     30,
+        custo_base:     2000,
         level_max:      1,
-        aumento_custo:  1.5,
         valor_base:     0,
         incremento:     2,
         soma_em:        "espacos_barriga"
@@ -444,9 +393,8 @@ global.upgrades =
         nome:           "Espaços na Barriga III",
         descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]2[/].",
         sprite:         8,
-        custo_base:     30,
+        custo_base:     30000,
         level_max:      1,
-        aumento_custo:  1.5,
         valor_base:     0,
         incremento:     2,
         soma_em:        "espacos_barriga"
@@ -455,38 +403,32 @@ global.upgrades =
     capacidade_slot: new cria_upgrade(
     {
         nome:           "Capacidade Digestiva I",
-        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]5[/].",
+        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]3[/].",
         sprite:         8,
-        custo_base:     30,
-        level_max:      1,
-        aumento_custo:  1.5,
+        custo_base:     60,
         valor_base:     5,
-        incremento:     5
+        incremento:     3
     }),
     
     capacidade_slot2: new cria_upgrade(
     {
         nome:           "Capacidade Digestiva II",
-        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]10[/].",
+        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]8[/].",
         sprite:         8,
-        custo_base:     30,
-        level_max:      1,
-        aumento_custo:  1.5,
+        custo_base:     1200,
         valor_base:     0,
-        incremento:     10,
+        incremento:     8,
         soma_em:        "capacidade_slot"
     }),
     
     capacidade_slot3: new cria_upgrade(
     {
         nome:           "Capacidade Digestiva III",
-        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]10[/].",
+        descricao:      "Aumenta a [cor_lesma]capacidade dos slots[/] em [cor_valor]20[/].",
         sprite:         8,
-        custo_base:     30,
-        level_max:      1,
-        aumento_custo:  1.5,
+        custo_base:     30000,
         valor_base:     0,
-        incremento:     10,
+        incremento:     20,
         soma_em:        "capacidade_slot"
     }),
     

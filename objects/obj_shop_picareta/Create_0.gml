@@ -151,9 +151,11 @@ interacao_botao = function(_mouse_sobre)
             //comprando
             if (picareta.comprada == false)
             {
-                if (global.dados.moeda >= picareta.preco)
+                var _barra_atual = global.inventario_global.refinados[$ picareta.minerio] ?? 0;
+                
+                if (_barra_atual >= picareta.preco)
                 {
-                    global.dados.moeda -= picareta.preco;
+                    global.inventario_global.refinados[$ picareta.minerio] -= picareta.preco;
                     picareta.comprada = true;
                 }
             }
@@ -215,8 +217,11 @@ botao_comprar = function(_y)
     //se a picareta não foi adquirida
     else
     {
-        var _cor = global.dados.moeda >= picareta.preco ? "cor_positivo" : "cor_negativo";
-        var _texto = string("[wave][c_gray]COMPRAR: [{1}]${0}[/]", picareta.preco, _cor);
+        var _barra_atual = global.inventario_global.refinados[$ picareta.minerio];
+        var _cor = _barra_atual >= picareta.preco ? "cor_positivo" : "cor_negativo";
+        var _minerio = global.minerios[$ picareta.minerio].sprite;
+        var _texto = string("[wave][scale, 2][spr_refinados, {1}][/scale] [{2}]{0}[/]", picareta.preco, _minerio, _cor);
+        
         texto_scribble(_x, _y, _texto, 2 * escala_botao.xscale,, 1, 1);
     }
 }

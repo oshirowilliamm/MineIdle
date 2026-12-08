@@ -58,7 +58,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         2,
         cor:            cor_b1_rocha2,
-        valor:          40,
+        valor:          30,
         peso:           6,
         vida:           200,
         tempo_refina:   6 * FPS,
@@ -71,9 +71,9 @@ global.minerios =
         tipo:           "cristal",
         sprite:         3,
         cor:            cor_b1_cristal,
-        valor:          600,
+        valor:          120,
         peso:           10,
-        vida:           700,
+        vida:           500,
         tempo_refina:   24 * FPS,
         picareta:       1
     }),
@@ -85,7 +85,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
-        valor:          50,
+        valor:          20,
         peso:           4,
         tempo_refina:   6 * FPS
     }),
@@ -96,7 +96,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
-        valor:          200,
+        valor:          60,
         peso:           6,
         tempo_refina:   12 * FPS
     }),
@@ -107,7 +107,7 @@ global.minerios =
         tipo:           "cristal",
         sprite:         2,
         cor:            cor_b1_cristal,
-        valor:          1000,
+        valor:          240,
         peso:           10,
         tempo_refina:   36 * FPS
     }),
@@ -119,7 +119,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
-        valor:          60,
+        valor:          30,
         peso:           4
     }),
     
@@ -129,7 +129,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
-        valor:          250,
+        valor:          90,
         peso:           6
     }),
     
@@ -139,7 +139,7 @@ global.minerios =
         tipo:           "cristal",
         sprite:         2,
         cor:            cor_b1_cristal,
-        valor:          2000,
+        valor:          350,
         peso:           10
     }),
     
