@@ -46,7 +46,7 @@ pega_chances = function(_minerio)
     }
     
     //nas primeiras runs n tem o minerio 2
-    //if (global.dados.run_atual <= 3) _chances.rocha2 = 0;
+    if (global.dados.run_atual <= 3) _chances.rocha2 = 0;
     
     //cristal so dps do upgrade
     if (!upgrade_valor("desbloqueia_cristal")) _chances.cristal = 0;

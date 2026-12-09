@@ -4,7 +4,7 @@ global.tipos_picareta =
     {
         nome: "Picareta de Pedra", 
         dano: 10, 
-        cooldown: 30, 
+        cooldown: 28, 
         preco: 0, 
         minerio: "b1_pedra",
         comprada: true

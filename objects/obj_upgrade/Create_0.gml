@@ -193,13 +193,13 @@ cor_linha = function(_filho)
         //cor quando foi comprado   
         if (_filho.dados.level_atual > 0)
         {
-            _cor = cor_upgrade_verde;
+            _cor = cor_upgrade_compra;
             _tracejado = false;
             
             //cor quando n tem dinheiro suficiente
             if (global.dados.moeda < _filho.dados.get_custo())
             {
-                _cor = cor_upgrade_vermelho;
+                _cor = cor_upgrade_bloqueado;
                 _tracejado = false;
             }
         }
@@ -207,7 +207,7 @@ cor_linha = function(_filho)
         //cor do level max
         if (_filho.dados.level_atual >= _filho.dados.level_max)
         {
-            _cor = cor_upgrade_amarelo;
+            _cor = cor_upgrade_max;
             _tracejado = false;
         }
     }
@@ -287,27 +287,22 @@ desenha_upgrade = function()
     //se tiver bloqueado,  n mostra nada
     if (estado == "bloqueado") return;
     
-    var _cor = cor_upgrade_verde;
+    //cor padrão
+    var _cor = cor_upgrade_compra;
     var _alpha = 1;
-    
-    //cor quando ainda n foi comprado
-    if (dados.level_atual <= 0)
-    {
-        _cor = c_ltgray;
-        _alpha = .5;
-    }
     
     //cor do level max
     if (dados.level_atual >= dados.level_max)
     {
-        _cor = cor_upgrade_amarelo;
+        _cor = cor_upgrade_max;
     }
     else
     {
         //cor quando n tem dinheiro suficiente
         if (global.dados.moeda < dados.get_custo())
         {
-            _cor = cor_upgrade_vermelho;
+            _cor = cor_upgrade_bloqueado;
+            _alpha = .5;
         }
     }
     

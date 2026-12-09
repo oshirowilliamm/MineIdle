@@ -4,13 +4,13 @@ function cria_upgrade(_info) constructor
     descricao       = _info.descricao;
     sprite          = _info.sprite;
     custo_base      = _info.custo_base;
-    level_max       = 5;
+    level_max       = _info[$ "level_max"] ?? 5;
     level_atual     = 0;
-    aumento_custo   = 1.6;                  //multiplicador do custo
-    valor_base      = _info.valor_base;     //valor no level 0
-    incremento      = _info.incremento;     //quanto soma por level
-    sufixo          = "";                   //sufixo na descrição
-    soma_em         = "";                   //se for upgrade repetido, soma seu valor
+    aumento_custo   = _info[$ "aumento_custo"] ?? 1;        //multiplicador do custo
+    valor_base      = _info.valor_base;                     //valor no level 0
+    incremento      = _info.incremento;                     //quanto soma por level
+    sufixo          = _info[$ "sufixo"] ?? "";              //sufixo na descrição
+    soma_em         = _info[$ "soma_em"] ?? "";             //se for upgrade repetido, soma seu valor
     
     //calcula o custo do prox nivel
     static get_custo = function()
@@ -45,7 +45,7 @@ global.upgrades =
         nome:           "Estamina I",
         descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]10[/].",
         sprite:         0,
-        custo_base:     25,
+        custo_base:     20,
         valor_base:     50,
         incremento:     10  
     }),
@@ -72,14 +72,25 @@ global.upgrades =
         soma_em:        "stamina"
     }),
     
+    alcance_lanterna: new cria_upgrade(
+    {
+        nome:           "Lanterna",
+        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]6[/].",
+        sprite:         2,
+        custo_base:     40,
+        valor_base:     30,
+        incremento:     6
+    }),
+    
     velocidade: new cria_upgrade(
     {
         nome:           "Velocidade Anfíbia",
-        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]5 %[/].",
+        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]10%[/].",
         sprite:         5,
-        custo_base:     60,
+        custo_base:     100,
+        level_max:      3,
         valor_base:     100,
-        incremento:     5,
+        incremento:     10,
         sufixo:         "%"
     }),
     
@@ -92,7 +103,7 @@ global.upgrades =
         nome:           "Mochila I",
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]10kg[/].",
         sprite:         1,
-        custo_base:     30,
+        custo_base:     20,
         valor_base:     30,
         incremento:     10,
         sufixo:         "kg"
@@ -122,16 +133,6 @@ global.upgrades =
         soma_em:        "mochila"
     }),
     
-    alcance_lanterna: new cria_upgrade(
-    {
-        nome:           "Lanterna",
-        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]6[/].",
-        sprite:         2,
-        custo_base:     40,
-        valor_base:     30,
-        incremento:     6
-    }),
-    
     alcance_coleta: new cria_upgrade(
     {
         nome:           "Ímã de Coleta",
@@ -149,22 +150,22 @@ global.upgrades =
     dano_picareta: new cria_upgrade(
     {
         nome:           "Dano da Picareta I",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]10%[/].",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/].",
         sprite:         9,
-        custo_base:     40,
+        custo_base:     35,
         valor_base:     0,
-        incremento:     10,
+        incremento:     50,
         sufixo:         "%"
     }),
     
     dano_picareta2: new cria_upgrade(
     {
         nome:           "Dano da Picareta II",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]40%[/].",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]100%[/].",
         sprite:         9,
         custo_base:     2000,
         valor_base:     0,
-        incremento:     40,
+        incremento:     100,
         sufixo:         "%",
         soma_em:        "dano_picareta"
     }),
@@ -172,11 +173,11 @@ global.upgrades =
     dano_picareta3: new cria_upgrade(
     {
         nome:           "Dano da Picareta III",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]120%[/].",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]200%[/].",
         sprite:         9,
         custo_base:     50000,
         valor_base:     0,
-        incremento:     120,
+        incremento:     200,
         sufixo:         "%",
         soma_em:        "dano_picareta"
     }),
@@ -186,7 +187,7 @@ global.upgrades =
         nome:           "Abrir Loja de Picaretas",
         descricao:      "Desbloqueia a [rainbow]Loja de Picaretas[/].",
         sprite:         10,
-        custo_base:     50,
+        custo_base:     100,
         level_max:      1,
         valor_base:     0,
         incremento:     1
@@ -285,7 +286,7 @@ global.upgrades =
         nome:           "Valor dos Minérios I",
         descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]20%[/].",
         sprite:         10,
-        custo_base:     80,
+        custo_base:     60,
         valor_base:     0,
         incremento:     20,
         sufixo:         "%"

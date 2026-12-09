@@ -34,7 +34,7 @@ global.minerios =
         tipo:           "pedra",
         sprite:         0,
         cor:            cor_b1_pedra,
-        valor:          1,
+        valor:          2,
         peso:           1,
         vida:           50,
         tem_upgrade:    false

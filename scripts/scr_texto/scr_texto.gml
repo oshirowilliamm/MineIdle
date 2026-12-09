@@ -42,82 +42,32 @@ function texto_scribble_ext(_x, _y, _texto, _xscale = 2, _yscale = _xscale, _hal
 //formatacao de numero
 function formata_moeda(_valor)
 {
-    //quadrilhao
-    if (_valor >= 1000000000000000)
+    //sufixos
+    static _sufixos = ["", "K", "M", "B", "T", "QD"];
+    
+    var _num = _valor;
+    var _sufixo_atual = 0;
+    
+    //se for grande demais pro sufixo atual
+    while (_num >= 999.5 && _sufixo_atual < array_length(_sufixos) - 1) 
     {
-        var _num = _valor / 1000000000000000;
-        var _str = string_format(_num, 0, 1);
-        _str = string_replace(_str, ".0", "");
+        //divide por mil
+    	_num /= 1000;
         
-        //tirando o numero depois do . apos a dezena
-        if (_num > 10)
-        {
-            _str = string_format(_num, 0, 0);
-        }
-        
-        return _str + "QD";
-    }
-    //trilhao
-    else if (_valor >= 1000000000000)
-    {
-        var _num = _valor / 1000000000000;
-        var _str = string_format(_num, 0, 1);
-        _str = string_replace(_str, ".0", "");
-        
-        //tirando o numero depois do . apos a dezena
-        if (_num > 10)
-        {
-            _str = string_format(_num, 0, 0);
-        }
-        
-        return _str + "T";
-    }
-    //bilhao
-    else if (_valor >= 1000000000)
-    {
-        var _num = _valor / 1000000000;
-        var _str = string_format(_num, 0, 1);
-        _str = string_replace(_str, ".0", "");
-        
-        //tirando o numero depois do . apos a dezena
-        if (_num > 10)
-        {
-            _str = string_format(_num, 0, 0);
-        }
-        
-        return _str + "B";
-    }
-    //milhao
-    else if (_valor >= 1000000)
-    {
-        var _num = _valor / 1000000;
-        var _str = string_format(_num, 0, 1);
-        _str = string_replace(_str, ".0", "");
-        
-        //tirando o numero depois do . apos a dezena
-        if (_num > 10)
-        {
-            _str = string_format(_num, 0, 0);
-        }
-        
-        return _str + "M";
-    }
-    //mil
-    else if (_valor >= 1000)
-    {
-        var _num = _valor / 1000;
-        var _str = string_format(_num, 0, 1);
-        _str = string_replace(_str, ".0", "");
-        
-        //tirando o numero depois do . apos a dezena
-        if (_num > 10)
-        {
-            _str = string_format(_num, 0, 0);
-        }
-        
-        return _str + "K";
+        //aumenta o sufixo
+        _sufixo_atual++;
     }
     
-    //menor que mil
-    return string(round(_valor));
+    //menor que mil, so arredonda
+    if (_sufixo_atual == 0) return string(round(_num));
+    
+    //abaixo de 10, mostra uma casa decimal
+    var _casas = (_num < 9.95) ? 1 : 0;
+    var _str = string_format(_num, 0, _casas);
+    
+    //tirando o numero depois do . apos a dezena
+    _str = string_replace(_str, ".0", "");  
+    
+    //retornado o numero com o sufixo
+    return _str + _sufixos[_sufixo_atual];  
 }

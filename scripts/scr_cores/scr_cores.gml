@@ -12,13 +12,13 @@ scribble_color_set("cor_negativo", #e41818);
 #macro cor_poste #99E550
 
 //upgrade
-#macro cor_upgrade_verde #30993E
-#macro cor_upgrade_amarelo #FFC700
-#macro cor_upgrade_vermelho #EE2F37
+#macro cor_upgrade_compra #30993E
+#macro cor_upgrade_max #8150B2
+#macro cor_upgrade_bloqueado #EE2F37
 #macro cor_stamina #42CC9B
-scribble_color_set("cor_upgrade_verde", #4dcb1f);
-scribble_color_set("cor_upgrade_amarelo", #FFC700);
-scribble_color_set("cor_upgrade_vermelho", #EE2F37);
+scribble_color_set("cor_upgrade_compra", #4dcb1f);
+scribble_color_set("cor_upgrade_max", #8150B2);
+scribble_color_set("cor_upgrade_bloqueado", #EE2F37);
 
 //upgrades itens
 scribble_color_set("cor_valor", #4dcb1f);

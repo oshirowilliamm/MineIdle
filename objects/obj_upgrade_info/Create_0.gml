@@ -147,8 +147,8 @@ desenha_valor = function(_x, _y)
     
     //setando o valor de acordo com o level
     var _valor = (dados.level_atual >= dados.level_max)
-        ? string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_verde]MAX[/]", _valor_atual)
-        : string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_verde]{1}[/]", _valor_atual, _prox_valor); 
+        ? string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]MAX[/]", _valor_atual)
+        : string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]{1}[/]", _valor_atual, _prox_valor); 
     
     texto_scribble_ext(_x, _y, _valor, _xscale, _yscale, 1, 1,, alpha,, typist_valor);
 }
@@ -179,7 +179,7 @@ desenha_level = function(_x, _y)
     //sprite da caixa do level
     draw_sprite_ext(spr_caixa_upgrade_level, 0, _x, _y, _xscale, _yscale, 0, c_white, alpha);
     
-    var _level = string("[cor_upgrade_amarelo]Lv. {0}/{1}[/]", dados.level_atual, dados.level_max);
+    var _level = string("[cor_upgrade_max]Lv. {0}/{1}[/]", dados.level_atual, dados.level_max);
     
     texto_scribble_ext(_x, _y, _level, _txt_xscale, _txt_yscale, 1, 1,, alpha,, typist_level);
 }
@@ -192,7 +192,7 @@ desenha_custo = function(_x, _y)
     //se for de graça
     if (dados.custo_base == 0)
     {
-        var _texto = "[wave][cor_upgrade_verde]Grátis![/]";
+        var _texto = "[wave][cor_upgrade_compra]Grátis![/]";
         texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);
         
         return;
@@ -202,7 +202,7 @@ desenha_custo = function(_x, _y)
     if (dados.level_atual >= dados.level_max)
     {
         //desenhando MAX
-        var _texto = "[cor_upgrade_verde]MAX![/]";
+        var _texto = "[cor_upgrade_compra]MAX![/]";
         texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);
     }
     //se n esta no level maximo
@@ -211,10 +211,10 @@ desenha_custo = function(_x, _y)
         var _sprite = "[scale, 3][spr_moeda, 0][scale, 1]";
         
         //pegando a cor de acordo com o dinheiro q tenho
-        var _custo = round(dados.get_custo());
+        var _custo = formata_moeda(dados.get_custo());
         var _texto = (global.dados.moeda >= _custo)
-            ? string("{1} [cor_upgrade_verde]${0}", _custo, _sprite)
-            : string("{1} [cor_upgrade_vermelho]${0}", _custo, _sprite);
+            ? string("{1} [cor_upgrade_compra]${0}", _custo, _sprite)
+            : string("{1} [cor_upgrade_bloqueado]${0}", _custo, _sprite);
         
         //texto do custo
         texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);

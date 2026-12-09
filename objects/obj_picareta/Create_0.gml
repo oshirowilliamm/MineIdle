@@ -159,7 +159,7 @@ calcula_dano = function(_critico)
         _dano *= 2;
     }
     
-    return _dano;
+    return ceil(_dano);
 }
 
 stamina_critico = function(_critico)
