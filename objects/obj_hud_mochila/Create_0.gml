@@ -1,7 +1,22 @@
 escala = new efeito_escala();
 itens_caindo = [];
 peso_desenhado = 0;
+texto_aviso = false;
 
+
+
+player_desmaio = function()
+{
+    if (!instance_exists(obj_player)) return;
+    
+    //se o player estiver desmaiando, tira a hud
+    if (obj_player.estado == obj_player.estado_desmaio)
+    {
+        return true;
+    }
+    
+    return false;
+}
 
 
 recolhe_itens = function()
@@ -84,11 +99,13 @@ texto_capacidade = function(_xmochila, _ymochila)
     
     //porcentagem
     peso_desenhado = lerp(peso_desenhado, global.mochila.peso_atual, .1);
-    var _porc = string(round((peso_desenhado / upgrade_valor("mochila")) * 100));
+    var _porc = round((peso_desenhado / upgrade_valor("mochila")) * 100);
     var _texto = "";
     
     if (_porc < 100)
     {
+        texto_aviso = false;
+        
         _texto = "[wave]" + string(_porc) + "%[/]";
         _cor = c_white;
     }
@@ -96,6 +113,17 @@ texto_capacidade = function(_xmochila, _ymochila)
     {
         _texto = "[shake][wheel]FULL[/]";
         _cor = cor_negativo;
+        
+        //texto no player
+        var _xtxt = obj_player.x;
+        var _ytxt = obj_player.yy - 20;
+        var _struct = {texto: "Minha mochila está cheia", timer_alpha: 200};
+        
+        if (!texto_aviso)
+        {
+            texto_aviso = true;
+            instance_create_depth(_xtxt, _ytxt, -9999, obj_texto_player, _struct);
+        }
     }  
     
     //texto

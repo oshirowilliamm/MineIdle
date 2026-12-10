@@ -73,26 +73,32 @@ define_sprite = function()
 
 linha_mineracao = function()
 {
+    bloco = noone;
+    
     //pegando a distancia da linha
-    var _dist = 30; 
     var _dir = point_direction(dono.x, dono.yy, mouse_x, mouse_y);
+    var _dist = 30; 
     
     //pegando a posição da linha
-    var _x = dono.x + lengthdir_x(_dist, _dir);
-    var _y = dono.yy + lengthdir_y(_dist, _dir);
-    
-    //se tem um bloco na minha visão
-    var _bloco = instance_position(_x, _y, obj_minerio);
-    
-    //avisando se tem um bloco na minha visao ou nao
-    if (_bloco)
+    for (var i = 0; i <= _dist; i += 2)
     {
-        bloco = _bloco;
+        var _x = dono.x + lengthdir_x(i, _dir);
+        var _y = dono.yy + lengthdir_y(i, _dir);
+        
+        //vendo se tem um bloco na minha visão
+        var _bloco = instance_position(_x, _y, obj_minerio);
+        
+        //salvando o bloco que esta na minha visão
+        if (_bloco != noone)
+        {
+            bloco = _bloco;
+            break;
+        }
     }
-    else
-    {
-        bloco = noone;
-    }
+    
+    //guardando onde a linha parou para o debug
+    linha_x = _x;
+    linha_y = _y;
 }
 
 inicia_golpe = function()
@@ -209,9 +215,9 @@ aplica_golpe = function()
                 var _y = obj_player.yy - 20;
                 var _struct = {texto: "Preciso de uma picareta melhor!"};
                 
-                if (!instance_exists(obj_aviso_picareta))
+                if (!instance_exists(obj_texto_player))
                 {
-                    instance_create_depth(_x, _y, -9999, obj_aviso_picareta, _struct);
+                    instance_create_depth(_x, _y, -9999, obj_texto_player, _struct);
                 }
             }
         }

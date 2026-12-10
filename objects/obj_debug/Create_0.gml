@@ -422,7 +422,7 @@ depth = -99999;
     ganha_dinheiro = function()
     {
         global.dados.moeda = (global.dados.moeda <= 0) ? 10 : global.dados.moeda * 10;
-        log_debug("Moeda: " + formata_moeda(global.dados.moeda));
+        log_debug("Moeda: " + formata_numero(global.dados.moeda));
     }
 
     dinheiro_milhao = function()
@@ -509,12 +509,6 @@ depth = -99999;
     {
         muda_level_upgrades(false);
         log_debug("Upgrades resetados (nível 0)");
-    }
-
-    desbloqueia_lojas = function()
-    {
-        global.upgrades_bloqueado  = false;
-        log_debug("Refinação e upgrades desbloqueados");
     }
 
     limpa_blocos_tela = function()
@@ -654,7 +648,6 @@ depth = -99999;
         dbg_button("Maxar todos", maxa_upgrades);
         dbg_same_line();
         dbg_button("Resetar todos", reseta_upgrades);
-        dbg_button("Desbloquear lojas", desbloqueia_lojas);
 
         //um slider de level pra cada upgrade
         var _chaves = struct_get_names(global.upgrades);
@@ -846,26 +839,22 @@ depth = -99999;
 
     desenha_linha_mineracao = function()
     {
-        if (!instance_exists(obj_player)) return;
-
-        //mesma conta do obj_picareta.linha_mineracao
-        var _px  = obj_player.x;
-        var _py  = obj_player.yy;
-        var _dir = point_direction(_px, _py, mouse_x, mouse_y);
-        var _lx  = _px + lengthdir_x(30, _dir);
-        var _ly  = _py + lengthdir_y(30, _dir);
-
-        draw_set_alpha(1);
-        draw_set_colour(c_yellow);
-        draw_line(_px, _py, _lx, _ly);
-        draw_circle(_lx, _ly, 2, false);
-
-        //bloco que a picareta está mirando
+        //usa a linha calculada pela propria picareta
         with (obj_picareta)
         {
+            if (!instance_exists(dono)) continue;
+
+            //só desenha depois que a picareta já calculou a linha
+            if (!variable_instance_exists(id, "linha_x")) continue;
+
+            draw_set_alpha(1);
+            draw_set_colour(c_yellow);
+            draw_line(dono.x, dono.yy, linha_x, linha_y);
+            draw_circle(linha_x, linha_y, 2, false);
+
+            //bloco que a picareta está mirando
             if (instance_exists(bloco))
             {
-                draw_set_colour(c_yellow);
                 draw_rectangle(bloco.bbox_left, bloco.bbox_top, bloco.bbox_right, bloco.bbox_bottom, true);
             }
         }

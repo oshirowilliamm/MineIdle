@@ -62,8 +62,6 @@ aplica_velocidade = function()
         var _spd = upgrade_valor("velocidade") * 1.5 / 100;
         hspd = lengthdir_x(_spd, _dir);
         vspd = lengthdir_y(_spd, _dir);
-        
-        show_debug_message(_spd)
     }
     //se ta parado, fica parado
     else

@@ -61,6 +61,25 @@ desenha_prato = function()
     draw_sprite_ext(spr_balanca_prato, 0, x + 1, y_prato, xscale, yscale, 0, c_white, 1);
 }
 
+preco_minerio = function()
+{
+    var _qtd = global.inventario_global[$ categoria][$item];
+    var _valor = 0;
+    
+    //definindo o modo de venda
+    if (global.modo_venda == "MAX")
+    {
+        _valor = minerio.get_valor() * _qtd;
+    }
+    else
+    {
+        _valor = minerio.get_valor() * min(_qtd, global.modo_venda);
+    }
+    
+    //aplicando o valor no valor desenhado
+    valor_desenhado = lerp(valor_desenhado, _valor, .2);
+}
+
 desenha_minerio = function()
 {
     retorna_efeitos();
@@ -79,7 +98,7 @@ desenha_minerio = function()
         texto_scribble_ext(x, y_minerio - 60, _nome, 1.5,, 1, 1,,,, typist_nome);
         
         //valor
-        valor_desenhado = lerp(valor_desenhado, minerio.get_valor(), .2);
+        preco_minerio();
     }
     else
     {
@@ -88,6 +107,6 @@ desenha_minerio = function()
     }
     
     //texto do valor
-    var _texto = string("${0}", formata_moeda(round(valor_desenhado)));
+    var _texto = string("${0}", formata_numero(round(valor_desenhado)));
     texto_scribble(x, y_minerio + 95, _texto, escala_valor, escala_valor, 1, 1, c_white);
 }

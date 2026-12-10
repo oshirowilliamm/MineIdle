@@ -1,32 +1,83 @@
 escala = new efeito_escala();
+
+//stamina que vai ser mostrada
 stamina_desenhada = 0;
-bloco_atual = 9;
-cor = cor_stamina;
+
+//efeito da stamina branca atras
+stamina_branca = 0;
+tempo_branca = .6 * FPS;
+timer_branca = tempo_branca;
+
+//bloco para o squash
+bloco_atual = 0;
+
+//cores
+cor_base = cor_stamina;
+cor_atual = cor_base;
+
+//variaveis da borda vermelha
+limite_borda = 50;
+alpha   = 0;
 
 
 
-efeito = function(_blocos)
+player_desmaio = function()
+{
+    if (!instance_exists(obj_player)) return;
+    
+    //se o player estiver desmaiando, tira a hud
+    if (obj_player.estado == obj_player.estado_desmaio)
+    {
+        return true;
+    }
+    
+    return false;
+}
+
+//efeitos
+efeito_squash_stamina = function(_blocos)
 {
     //efeito de squash
     if (_blocos < bloco_atual)
     {
         escala.squash(1.2, .8);
+        timer_branca = tempo_branca;
     }
     
     bloco_atual = _blocos;
     
     escala.retorna();
-    
-    //cor
-    cor = merge_colour(cor, cor_stamina, .07);
 }
 
-efeito_shake = function(_bloco)
+efeito_cor = function()
+{
+    //ficando vermelho
+    var _forca = clamp(1 - global.dados.stamina_atual / limite_borda, 0, 1);
+    cor_base = merge_colour(cor_stamina, cor_negativo, _forca);
+    
+    //cor_atual
+    cor_atual = merge_colour(cor_atual, cor_base, .07);
+}
+
+efeito_barra_branca = function(_stamina)
+{
+    //efeito da barra branca
+    if (timer_branca > 0)
+    {
+        timer_branca--;
+    }
+    else
+    {
+        stamina_branca = lerp(stamina_branca, _stamina, .08);
+    }
+}
+
+efeito_shake = function()
 {
     var _shake = 0;
     
-    //se chegar no 5 bloco, começa a tremer
-    if (_bloco <= 4)
+    //começa a tremer
+    if (global.dados.stamina_atual <= limite_borda)
     {
         _shake = random_range(-2, 2);
     }
@@ -34,10 +85,11 @@ efeito_shake = function(_bloco)
     return _shake;
 }
 
+//efeito do critico stamina
 recupera_stamina = function()
 {
     //efeito
-    cor = c_white;
+    cor_atual = c_white;
     escala.squash(1.2, 1.3);
     
     //recupera 10% de stamina
@@ -45,17 +97,26 @@ recupera_stamina = function()
     global.dados.stamina_atual = min(global.dados.stamina_atual + _porc, upgrade_valor("stamina"));
 }
 
-infos = function(_xbar, _ybar)
+//desenho da stamina
+infos = function(_xbar, _ybar, _width)
 {
-    var _mouse_sobre = mouse_sobre_ui(_xbar, _ybar, spr_barra_stamina);
+    var _mouse_sobre = mouse_sobre_ui(_xbar, _ybar, spr_barra_stamina, _width / sprite_get_width(spr_barra_stamina), 1);
     
     if (_mouse_sobre)
     {
-        var _x = device_mouse_x_to_gui(0) + 25;
-        var _y = 90;
-        var _texto = string("[wheel]{0} / {1}[/]", round(global.dados.stamina_atual), upgrade_valor("stamina"))
+        //posição
+        var _x = device_mouse_x_to_gui(0);
+        var _y = _ybar + 65;
+        var _xscale = 2 * escala.xscale;
+        var _yscale = 2 * escala.yscale;
         
-        texto_scribble(_x - 20, _y, _texto,,, 1, 1);
+        //pegando o valor
+        var _stamina_atual  = formata_numero(round(global.dados.stamina_atual));
+        var _stamina_max    = formata_numero(upgrade_valor("stamina"));
+        var _texto = string("[wheel]{0} / {1}[/]", _stamina_atual, _stamina_max);
+        
+        //texto
+        texto_scribble(_x, _y, _texto, _xscale, _yscale, 1, 1);
     }
 }
 
@@ -64,30 +125,67 @@ desenha_stamina = function()
     //so desenha na mina
     if (!array_contains(global.rooms_mina, room)) return;
     
-    //pegando valor da stamina e dividindo em blocos
-    var _porc = clamp(global.dados.stamina_atual / upgrade_valor("stamina"), 0, 1);
-    var _porc_blocos = ceil(_porc * 9);
-    stamina_desenhada = lerp(stamina_desenhada, _porc_blocos / 9, .1);
+    //pegando valor da stamina descendo em blocos
+    var _blocos     = ceil(global.dados.stamina_atual / 5);
+    var _stamina    = _blocos * 5 / upgrade_valor("stamina");
+    stamina_desenhada = lerp(stamina_desenhada, _stamina, .1);
     
     //efeitos
-    efeito(_porc_blocos);
+    efeito_cor();
+    efeito_squash_stamina(_blocos)
+    efeito_barra_branca(_stamina);
     
-    //aplicando a escala na largura
-    var _base_w = sprite_get_width(spr_barra_stamina);
-    var _base_h = sprite_get_height(spr_barra_stamina) + 5;
-    var _width  = _base_w * escala.xscale;
-    var _height = _base_h * escala.yscale;
+    var _str = string("desenho: {0}, stamina: {1}", stamina_desenhada, _stamina);
+    
+    //pegando o tamanho da barra
+    var _niveis = global.upgrades.stamina.level_atual + global.upgrades.stamina2.level_atual + global.upgrades.stamina3.level_atual;
+    var _width = ((sprite_get_width(spr_barra_stamina) * 3) + _niveis * 50) * escala.xscale;
+    var _height = (sprite_get_height(spr_barra_stamina) + 3) * escala.yscale;
     
     //posição
-    var _shake = efeito_shake(_porc_blocos);
+    var _shake = efeito_shake();
     var _x = (display_get_gui_width() / 2) - (_width / 2) + _shake;
-    var _y = 30 + ((_base_h - _height) / 2) + _shake;
+    var _y = 40 + _shake;
     
     //desenhando a barra
     draw_sprite_stretched(spr_barra_stamina, 1, _x, _y, _width, _height);
-    draw_sprite_stretched_ext(spr_barra_stamina, 2, _x, _y, _width * stamina_desenhada, _height, cor, 1);
+    draw_sprite_stretched_ext(spr_barra_stamina, 3, _x, _y, _width * stamina_branca, _height, c_white, 1);
+    draw_sprite_stretched_ext(spr_barra_stamina, 2, _x, _y, _width * stamina_desenhada, _height, cor_atual, 1);
     draw_sprite_stretched(spr_barra_stamina, 0, _x, _y, _width, _height);
     
     //mostrando infos quando o mouse tiver em cima
-    infos(_x, _y)
+    infos(_x, _y, _width);
+}
+
+//borda vermelha
+borda_vermelha = function()
+{
+    //se ta desmaiando, apaga
+    if (player_desmaio())
+    {
+        alpha = lerp(alpha, 0, .05);
+    }
+    //estamina acabando, começa o pulso
+    else if (global.dados.stamina_atual <= limite_borda)
+    {
+        var _forca  = 1 - global.dados.stamina_atual / limite_borda;
+        var _vel    = 160 - _forca * 20;
+        var _onda   = (sin(current_time / _vel) + 1) / 2;
+        
+        alpha = _forca * lerp(.4, 1, _onda) * .5;
+    }
+    //apagando
+    else
+    {
+        alpha = 0;
+    }
+}
+
+desenha_borda_vermelha = function()
+{
+    if (!array_contains(global.rooms_mina, room)) return;
+    
+    var _w = display_get_gui_width();
+    var _h = display_get_gui_height();
+    draw_sprite_stretched_ext(spr_borda, 0, 0, 0, _w, _h, cor_negativo, alpha);
 }

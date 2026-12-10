@@ -40,7 +40,7 @@ function texto_scribble_ext(_x, _y, _texto, _xscale = 2, _yscale = _xscale, _hal
 }
 
 //formatacao de numero
-function formata_moeda(_valor)
+function formata_numero(_valor)
 {
     //sufixos
     static _sufixos = ["", "K", "M", "B", "T", "QD"];

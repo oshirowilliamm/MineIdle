@@ -3,6 +3,20 @@ escala = new efeito_escala();
 
 
 
+player_desmaio = function()
+{
+    if (!instance_exists(obj_player)) return;
+    
+    //se o player estiver desmaiando, tira a hud
+    if (obj_player.estado == obj_player.estado_desmaio)
+    {
+        return true;
+    }
+    
+    return false;
+}
+
+
 selecao = function(_x, _y, _xscale, _yscale)
 {
     if (mouse_sobre_ui(_x, _y, spr_caixa_vila, _xscale, _yscale))

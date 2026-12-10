@@ -6,6 +6,20 @@ dinheiro_cor = c_white;
 
 
 
+player_desmaio = function()
+{
+    if (!instance_exists(obj_player)) return;
+    
+    //se o player estiver desmaiando, tira a hud
+    if (obj_player.estado == obj_player.estado_desmaio)
+    {
+        return true;
+    }
+    
+    return false;
+}
+
+
 efeitos = function()
 {
     var _valor_real = global.dados.moeda;
@@ -67,7 +81,7 @@ desenha_moeda = function()
     var _sprite = "[scale, 2][spr_moeda, 0][scale, 1]";
     
     //texto com formatação de moeda
-    var _texto = string("{1} ${0}", formata_moeda(dinheiro_desenhada), _sprite)
+    var _texto = string("{1} ${0}", formata_numero(dinheiro_desenhada), _sprite)
     
     texto_scribble(_xitem, _yitem, _texto, _xscale, _yscale,, 1, dinheiro_cor);
 }

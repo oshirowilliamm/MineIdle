@@ -157,6 +157,10 @@ interacao_botao = function(_mouse_sobre)
                 {
                     global.inventario_global.refinados[$ picareta.minerio] -= picareta.preco;
                     picareta.comprada = true;
+                    
+                    //equipando tbm
+                    global.nivel_picareta = index;
+                    global.picareta = global.tipos_picareta[global.nivel_picareta];
                 }
             }
             //equipando

@@ -4,7 +4,7 @@
   "bboxMode":0,
   "bbox_bottom":39,
   "bbox_left":0,
-  "bbox_right":615,
+  "bbox_right":139,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -15,6 +15,7 @@
     {"$GMSpriteFrame":"v1","%Name":"a2fab2c6-d707-46b7-a56c-adf7d5135b7f","name":"a2fab2c6-d707-46b7-a56c-adf7d5135b7f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"f5d8b571-2a0d-4767-999a-dc1868ab8b21","name":"f5d8b571-2a0d-4767-999a-dc1868ab8b21","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"3a45fd08-339f-4be8-96ad-6409ae25403c","name":"3a45fd08-339f-4be8-96ad-6409ae25403c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"8a05c404-b41a-463e-9ff5-3f6f11fac262","name":"8a05c404-b41a-463e-9ff5-3f6f11fac262","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":4,
   "gridY":4,
@@ -26,15 +27,15 @@
   "name":"spr_barra_stamina",
   "nineSlice":{
     "$GMNineSliceData":"",
-    "bottom":15,
+    "bottom":8,
     "enabled":true,
     "guideColour":[4294902015,4294902015,4294902015,4294902015,],
     "highlightColour":1728023040,
     "highlightStyle":0,
-    "left":12,
+    "left":36,
     "resourceType":"GMNineSliceData",
     "resourceVersion":"2.0",
-    "right":16,
+    "right":40,
     "tileMode":[
       0,
       0,
@@ -42,7 +43,7 @@
       0,
       0,
     ],
-    "top":13,
+    "top":8,
   },
   "origin":0,
   "parent":{
@@ -70,7 +71,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":3.0,
+    "length":4.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -98,6 +99,9 @@
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"3a45fd08-339f-4be8-96ad-6409ae25403c","path":"sprites/spr_barra_stamina/spr_barra_stamina.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"37b1b312-3cf1-41a0-8092-756f569448d2","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8a05c404-b41a-463e-9ff5-3f6f11fac262","path":"sprites/spr_barra_stamina/spr_barra_stamina.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"7e9c72f3-7357-46e9-a5c0-ef0bb1557306","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
@@ -113,5 +117,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":616,
+  "width":140,
 }

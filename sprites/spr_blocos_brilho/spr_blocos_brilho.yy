@@ -29,6 +29,7 @@
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"c255036c-6652-4f4f-85be-0d41623c34df","blendMode":0,"displayName":"default","isLocked":false,"name":"c255036c-6652-4f4f-85be-0d41623c34df","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"ac6b51c7-a017-4b59-9f00-9655fb9ee136","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"ac6b51c7-a017-4b59-9f00-9655fb9ee136","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_blocos_brilho",
   "nineSlice":null,

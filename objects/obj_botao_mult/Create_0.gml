@@ -1,26 +1,22 @@
 //efeitos
 escala = new efeito_escala();
 
-modos = [1, 5, "MAX"];
-modo_atual = 0;
-
-
 
 
 troca_modo = function()
 {
     //avançando pro prox modo
-    if (modo_atual < array_length(modos) - 1)
+    if (global.modo_atual < array_length(global.modos) - 1)
     {
-        modo_atual++;
+        global.modo_atual++;
     }
     else
     {
-        modo_atual = 0;
+        global.modo_atual = 0;
     }
     
     //definindo o modo
-    global.modo_venda = modos[modo_atual];
+    global.modo_venda = global.modos[global.modo_atual];
 }
 
 selecao = function()

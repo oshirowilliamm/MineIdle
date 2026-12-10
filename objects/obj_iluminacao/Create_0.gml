@@ -50,18 +50,10 @@ brilho_minerio = function(_cam_x, _cam_y)
             //posição
             var _x = x - _cam_x;
             var _y = y - _cam_y;
+            var _flick = random_range(-0.01, 0.01);
+            var _brilho = .7 + _flick;
             
-            //efeito de breathing no brilho
-            var _random = real(id) * .67;
-            var _onda = sin((current_time / 2000) + _random);
-            var _tempo_apagado = (_onda - .8) * 2.5;
-            var _brilho = clamp(_tempo_apagado, 0, .3);
-            
-        	//desenhando o brilho
-            if (_brilho > 0)
-            {
-                draw_sprite_ext(spr_blocos_brilho, image_index, _x, _y, xscale, yscale, 0, c_white, _brilho);
-            }
+            draw_sprite_ext(spr_circulo_luz_minerios, 0, _x, _y, xscale, yscale, 0, dados.cor, .5);
         }
     }
 }
@@ -139,7 +131,7 @@ desenha_escuridao = function()
         
         //desenhando a escuridao
         draw_clear(cor_sombra);
-        brilho_minerio(_cam_x, _cam_y);
+        
         //iluminação
         gpu_set_blendmode(bm_add);
         
@@ -157,6 +149,13 @@ desenha_escuridao = function()
     {
         sombra_surface = surface_create(_cam_w, _cam_h);
     }
+    
+    //desenhando o brilho abaixo da surface
+    gpu_set_blendmode(bm_add);
+    
+    //brilho_minerio(0, 0);
+    
+    gpu_set_blendmode(bm_normal);
     
     //aplicando a surface
     gpu_set_blendmode_ext(bm_dest_colour, bm_zero);

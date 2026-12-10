@@ -211,8 +211,8 @@ desenha_custo = function(_x, _y)
         var _sprite = "[scale, 3][spr_moeda, 0][scale, 1]";
         
         //pegando a cor de acordo com o dinheiro q tenho
-        var _custo = formata_moeda(dados.get_custo());
-        var _texto = (global.dados.moeda >= _custo)
+        var _custo = formata_numero(dados.get_custo());
+        var _texto = (global.dados.moeda >= dados.get_custo())
             ? string("{1} [cor_upgrade_compra]${0}", _custo, _sprite)
             : string("{1} [cor_upgrade_bloqueado]${0}", _custo, _sprite);
         

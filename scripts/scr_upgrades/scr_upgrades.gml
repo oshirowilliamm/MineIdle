@@ -15,7 +15,7 @@ function cria_upgrade(_info) constructor
     //calcula o custo do prox nivel
     static get_custo = function()
     {
-        return custo_base * power(aumento_custo, level_atual);
+        return ceil(custo_base * power(aumento_custo, level_atual));
     }
     
     //calcula o valor do efeito
@@ -284,22 +284,22 @@ global.upgrades =
     valor_minerio: new cria_upgrade(
     {
         nome:           "Valor dos Minérios I",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]20%[/].",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]10%[/].",
         sprite:         10,
         custo_base:     60,
         valor_base:     0,
-        incremento:     20,
+        incremento:     10,
         sufixo:         "%"
     }),
     
     valor_minerio2: new cria_upgrade(
     {
         nome:           "Valor dos Minérios II",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]60%[/].",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]50%[/].",
         sprite:         10,
         custo_base:     3000,
         valor_base:     0,
-        incremento:     60,
+        incremento:     40,
         sufixo:         "%",
         soma_em:        "valor_minerio"
     }),
@@ -307,11 +307,11 @@ global.upgrades =
     valor_minerio3: new cria_upgrade(
     {
         nome:           "Valor dos Minérios III",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]200%[/].",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]100%[/].",
         sprite:         10,
         custo_base:     80000,
         valor_base:     0,
-        incremento:     200,
+        incremento:     100,
         sufixo:         "%",
         soma_em:        "valor_minerio"
     }),
@@ -334,22 +334,22 @@ global.upgrades =
     velocidade_digestao: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão I",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]25%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]100%[/].",
         sprite:         8,
         custo_base:     60,
         valor_base:     0,
-        incremento:     25,
+        incremento:     100,
         sufixo:         "%"
     }),
     
     velocidade_digestao2: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão II",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]75%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]400%[/].",
         sprite:         8,
         custo_base:     1200,
         valor_base:     0,
-        incremento:     75,
+        incremento:     400,
         sufixo:         "%",
         soma_em:        "velocidade_digestao"
     }),
@@ -357,11 +357,11 @@ global.upgrades =
     velocidade_digestao3: new cria_upgrade(
     {
         nome:           "Velocidade da Digestão III",
-        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]200%[/].",
+        descricao:      "Aumenta a [cor_lesma]velocidade da digestão da lesma[/] em [cor_valor]1000%[/].",
         sprite:         8,
         custo_base:     30000,
         valor_base:     0,
-        incremento:     200,
+        incremento:     1000,
         sufixo:         "%",
         soma_em:        "velocidade_digestao"
     }),

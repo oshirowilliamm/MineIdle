@@ -17,9 +17,10 @@ global.rooms_loja = [rm_shop, rm_shop_picareta, rm_upgrade];
 //variavel pra saber qual a pedra do bioma atual (refinacao)
 global.pedra_atual = "b1_pedra";
 
-//variavel para desbloquear as lojas
+//variavel para a hud da lesma
 global.refinacao_aberta = false;
-global.upgrades_bloqueado = false;
 
 //variavel do botão de multiplicação do shop
-global.modo_venda = 1;
+global.modos = [1, 5, "MAX"];
+global.modo_atual = 0;
+global.modo_venda = global.modos[global.modo_atual];

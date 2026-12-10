@@ -19,6 +19,11 @@ max_vida = dados.vida;
 tempo_regen = 5 * FPS;
 timer_regen = tempo_regen;
 
+//brilhinho
+brilho_timer    = irandom_range(1 * FPS, 6 * FPS);
+brilho_frame    = -1;
+brilho_sprite   = spr_brilhinho1;
+
 
 
 //destroi o bloco que esta fora da camera
@@ -149,3 +154,40 @@ desenha_rachaduras = function()
     draw_sprite_ext(spr_rachaduras, _index, x, y, xscale, yscale, 0, c_white, 1);
 }
 
+atualiza_brilho = function()
+{
+    //pedra n brilha
+    if (dados.tipo == "pedra") return;
+    
+    //timer do brilho
+    if (brilho_frame < 0)
+    {
+        brilho_timer--;
+        
+        //ao zerar o timer, escolhe o brilho e coloca o frame
+        if (brilho_timer <= 0)
+        {
+            brilho_frame = 0;
+            brilho_sprite = choose(spr_brilhinho1, spr_brilhinho2);
+        }
+    }
+    //brilhando
+    else
+    {
+        brilho_frame += 8 / FPS;
+        
+        //terminou a animação, proximo timer
+        if (brilho_frame >= sprite_get_number(brilho_sprite))
+        {
+            brilho_frame = -1;
+            brilho_timer = irandom_range(1 * FPS, 6 * FPS);
+        }
+    }
+}
+
+desenha_brilho = function()
+{
+    if (brilho_frame < 0) return;
+    
+    draw_sprite(brilho_sprite, brilho_frame, x, y);
+}
