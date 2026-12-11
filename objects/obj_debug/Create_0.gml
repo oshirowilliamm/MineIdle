@@ -443,25 +443,46 @@ depth = -99999;
         _inv[$ _chave] = (_inv[$ _chave] ?? 0) + _qtd;
     }
 
-    ganha_itens = function()
+    //soma 10 de cada item de uma categoria
+    //usa as mesmas chaves que o livro (item, item_refinado, item_especial)
+    ganha_categoria = function(_categoria, _sufixo)
     {
-        //usa as mesmas chaves que o livro (item, item_refinado, item_especial)
         for (var p = 0; p < array_length(global.paginas_livro); p++)
         {
             var _pagina = global.paginas_livro[p];
             for (var i = 0; i < array_length(_pagina); i++)
             {
                 var _item = _pagina[i];
-                soma_item("minerios", _item, 10);
 
                 //pedra não tem refinado nem especial
-                if (global.minerios[$ _item].tipo == "pedra") continue;
+                if (_categoria != "minerios" && global.minerios[$ _item].tipo == "pedra") continue;
 
-                soma_item("refinados", _item + "_refinado", 10);
-                soma_item("especiais", _item + "_especial", 10);
+                soma_item(_categoria, _item + _sufixo, 10);
             }
         }
-        log_debug("+10 de cada item no inventário");
+        log_debug("+10 de cada item em " + _categoria);
+    }
+
+    ganha_brutos = function()
+    {
+        ganha_categoria("minerios", "");
+    }
+
+    ganha_refinados = function()
+    {
+        ganha_categoria("refinados", "_refinado");
+    }
+
+    ganha_especiais = function()
+    {
+        ganha_categoria("especiais", "_especial");
+    }
+
+    ganha_itens = function()
+    {
+        ganha_brutos();
+        ganha_refinados();
+        ganha_especiais();
     }
 
     zera_inventario = function()
@@ -640,6 +661,11 @@ depth = -99999;
         dbg_button("+10 de cada item", ganha_itens);
         dbg_same_line();
         dbg_button("Zerar inventário", zera_inventario);
+        dbg_button("+10 brutos", ganha_brutos);
+        dbg_same_line();
+        dbg_button("+10 refinados", ganha_refinados);
+        dbg_same_line();
+        dbg_button("+10 especiais", ganha_especiais);
         dbg_button("Encher mochila", enche_mochila);
         dbg_same_line();
         dbg_button("Esvaziar mochila", esvazia_mochila);

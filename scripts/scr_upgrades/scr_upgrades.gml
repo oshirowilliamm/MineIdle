@@ -434,6 +434,17 @@ global.upgrades =
         soma_em:        "capacidade_slot"
     }),
     
+    desbloqueia_especiais: new cria_upgrade(
+    {
+        nome:           "Minérios Especiais!",
+        descricao:      "A Lesma transforma barras em [rainbow][wheel]Minérios Especiais[/].",
+        sprite:         8,
+        custo_base:     30000,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     1
+    }),
+    
     #endregion
 }
 

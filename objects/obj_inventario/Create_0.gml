@@ -20,6 +20,7 @@ desenhar = false;
 
 //controle para criar a pagina somente uma vez
 pagina_criada = false;
+colunas_atual = 0;
 
 //pagina que muda o bioma
 pagina_atual = 0;
@@ -72,21 +73,60 @@ atualiza_livro = function()
     x_livro = x_geral - (sprite_get_width(spr_livro) * escala) + 80;
 }
 
+checa_colunas = function()
+{
+    var _col = 1;
+    
+    //se descobrir refinado, aumenta pra dois
+    if (struct_names_count(global.inventario_global.refinados) > 0)
+    {
+        _col = 2;
+    }
+    
+    //se descobrir especial, aumenta pra tres
+    if (struct_names_count(global.inventario_global.especiais) > 0)
+    {
+        _col = 3;
+    }
+    
+    return _col;
+}
+
+colunas_novas = function()
+{
+    //se a coluna aumentou, reseta as colunas
+    if (pagina_criada && checa_colunas() != colunas_atual)
+    {
+        instance_destroy(obj_minerio_inv);
+        pagina_criada = false;
+        
+        return true;
+    }
+    
+    return false;
+}
+
 cria_pagina = function()
 {
     if (!desenhar) return;
+    if (colunas_novas()) return;
     if (pagina_criada) return;
     
     //posição dos minerios
     var _x = x_livro + 105;
     var _yinicial   = y_livro - 280;
     
+    //pagina em que estamos
     var _pagina = global.paginas_livro[pagina_atual];
+    
+    //quantidade de colunas
+    var _colunas = checa_colunas();
+    colunas_atual = _colunas;
     
     //desenhando todos os minerios
     for (var i = 0; i < array_length(_pagina); i++)
     {
-        var _item = _pagina[i];
+        var _item   = _pagina[i];
         
         //centralizando so a pedra
         if (global.minerios[$ _item].tipo == "pedra")
@@ -97,23 +137,30 @@ cria_pagina = function()
         //resto dos minerios
         else
         {
+            var _xpos = _x + espaco_x - (_colunas - 1) * espaco_x / 2;
             var _yatual = _yinicial + (i * espaco_y);
             
             //////// BRUTOS /////////
             var _infos = {item: _item, categoria: "minerios", sprite: spr_minerios};
-            instance_create_depth(_x, _yatual, -9999, obj_minerio_inv, _infos);
+            instance_create_depth(_xpos, _yatual, -9999, obj_minerio_inv, _infos);
             
             //////// REFINADOS /////////
-            var _item_refinado = _item + "_refinado";
-            
-            _infos = {item: _item_refinado, categoria: "refinados", sprite: spr_refinados};
-            instance_create_depth(_x + espaco_x, _yatual, -9999, obj_minerio_inv, _infos);
+            if (_colunas >= 2)
+            {
+                var _item_refinado = _item + "_refinado";
+                
+                _infos = {item: _item_refinado, categoria: "refinados", sprite: spr_refinados};
+                instance_create_depth(_xpos + espaco_x, _yatual, -9999, obj_minerio_inv, _infos);
+            }
             
             //////// ESPECIAIS /////////   
-            var _item_especial = _item + "_especial";
-            
-            _infos = {item: _item_especial, categoria: "especiais", sprite: spr_refinados};
-            instance_create_depth(_x + espaco_x * 2, _yatual, -9999, obj_minerio_inv, _infos);
+            if (_colunas >= 3)
+            {
+                var _item_especial = _item + "_especial";
+                
+                _infos = {item: _item_especial, categoria: "especiais", sprite: spr_refinados};
+                instance_create_depth(_xpos + espaco_x * 2, _yatual, -9999, obj_minerio_inv, _infos);
+            }
         }
     }
     

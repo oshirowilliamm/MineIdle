@@ -40,6 +40,12 @@ bloqueando_item = function()
             bloqueado = true;
         }
         
+        //se o especial n foi liberado, tira a interação do refinado
+        if (categoria == "refinados" && upgrade_valor("desbloqueia_especiais") <= 0)
+        {
+            bloqueado = true;
+        }
+        
         //bloqueando se n tem espaço na fila
         if (obj_refinaria.tem_espaco(item) == false)
         {
