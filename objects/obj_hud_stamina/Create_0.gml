@@ -16,7 +16,7 @@ cor_base = cor_stamina;
 cor_atual = cor_base;
 
 //variaveis da borda vermelha
-limite_borda = 50;
+limite_borda = 20;
 alpha   = 0;
 
 

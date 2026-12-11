@@ -49,7 +49,7 @@ desenha_botao_vila = function()
     draw_sprite_ext(spr_caixa_vila, 0, _x, _y, _xscale, _yscale, 0, c_white, 1);
     
     //simbolo da vila
-    texto_scribble(_x, _y - 8, "Go Back", 2 * escala.xscale, 2 * escala.yscale, 1, 1);
+    texto_scribble(_x, _y - 8, "Voltar", 2 * escala.xscale, 2 * escala.yscale, 1, 1);
     
     selecao(_x, _y, _xscale, _yscale);
 }

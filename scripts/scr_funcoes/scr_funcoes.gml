@@ -144,6 +144,33 @@ function tween_scale (_dest, _anim, _time = 60)
 }
 
 
+//desenha o sprite em rainbow
+function sprite_rainbow(_sprite, _frame, _x, _y, _xscale, _yscale, _alpha = 1)
+{
+    //mudando a cor com o tempo
+    var _matiz = (current_time / 10) % 256;
+    
+    //4 cores pra cada canto
+    var _c1 = make_colour_hsv(_matiz, 180, 255);
+    var _c2 = make_colour_hsv((_matiz + 10) mod 256, 180, 255);
+    var _c3 = make_colour_hsv((_matiz + 20) mod 256, 180, 255);
+    var _c4 = make_colour_hsv((_matiz + 30) mod 256, 180, 255);
+    
+    //tamanho da sprite
+    var _width = sprite_get_width(_sprite);
+    var _height = sprite_get_height(_sprite);
+    
+    //posição
+    var _xx = _x - sprite_get_xoffset(_sprite) * _xscale;
+    var _yy = _y - sprite_get_yoffset(_sprite) * _yscale;
+    
+    //desenhando
+    gpu_set_blendmode(bm_add);
+    draw_sprite_general(_sprite, _frame, 0, 0, _width, _height, _xx, _yy, _xscale, _yscale, 0, _c1, _c2, _c3, _c4, _alpha);
+    gpu_set_blendmode(bm_normal);
+}
+
+
 //mensagem de debug: vai pro console e aparece na tela (obj_debug)
 //uso: log_debug("bloco quebrado: " + tipo_bloco);
 function log_debug(_texto)
@@ -155,38 +182,3 @@ function log_debug(_texto)
     
     if (instance_exists(obj_debug)) obj_debug.adiciona_log(_texto);
 }
-
-/*function pega_receita(_item, _categoria)
-{
-    var _dados = global.minerios[$ _item];
-    var _resultado = "";
-    var _result_categoria = "";
-    
-    //transformando bruto em puro
-    if (_categoria == "minerios")
-    {
-        _resultado = _item + "_puro";
-        _result_categoria = "puros";
-    }
-    //transformando puro em refinado
-    else if (_categoria == "puros")
-    {
-        _resultado = string_replace(_item, "_puro", "_refinado");
-        _result_categoria = "refinados";
-    }
-    //acaba
-    else
-    {
-        return undefined;
-    }
-    
-    //retornando o resultado e a receita
-    return
-    {
-        resultado: _resultado,
-        categoria_resultado: _result_categoria,
-        custo_pedras: _dados.pedras,
-        custo_minerio: _dados.qtd_refina,
-    }
-}
-*/

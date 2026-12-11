@@ -34,8 +34,8 @@ bloqueando_item = function()
     
     if (global.refinacao_aberta)
     {
-        //tirando a interação das pedras e dos refinados
-        if (minerio.tipo == "pedra" || categoria == "refinados")
+        //tirando a interação das pedras e dos especiais
+        if (minerio.tipo == "pedra" || categoria == "especiais")
         {
             bloqueado = true;
         }
@@ -59,8 +59,6 @@ bloqueando_item = function()
         minerio_cor = c_white;
     }
 }
-
-
 
 interage_shop = function()
 {
@@ -224,13 +222,20 @@ desenha_minerio = function()
     //desenhando os itens descobertos
     if (_qtd != undefined)
     {
-        var _texto = string("{0}", _qtd);
+        var _texto = string("{0}", formata_numero(_qtd));
         var _recuo = 35;
         
         //se tem mais que 0
         if (_qtd > 0)
         {
             draw_sprite_ext(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, 0, minerio_cor, minerio_alpha);
+            
+            //se for especial
+            if (categoria == "especiais")
+            {
+                sprite_rainbow(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale);
+            }
+            
             texto_scribble(x + _recuo, y + _recuo, _texto,,, 1, 1);
         }
         //se n tem

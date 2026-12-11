@@ -202,7 +202,7 @@ aplica_golpe = function()
                 stamina_critico(_critico);
                 
                 //efeito de numero
-                efeito_numero(_dano, _critico);
+                efeito_numero(formata_numero(_dano), _critico);
             }
             //se n tem
             else

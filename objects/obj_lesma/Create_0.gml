@@ -164,7 +164,7 @@ desenha_slots = function()
             var _yitem = _y + 14;
             
             draw_sprite_ext(_slot.sprite, _slot.index, _xitem, _yitem, 1, 1, 0, c_white, alpha);
-            texto_scribble(_xitem + 7, _yitem, _slot.qtd_visual, .5,, 1);
+            texto_scribble(_xitem + 7, _yitem, formata_numero(_slot.qtd_visual), .5,, 1);
             
             if (i == obj_refinaria.indice_digestao)
             {

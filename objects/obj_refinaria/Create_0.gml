@@ -91,17 +91,18 @@ cagar = function(_item)
 {
     var _tipo, _categoria, _sprite;
     
-    //definindo se o resultado é um puro ou refinado
-    if (string_pos("_puro", _item) == 0)
+    //definindo se for refinado
+    if (string_pos("_refinado", _item) == 0)
     {
-        _tipo = _item + "_puro";
-        _categoria = "puros";
-        _sprite = spr_puros;
+        _tipo = _item + "_refinado";
+        _categoria = "refinados";
+        _sprite = spr_refinados;
     }
+    //definindo se for especial
     else
     {
-        _tipo = string_replace(_item, "_puro", "") + "_refinado";
-        _categoria = "refinados";
+        _tipo = string_replace(_item, "_refinado", "") + "_especial";
+        _categoria = "especiais";
         _sprite = spr_refinados;
     }
     

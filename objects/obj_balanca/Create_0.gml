@@ -93,6 +93,12 @@ desenha_minerio = function()
         //sprite do minerio
         draw_sprite_ext(sprite, minerio.sprite, x, y_minerio_atual, escala * xscale, escala * yscale, 0, cor_minerio, 1);
         
+        //se for especial
+        if (categoria == "especiais")
+        {
+            sprite_rainbow(sprite, minerio.sprite, x, y_minerio_atual, escala * xscale, escala * yscale);
+        }
+        
         //nome
         var _nome = string("[wave]{0}[/]", minerio.nome);
         texto_scribble_ext(x, y_minerio - 60, _nome, 1.5,, 1, 1,,,, typist_nome);

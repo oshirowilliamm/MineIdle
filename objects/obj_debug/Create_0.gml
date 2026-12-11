@@ -445,7 +445,7 @@ depth = -99999;
 
     ganha_itens = function()
     {
-        //usa as mesmas chaves que o livro (item, item_puro, item_refinado)
+        //usa as mesmas chaves que o livro (item, item_refinado, item_especial)
         for (var p = 0; p < array_length(global.paginas_livro); p++)
         {
             var _pagina = global.paginas_livro[p];
@@ -454,11 +454,11 @@ depth = -99999;
                 var _item = _pagina[i];
                 soma_item("minerios", _item, 10);
 
-                //pedra não tem puro nem refinado
+                //pedra não tem refinado nem especial
                 if (global.minerios[$ _item].tipo == "pedra") continue;
 
-                soma_item("puros", _item + "_puro", 10);
                 soma_item("refinados", _item + "_refinado", 10);
+                soma_item("especiais", _item + "_especial", 10);
             }
         }
         log_debug("+10 de cada item no inventário");
@@ -466,7 +466,7 @@ depth = -99999;
 
     zera_inventario = function()
     {
-        global.inventario_global = {minerios: {}, puros: {}, refinados: {}};
+        global.inventario_global = {minerios: {}, refinados: {}, especiais: {}};
         log_debug("Inventário zerado");
     }
 

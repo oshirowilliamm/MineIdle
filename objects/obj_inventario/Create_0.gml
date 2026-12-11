@@ -103,16 +103,16 @@ cria_pagina = function()
             var _infos = {item: _item, categoria: "minerios", sprite: spr_minerios};
             instance_create_depth(_x, _yatual, -9999, obj_minerio_inv, _infos);
             
-            //////// PUROS /////////
-            var _item_puro = _item + "_puro";
-            
-            _infos = {item: _item_puro, categoria: "puros", sprite: spr_puros};
-            instance_create_depth(_x + espaco_x, _yatual, -9999, obj_minerio_inv, _infos);
-            
-            //////// REFINADOS /////////   
+            //////// REFINADOS /////////
             var _item_refinado = _item + "_refinado";
             
             _infos = {item: _item_refinado, categoria: "refinados", sprite: spr_refinados};
+            instance_create_depth(_x + espaco_x, _yatual, -9999, obj_minerio_inv, _infos);
+            
+            //////// ESPECIAIS /////////   
+            var _item_especial = _item + "_especial";
+            
+            _infos = {item: _item_especial, categoria: "especiais", sprite: spr_refinados};
             instance_create_depth(_x + espaco_x * 2, _yatual, -9999, obj_minerio_inv, _infos);
         }
     }

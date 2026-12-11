@@ -78,10 +78,10 @@ global.minerios =
         picareta:       1
     }),
     
-    //puros
-    b1_rocha1_puro: new cria_minerio(
+    //refinados
+    b1_rocha1_refinado: new cria_minerio(
     {
-        nome:           "Ametilita Pura",
+        nome:           "[cor_minerio_refinado]Barra de Ametilita[/]",
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
@@ -90,9 +90,9 @@ global.minerios =
         tempo_refina:   6 * FPS
     }),
     
-    b1_rocha2_puro: new cria_minerio(
+    b1_rocha2_refinado: new cria_minerio(
     {
-        nome:           "Malacuru Pura",
+        nome:           "[cor_minerio_refinado]Barra de Malacuru[/]",
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
@@ -101,9 +101,9 @@ global.minerios =
         tempo_refina:   12 * FPS
     }),
     
-    b1_cristal_puro: new cria_minerio(
+    b1_cristal_refinado: new cria_minerio(
     {
-        nome:           "Diarã Pura",
+        nome:           "[cor_minerio_refinado]Jóia Diarã[/]",
         tipo:           "cristal",
         sprite:         2,
         cor:            cor_b1_cristal,
@@ -112,34 +112,34 @@ global.minerios =
         tempo_refina:   36 * FPS
     }),
     
-    //refinados
-    b1_rocha1_refinado: new cria_minerio(
+    //especiais
+    b1_rocha1_especial: new cria_minerio(
     {
-        nome:           "Barra de Ametilita",
+        nome:           "[rainbow]Barra de Ametilita[/]",
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
-        valor:          30,
+        valor:          80,
         peso:           4
     }),
     
-    b1_rocha2_refinado: new cria_minerio(
+    b1_rocha2_especial: new cria_minerio(
     {
-        nome:           "Barra de Malacuru",
+        nome:           "[rainbow]Barra de Malacuru[/]",
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
-        valor:          90,
+        valor:          240,
         peso:           6
     }),
     
-    b1_cristal_refinado: new cria_minerio(
+    b1_cristal_especial: new cria_minerio(
     {
-        nome:           "Jóia Diarã",
+        nome:           "[rainbow]Jóia Diarã[/]",
         tipo:           "cristal",
         sprite:         2,
         cor:            cor_b1_cristal,
-        valor:          350,
+        valor:          960,
         peso:           10
     }),
     

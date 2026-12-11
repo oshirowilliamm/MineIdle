@@ -4,7 +4,11 @@
 scribble_color_set("cor_positivo", #4dcb1f);
 scribble_color_set("cor_negativo", #e41818);
 
+
 #macro cor_balanca_valor #8f974a
+
+//minerio nome
+scribble_color_set("cor_minerio_refinado", #448CCB);
 
 //iluminacao
 #macro cor_luz #f0eca4

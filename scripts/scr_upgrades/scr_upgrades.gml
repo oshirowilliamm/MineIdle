@@ -269,9 +269,10 @@ global.upgrades =
     bloco_explosivo: new cria_upgrade(
     {
         nome:           "Blocos Explosivos!",
-        descricao:      "Aumenta a chance de aparecer [cor_picareta]blocos explosivos[/] em [cor_valor]1%[/].",
+        descricao:      "[cor_picareta]Blocos explosivos[/] têm [cor_valor]1%[/] de chance de aparecer.",
         sprite:         7,
-        custo_base:     300,
+        custo_base:     500,
+        level_max:      1,
         valor_base:     0,
         incremento:     1,
         sufixo:         "%"

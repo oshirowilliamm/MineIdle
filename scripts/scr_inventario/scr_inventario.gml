@@ -9,8 +9,8 @@ global.mochila =
 global.inventario_global =
 {
     minerios: {},
-    puros: {},
     refinados: {},
+    especiais: {},
 }
 
 //ordem dos minerios no livros
