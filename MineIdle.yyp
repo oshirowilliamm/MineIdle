@@ -49,6 +49,7 @@
     {"$GMFolder":"","%Name":"Controladores","folderPath":"folders/Objects/Controladores.yy","name":"Controladores","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Efeitos","folderPath":"folders/Objects/Efeitos.yy","name":"Efeitos","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"HUD","folderPath":"folders/Objects/HUD.yy","name":"HUD","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Mochila","folderPath":"folders/Objects/HUD/Mochila.yy","name":"Mochila","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Iluminacao","folderPath":"folders/Objects/Iluminacao.yy","name":"Iluminacao","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Mina","folderPath":"folders/Objects/Mina.yy","name":"Mina","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Outros","folderPath":"folders/Objects/Outros.yy","name":"Outros","resourceType":"GMFolder","resourceVersion":"2.0",},

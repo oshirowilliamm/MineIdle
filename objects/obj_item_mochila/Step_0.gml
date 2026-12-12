@@ -17,8 +17,21 @@ if (y >= y_dest)
         escala.squash(1.5, .5);
         
         //efeito de texto voador
-        var _txt = instance_create_depth(0, 0, -9999, obj_texto_voador, {xx: x_mochila, yy: y_mochila});
-        _txt.texto = "[wave]+" + string(other.peso) + "kg[/]";
+        var _x = x_mochila + 180;
+        var _y = y_mochila + 10;
+        
+        //se n tem texto, cria um novo
+        if (!instance_exists(texto_voador))
+        {
+            texto_voador = instance_create_depth(_x, _y, -9999, obj_texto_voador);
+            texto_voador.scale = 3;
+            peso_voador  = 0;
+        }
+        
+        //aplicando texto e efeito
+        peso_voador += other.peso;
+        texto_voador.texto = string("[wave]+{0}kg[/]", peso_voador);
+        texto_voador.reinicia(_x, _y);
     }
     
     instance_destroy();
