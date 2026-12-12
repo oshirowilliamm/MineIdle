@@ -1,0 +1,1 @@
+depth = layer_get_depth("Tile_Parede") - 10;

@@ -240,7 +240,7 @@ desenha_conexao = function()
         
         //variaveis da linha
         var _tracejado = _linha.tracejado;
-        var _grossura = 4;
+        var _grossura = 2;
         var _tam = 15;
         
         //distancia e direção do pai pro filho
@@ -310,7 +310,6 @@ desenha_upgrade = function()
     var _yscale = image_yscale * escala.yscale;
     
     //desenhando o upgrade
-    draw_sprite_ext(spr_upgrade_tras, 0, x, y_efeito, _xscale, _yscale, 0, c_white, _alpha);
     draw_sprite_ext(spr_upgrade_borda, 0, x, y_efeito, _xscale, _yscale, 0, _cor, _alpha);
     draw_sprite_ext(spr_upgrade, dados.sprite, x, y_efeito, _xscale, _yscale, 0, c_white, _alpha);
 }

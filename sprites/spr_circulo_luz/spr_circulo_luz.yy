@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Mina",
-    "path":"folders/Sprites/Mina.yy",
+    "name":"Iluminação",
+    "path":"folders/Sprites/Iluminação.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -18,7 +18,6 @@ player_desmaio = function()
     return false;
 }
 
-
 recolhe_itens = function()
 {
     //se a lista tiver vazio, n faz nada
@@ -56,7 +55,7 @@ drops_caindo = function(_xmochila, _ymochila)
         _item.y += _item.vspd;
         
         //desenhando a sprite
-        draw_sprite_ext(spr_minerios_sacola, _item.frame, _xmochila, _item.y, global.escala_hud, global.escala_hud, 0, c_white, 1);
+        draw_sprite_ext(spr_minerios, _item.frame, _xmochila, _item.y, global.escala_hud, global.escala_hud, 0, c_white, 1);
         
         //apagando se chegou na mochila
         if (_item.y >= _ymochila)
@@ -91,8 +90,8 @@ texto_capacidade = function(_xmochila, _ymochila)
     scribble_anim_wave(3, .1, .1)
     
     //posição do texto
-    var _xscale = 2 * escala.xscale;
-    var _yscale = 2 * escala.yscale;
+    var _xscale = 3 * escala.xscale;
+    var _yscale = 3 * escala.yscale;
     var _x = _xmochila + 5;
     var _y = _ymochila - 10;
     var _cor = c_white;
@@ -215,8 +214,8 @@ desenha_mochila = function()
     
     //efeito de se mexer
     var _mexe_y = sin(current_time / 300) * 3;
-    var _x = 100;
-    var _y = display_get_gui_height() - 100 + _mexe_y;
+    var _x = 160;
+    var _y = display_get_gui_height() - 120 + _mexe_y;
     
     //escalas
     var _escala_x = (global.escala_hud * escala.xscale);

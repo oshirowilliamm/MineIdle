@@ -14,6 +14,7 @@ scribble_color_set("cor_minerio_refinado", #448CCB);
 #macro cor_luz #f0eca4
 #macro cor_sombra #040404
 #macro cor_poste #99E550
+#macro cor_corda #C2E8F3
 
 //upgrade
 #macro cor_upgrade_compra #30993E

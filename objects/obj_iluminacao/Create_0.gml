@@ -7,7 +7,6 @@ sombra_surface = surface_create(camera_get_view_width(cam), camera_get_view_heig
 
 
 
-//luz do player
 luz_player = function(_cam_x, _cam_y)
 {
     if (!instance_exists(obj_player)) return;
@@ -37,7 +36,6 @@ luz_player = function(_cam_x, _cam_y)
     }
 }
 
-//brilho do minerio
 brilho_minerio = function(_cam_x, _cam_y)
 {
     if (!instance_exists(obj_minerio)) return;
@@ -58,7 +56,6 @@ brilho_minerio = function(_cam_x, _cam_y)
     }
 }
 
-//luz de um ponto
 luz_ponto = function(_cam_x, _cam_y)
 {
     if (!instance_exists(obj_ilumina_ponto)) return
@@ -74,7 +71,6 @@ luz_ponto = function(_cam_x, _cam_y)
     }
 }
 
-//luz do poste
 luz_poste = function(_cam_x, _cam_y, alpha = 1)
 {
     if (!instance_exists(obj_ilumina_poste)) return
@@ -94,7 +90,6 @@ luz_poste = function(_cam_x, _cam_y, alpha = 1)
     }
 }
 
-//luz do drop
 luz_drop = function(_cam_x, _cam_y)
 {
     if (!instance_exists(obj_drop)) return
@@ -113,6 +108,58 @@ luz_drop = function(_cam_x, _cam_y)
         
         //desenhando a luz
         draw_sprite_ext(spr_luz_drop, 0, _x, _y + z, _escala, _escala, 0, cor_luz, _brilho);
+    }
+}
+
+luz_corda = function(_cam_x, _cam_y)
+{
+    if (!instance_exists(obj_corda_cima) || !instance_exists(obj_corda_baixo)) return
+    
+    var _onda = (sin(3 * current_time / 1000) + 1) / 2 * .05;
+    var _brilho = 1;
+    
+    with (obj_corda_cima) 
+    {
+        //posição
+        var _x = x - _cam_x;
+        var _y = y - _cam_y + 20;
+        
+        var _escala = 1 + _onda;
+        
+        //desenhando a luz
+        draw_sprite_ext(spr_circulo_luz_corda, 0, _x, _y, _escala, _escala, 0, cor_corda, _brilho);
+    }
+    
+    with (obj_corda_baixo) 
+    {
+        //posição
+        var _x = x - _cam_x + 5;
+        var _y = y - _cam_y;
+        
+        var _xscale = .7 + _onda;
+        var _yscale = .4 + _onda;
+        
+        //desenhando a luz
+        draw_sprite_ext(spr_circulo_luz_tocha, 0, _x, _y, _xscale, _yscale, 0, cor_corda, _brilho);
+    }
+}
+
+luz_tocha = function(_cam_x, _cam_y)
+{
+    if (!instance_exists(obj_tocha)) return
+    
+    with (obj_tocha) 
+    {
+        //posição
+        var _x = x - _cam_x;
+        var _y = y - _cam_y;
+        
+    	var _flick = random_range(-0.02, 0.02);
+        var _escala = 1.5 + _flick;
+        var _brilho = 1;
+        
+        //desenhando a luz
+        draw_sprite_ext(spr_circulo_luz_tocha, 0, _x, _y, _escala, _escala, 0, cor_luz, _brilho);
     }
 }
 
@@ -138,6 +185,8 @@ desenha_escuridao = function()
         luz_player(_cam_x, _cam_y);
         luz_ponto(_cam_x, _cam_y);
         luz_drop(_cam_x, _cam_y);
+        luz_corda(_cam_x, _cam_y);
+        luz_tocha(_cam_x, _cam_y);
         
         gpu_set_blendmode(bm_normal);
         luz_poste(_cam_x, _cam_y);

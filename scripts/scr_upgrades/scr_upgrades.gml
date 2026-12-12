@@ -209,7 +209,7 @@ global.upgrades =
     {
         nome:           "Estamina de Crítico",
         descricao:      "Sempre que você der um [cor_picareta]dano crítico[/], tem [cor_valor]5%[/] de chance de recuperar [cor_stamina]estamina[/]",
-        sprite:         0,
+        sprite:         12,
         custo_base:     200,
         level_max:      3,
         valor_base:     0,
@@ -221,7 +221,7 @@ global.upgrades =
     {
         nome:           "Drop Duplo",
         descricao:      "Aumenta a chance do minério deixar [cor_minerio]2 drops[/] em [cor_valor]5%[/].",
-        sprite:         4,
+        sprite:         10,
         custo_base:     100,
         valor_base:     0,
         incremento:     5,
@@ -371,7 +371,7 @@ global.upgrades =
     {
         nome:           "Espaços na Barriga I",
         descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]1[/].",
-        sprite:         8,
+        sprite:         11,
         custo_base:     120,
         level_max:      1,
         valor_base:     1,
@@ -382,7 +382,7 @@ global.upgrades =
     {
         nome:           "Espaços na Barriga II",
         descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]2[/].",
-        sprite:         8,
+        sprite:         11,
         custo_base:     2000,
         level_max:      1,
         valor_base:     0,
@@ -394,7 +394,7 @@ global.upgrades =
     {
         nome:           "Espaços na Barriga III",
         descricao:      "Aumenta os [cor_lesma]espaços da lesma[/] em [cor_valor]2[/].",
-        sprite:         8,
+        sprite:         11,
         custo_base:     30000,
         level_max:      1,
         valor_base:     0,
