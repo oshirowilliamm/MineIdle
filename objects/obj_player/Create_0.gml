@@ -351,12 +351,9 @@ estado_desativado = function()
     {
         if (room != rm_vila) return;
         
-        var _chaves = struct_get_names(global.mochila.itens);
-        
-        for (var i = 0; i < array_length(_chaves); i++)
+        for (var i = 0; i < array_length(global.mochila.itens); i++)
         {
-            var _item = _chaves[i];
-            var _qtd  = global.mochila.itens[$ _item];
+            var _item = global.mochila.itens[i];
             
             //criando a chave
             if (global.inventario_global.minerios[$ _item] == undefined)
@@ -365,11 +362,11 @@ estado_desativado = function()
             }
             
             //adicionando os itens no inventario global
-            global.inventario_global.minerios[$ _item] += _qtd;
+            global.inventario_global.minerios[$ _item]++;
         }
         
         //zerando a mochila
-        global.mochila.itens = {};
+        global.mochila.itens = [];
         global.mochila.peso_atual = 0;
     }
     

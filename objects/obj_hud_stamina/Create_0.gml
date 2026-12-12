@@ -17,7 +17,8 @@ cor_atual = cor_base;
 
 //variaveis da borda vermelha
 limite_borda = 20;
-alpha   = 0;
+fase = 0
+alpha = 0;
 
 
 
@@ -170,7 +171,8 @@ borda_vermelha = function()
     {
         var _forca  = 1 - global.dados.stamina_atual / limite_borda;
         var _vel    = 160 - _forca * 20;
-        var _onda   = (sin(current_time / _vel) + 1) / 2;
+        fase        += 15 / _vel;
+        var _onda   = (sin(fase) + 1) / 2;
         
         alpha = _forca * lerp(.4, 1, _onda) * .5;
     }

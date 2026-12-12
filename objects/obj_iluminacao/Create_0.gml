@@ -121,8 +121,8 @@ luz_corda = function(_cam_x, _cam_y)
     with (obj_corda_cima) 
     {
         //posição
-        var _x = x - _cam_x;
-        var _y = y - _cam_y + 20;
+        var _x = x - _cam_x - 10;
+        var _y = y - _cam_y + 10;
         
         var _escala = 1 + _onda;
         
@@ -136,11 +136,11 @@ luz_corda = function(_cam_x, _cam_y)
         var _x = x - _cam_x + 5;
         var _y = y - _cam_y;
         
-        var _xscale = .7 + _onda;
-        var _yscale = .4 + _onda;
+        var _xscale = 1.8 + _onda;
+        var _yscale = 1.3 + _onda;
         
         //desenhando a luz
-        draw_sprite_ext(spr_circulo_luz_tocha, 0, _x, _y, _xscale, _yscale, 0, cor_corda, _brilho);
+        draw_sprite_ext(spr_circulo_luz_corda2, 0, _x, _y, _xscale, _yscale, 0, cor_corda, _brilho);
     }
 }
 

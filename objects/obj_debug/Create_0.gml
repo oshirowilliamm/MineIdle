@@ -347,19 +347,24 @@ depth = -99999;
         if (!noclip) log_debug("Teleportado. Se ficou preso na parede, liga o noclip (F5).");
     }
 
+    //faz o texto da HUD acompanhar a mochila
+    atualiza_hud_mochila = function()
+    {
+        if (instance_exists(obj_hud_mochila)) obj_hud_mochila.peso_atual = global.mochila.peso_atual;
+    }
+
     //soma o peso dos itens que estão na mochila
     recalcula_peso = function()
     {
-        var _chaves = struct_get_names(global.mochila.itens);
         var _peso = 0;
 
-        for (var i = 0; i < array_length(_chaves); i++)
+        for (var i = 0; i < array_length(global.mochila.itens); i++)
         {
-            var _item = _chaves[i];
-            _peso += global.mochila.itens[$ _item] * global.minerios[$ _item].peso;
+            _peso += global.minerios[$ global.mochila.itens[i]].peso;
         }
 
         global.mochila.peso_atual = _peso;
+        atualiza_hud_mochila();
     }
 
     aplica_cheats = function()
@@ -498,15 +503,15 @@ depth = -99999;
         var _qtd   = floor((upgrade_valor("mochila") - global.mochila.peso_atual) / _peso);
         if (_qtd <= 0) return;
 
-        global.mochila.itens[$ _pedra] = (global.mochila.itens[$ _pedra] ?? 0) + _qtd;
-        global.mochila.peso_atual += _qtd * _peso;
+        repeat (_qtd) mochila_guarda(_pedra);
+        atualiza_hud_mochila();
         log_debug(string("Mochila cheia (+{0} pedras)", _qtd));
     }
 
     esvazia_mochila = function()
     {
-        global.mochila.itens = {};
-        global.mochila.peso_atual = 0;
+        mochila_esvazia();
+        atualiza_hud_mochila();
         log_debug("Mochila esvaziada");
     }
 

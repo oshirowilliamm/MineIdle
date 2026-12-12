@@ -66,24 +66,28 @@ pula = function()
     if (timer_andar > 0) desacelera();
 }
 
+//criando o drop caindo na mochila
+item_caindo = function()
+{
+    if (!instance_exists(obj_hud_mochila)) return;
+    
+    var _drop = instance_create_layer(obj_hud_mochila.x_mochila, -10, "HUD", obj_item_mochila);
+    
+    _drop.sprite_index = spr_minerios;
+    _drop.image_index = global.minerios[$ tipo_item].sprite;
+    _drop.peso = global.minerios[$ tipo_item].peso;
+}
+
 //se atrai até o player
 coleta = function(_dist)
 {
-    //se o drop ta no raio da coleta
-    if (_dist <= raio_coleta)
+    //se o drop ta no raio da coleta e tem espaço
+    if (_dist <= raio_coleta && global.mochila.peso_atual < upgrade_valor("mochila"))
     {
-        //mandando o drop pra mochila
-        if (instance_exists(obj_hud_mochila))
-        {
-            array_push(obj_hud_mochila.itens_caindo, 
-            {
-                vspd: 0,
-                y: -5,
-                tipo: tipo_item,
-                frame: global.minerios[$ tipo_item].sprite,
-                peso: global.minerios[$ tipo_item].peso,
-            });
-        }
+        //guardano o item na mochila
+        mochila_guarda(tipo_item);
+        
+        item_caindo();
         
         //efeito no player
         with (obj_player) 

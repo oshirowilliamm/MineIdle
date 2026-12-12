@@ -101,22 +101,22 @@ global.upgrades =
     mochila: new cria_upgrade(
     {
         nome:           "Mochila I",
-        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]10kg[/].",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]20kg[/].",
         sprite:         1,
         custo_base:     20,
         valor_base:     30,
-        incremento:     10,
+        incremento:     20,
         sufixo:         "kg"
     }),
     
     mochila2: new cria_upgrade(
     {
         nome:           "Mochila II",
-        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]40kg[/].",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]60kg[/].",
         sprite:         1,
-        custo_base:     1500,
+        custo_base:     900,
         valor_base:     0,
-        incremento:     40,
+        incremento:     60,
         sufixo:         "kg",
         soma_em:        "mochila"
     }),
@@ -126,7 +126,7 @@ global.upgrades =
         nome:           "Mochila III",
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]120kg[/].",
         sprite:         1,
-        custo_base:     40000,
+        custo_base:     10000,
         valor_base:     0,
         incremento:     120,
         sufixo:         "kg",
