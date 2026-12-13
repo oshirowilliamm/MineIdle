@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_minerios",
   "parent":{
-    "name":"Dados",
-    "path":"folders/Scripts/Dados.yy",
+    "name":"blocos",
+    "path":"folders/mina/blocos.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

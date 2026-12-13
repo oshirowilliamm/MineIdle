@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Tiles",
-    "path":"folders/Sprites/Tiles.yy",
+    "name":"cenario",
+    "path":"folders/mina/cenario.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

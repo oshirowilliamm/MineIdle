@@ -143,7 +143,7 @@ efeito_numero = function(_dano, _critico)
     var _x = bloco.x + _random;
     var _y = bloco.y - 10 + _random;
     
-    instance_create_depth(_x, _y, -9999, obj_efx_numero, _variaveis);
+    instance_create_depth(_x, _y, -9999, obj_efx_numero_dano, _variaveis);
 }
 
 critico = function()
@@ -215,9 +215,9 @@ aplica_golpe = function()
                 var _y = obj_player.yy - 20;
                 var _struct = {texto: "Preciso de uma picareta melhor!"};
                 
-                if (!instance_exists(obj_texto_player))
+                if (!instance_exists(obj_efx_mensagem))
                 {
-                    instance_create_depth(_x, _y, -9999, obj_texto_player, _struct);
+                    instance_create_depth(_x, _y, -9999, obj_efx_mensagem, _struct);
                 }
             }
         }

@@ -134,7 +134,7 @@ desenha_slots = function()
     if (!instance_exists(obj_refinaria)) return;
     
     //efeito de aparecer os slots
-    if (desenho || array_length(obj_refinaria.fila) > 0)
+    if (desenho || array_length(global.fila_lesma) > 0)
     {
         alpha = lerp(alpha, .8, .1);
     }
@@ -152,9 +152,9 @@ desenha_slots = function()
     draw_sprite_stretched_ext(spr_slot_refinacao, 0, _x, _y, _w, _h, c_white, alpha);
     
     //desenhando os minerios
-    for (var i = 0; i < array_length(obj_refinaria.fila); i++)
+    for (var i = 0; i < array_length(global.fila_lesma); i++)
     {
-        var _slot = obj_refinaria.fila[i];
+        var _slot = global.fila_lesma[i];
         
         //so mostra se tiver o qtd visual
         if (_slot.qtd_visual > 0)

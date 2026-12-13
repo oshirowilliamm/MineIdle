@@ -189,5 +189,5 @@ desenha_borda_vermelha = function()
     
     var _w = display_get_gui_width();
     var _h = display_get_gui_height();
-    draw_sprite_stretched_ext(spr_borda, 0, 0, 0, _w, _h, cor_negativo, alpha);
+    draw_sprite_stretched_ext(spr_borda_vermelha, 0, 0, 0, _w, _h, cor_negativo, alpha);
 }

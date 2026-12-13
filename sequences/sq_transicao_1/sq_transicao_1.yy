@@ -26,8 +26,8 @@
   },
   "name":"sq_transicao_1",
   "parent":{
-    "name":"Sequencias",
-    "path":"folders/Efeitos/Transicao/Sequencias.yy",
+    "name":"sequences",
+    "path":"folders/efeitos/transicao/sequences.yy",
   },
   "playback":0,
   "playbackSpeed":60.0,

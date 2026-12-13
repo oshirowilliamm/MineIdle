@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_picaretas",
   "parent":{
-    "name":"Dados",
-    "path":"folders/Scripts/Dados.yy",
+    "name":"picareta",
+    "path":"folders/player/picareta.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

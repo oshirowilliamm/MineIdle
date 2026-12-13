@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Backgrounds",
-    "path":"folders/Sprites/Backgrounds.yy",
+    "name":"sprites",
+    "path":"folders/shop/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Decoracoes",
-    "path":"folders/Sprites/Vila/Decoracoes.yy",
+    "name":"sprites",
+    "path":"folders/vila/cenario/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

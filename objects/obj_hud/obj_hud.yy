@@ -8,8 +8,8 @@
   "name":"obj_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"HUD",
-    "path":"folders/Objects/HUD.yy",
+    "name":"hud",
+    "path":"folders/hud.yy",
   },
   "parentObjectId":null,
   "persistent":false,

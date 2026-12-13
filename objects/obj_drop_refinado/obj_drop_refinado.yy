@@ -9,8 +9,8 @@
   "name":"obj_drop_refinado",
   "overriddenProperties":[],
   "parent":{
-    "name":"Refinacao",
-    "path":"folders/Objects/Vila/Refinacao.yy",
+    "name":"lesma",
+    "path":"folders/lesma.yy",
   },
   "parentObjectId":{
     "name":"obj_drop",

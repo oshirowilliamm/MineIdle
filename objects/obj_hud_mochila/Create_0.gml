@@ -49,8 +49,8 @@ avisa_cheia = function()
     }
     
     //criando o aviso
-    var _struct = {texto: "Minha mochila está cheia", timer_alpha: 200};
-    instance_create_depth(obj_player.x, obj_player.yy - 20, -9999, obj_texto_player, _struct);
+    var _struct = {texto: "Minha mochila está cheia"};
+    instance_create_depth(obj_player.x, obj_player.yy - 20, -9999, obj_efx_mensagem, _struct);
     
     //resetando o timer
     timer_aviso = tempo_aviso;

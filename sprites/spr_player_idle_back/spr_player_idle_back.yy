@@ -35,8 +35,8 @@
   "nineSlice":null,
   "origin":7,
   "parent":{
-    "name":"Idle",
-    "path":"folders/Sprites/Player/Idle.yy",
+    "name":"idle",
+    "path":"folders/player/sapo/sprites_sapo/idle.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

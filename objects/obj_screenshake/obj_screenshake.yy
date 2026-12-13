@@ -10,8 +10,8 @@
   "name":"obj_screenshake",
   "overriddenProperties":[],
   "parent":{
-    "name":"Screenshake",
-    "path":"folders/Efeitos/Screenshake.yy",
+    "name":"screenshake",
+    "path":"folders/efeitos/screenshake.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -221,7 +221,7 @@ botao_comprar = function(_y)
     //se a picareta não foi adquirida
     else
     {
-        var _barra_atual = global.inventario_global.refinados[$ picareta.minerio];
+        var _barra_atual = global.inventario_global.refinados[$ picareta.minerio] ?? 0;
         var _cor = _barra_atual >= picareta.preco ? "cor_positivo" : "cor_negativo";
         var _minerio = global.minerios[$ picareta.minerio].sprite;
         var _texto = string("[wave][scale, 2][spr_refinados, {1}][/scale] [{2}]{0}[/]", picareta.preco, _minerio, _cor);

@@ -85,3 +85,11 @@ function tween(_object, _variable_name, _value, _animation = tween_animation.bac
 
 	return _tween;
 }
+
+
+//tween para o image_xscale e image_yscale
+function tween_scale (_dest, _anim, _time = 60)
+{
+    tween(id, "image_xscale", _dest, _anim, _time);
+    tween(id, "image_yscale", _dest, _anim, _time);
+}

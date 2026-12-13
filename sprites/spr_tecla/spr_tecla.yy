@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Outros",
-    "path":"folders/Sprites/Outros.yy",
+    "name":"vila",
+    "path":"folders/vila.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

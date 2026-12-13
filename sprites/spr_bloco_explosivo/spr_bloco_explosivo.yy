@@ -30,8 +30,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Blocos",
-    "path":"folders/Sprites/Minerios/Blocos.yy",
+    "name":"sprites",
+    "path":"folders/mina/blocos/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

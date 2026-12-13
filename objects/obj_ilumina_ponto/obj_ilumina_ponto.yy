@@ -6,8 +6,8 @@
   "name":"obj_ilumina_ponto",
   "overriddenProperties":[],
   "parent":{
-    "name":"Iluminacao",
-    "path":"folders/Objects/Iluminacao.yy",
+    "name":"iluminacao",
+    "path":"folders/efeitos/iluminacao.yy",
   },
   "parentObjectId":null,
   "persistent":false,

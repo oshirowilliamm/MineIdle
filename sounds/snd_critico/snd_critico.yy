@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_critico",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"sons",
+    "path":"folders/mina/drops/sons.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

@@ -44,8 +44,8 @@
   },
   "origin":4,
   "parent":{
-    "name":"Mina",
-    "path":"folders/Sprites/HUD/Mina.yy",
+    "name":"vila",
+    "path":"folders/hud/vila.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

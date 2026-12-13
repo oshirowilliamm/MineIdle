@@ -6,7 +6,7 @@
   "name":"scribble_anim_jitter",
   "parent":{
     "name":"Animation",
-    "path":"folders/Efeitos/Scribble/Animation.yy",
+    "path":"folders/bibliotecas/Scribble/Animation.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

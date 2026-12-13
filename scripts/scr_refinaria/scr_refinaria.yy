@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_refinaria",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_refinaria",
+  "parent":{
+    "name":"lesma",
+    "path":"folders/lesma.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

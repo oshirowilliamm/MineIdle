@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Outros",
-    "path":"folders/Sprites/Outros.yy",
+    "name":"sombra",
+    "path":"folders/efeitos/sombra.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -30,8 +30,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Efeitos/Transicao/Sprites.yy",
+    "name":"sprites",
+    "path":"folders/efeitos/transicao/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

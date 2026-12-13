@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_upgrades",
   "parent":{
-    "name":"Dados",
-    "path":"folders/Scripts/Dados.yy",
+    "name":"upgrades",
+    "path":"folders/upgrades.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -14,8 +14,8 @@
   "name":"obj_debug",
   "overriddenProperties":[],
   "parent":{
-    "name":"Controladores",
-    "path":"folders/Objects/Controladores.yy",
+    "name":"controllers",
+    "path":"folders/geral/controllers.yy",
   },
   "parentObjectId":null,
   "persistent":true,

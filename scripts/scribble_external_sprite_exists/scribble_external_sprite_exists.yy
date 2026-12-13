@@ -6,7 +6,7 @@
   "name":"scribble_external_sprite_exists",
   "parent":{
     "name":"External Assets",
-    "path":"folders/Efeitos/Scribble/External Assets.yy",
+    "path":"folders/bibliotecas/Scribble/External Assets.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

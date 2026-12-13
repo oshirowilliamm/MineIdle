@@ -6,7 +6,7 @@
   "name":"scribble_kerning_pair_get",
   "parent":{
     "name":"Font Modification",
-    "path":"folders/Efeitos/Scribble/Font Modification.yy",
+    "path":"folders/bibliotecas/Scribble/Font Modification.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

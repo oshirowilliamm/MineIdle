@@ -14,6 +14,10 @@ global.transicao = false;
 #macro EM_TRANSICAO if (global.transicao) exit
 
 
+//save
+#macro USA_SAVE true
+
+
 //posição de spawn do player
 #macro SPAWN_X_MINA 170
 #macro SPAWN_Y_MINA 274

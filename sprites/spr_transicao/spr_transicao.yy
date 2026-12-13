@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Outros",
-    "path":"folders/Sprites/Outros.yy",
+    "name":"sprites",
+    "path":"folders/efeitos/transicao/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

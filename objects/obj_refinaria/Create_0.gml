@@ -1,5 +1,4 @@
 //variaveis da digestão
-fila = [];
 tempo_digestao = 0;
 timer_digestao = 0;
 indice_digestao = -1;
@@ -11,9 +10,9 @@ indice_digestao = -1;
 entra_fila = function(_item, _sprite, _index)
 {
     //verificando se ja tem slots disponiveis
-    for (var i = 0; i < array_length(fila); i++)
+    for (var i = 0; i < array_length(global.fila_lesma); i++)
     {
-        var _slot = fila[i];
+        var _slot = global.fila_lesma[i];
         
         //se o item desse slot for o mesmo e ta antes do limite, soma o qtd
         if (_slot.item == _item && _slot.qtd < upgrade_valor("capacidade_slot"))
@@ -24,7 +23,7 @@ entra_fila = function(_item, _sprite, _index)
     }
     
     //criando o slot se ele n foi criado
-    if (array_length(fila) < upgrade_valor("espacos_barriga"))
+    if (array_length(global.fila_lesma) < upgrade_valor("espacos_barriga"))
     {
         //colocando as infos no slot
         var _struct = 
@@ -37,16 +36,16 @@ entra_fila = function(_item, _sprite, _index)
         }
         
         //colocando o slot na fila
-        array_push(fila, _struct);
+        array_push(global.fila_lesma, _struct);
     }
 }
 
 //se chegou na boca, ativa o visual
 chegou_boca = function(_item)
 {
-    for (var i = 0; i < array_length(fila); i++)
+    for (var i = 0; i < array_length(global.fila_lesma); i++)
     {
-        var _slot = fila[i];
+        var _slot = global.fila_lesma[i];
         
         //pegando o slot do item
         if (_slot.item == _item)
@@ -64,9 +63,9 @@ chegou_boca = function(_item)
 //avisa se o slot esta lotado ou não
 tem_espaco = function(_item)
 {
-    for (var i = 0; i < array_length(fila); i++)
+    for (var i = 0; i < array_length(global.fila_lesma); i++)
     {
-        var _slot = fila[i];
+        var _slot = global.fila_lesma[i];
         
         //se o slot do item da existe e caber, retorna true
         if (_slot.item == _item && _slot.qtd < upgrade_valor("capacidade_slot"))
@@ -76,7 +75,7 @@ tem_espaco = function(_item)
     }
     
     //se tem mais um slot sobrando, retorna true
-    if (array_length(fila) < upgrade_valor("espacos_barriga"))
+    if (array_length(global.fila_lesma) < upgrade_valor("espacos_barriga"))
     {
         return true;
     }
@@ -122,9 +121,9 @@ digerindo = function()
     indice_digestao = -1;
     
     //pegando o slot que ja tenha chegado na boca
-    for (var i = 0; i < array_length(fila); i++)
+    for (var i = 0; i < array_length(global.fila_lesma); i++)
     {
-        var _slot = fila[i];
+        var _slot = global.fila_lesma[i];
         
         if (_slot.qtd_visual > 0)
         {
@@ -141,7 +140,7 @@ digerindo = function()
     }
     
     //slot que ta sendo digerido
-    var _slot = fila[indice_digestao];
+    var _slot = global.fila_lesma[indice_digestao];
     
     //pegando o tempo de digestão
     var _tempo_minerio = global.minerios[$ _slot.item].tempo_refina;
@@ -164,7 +163,7 @@ digerindo = function()
         //tirando o slot se zerar
         if (_slot.qtd <= 0)
         {
-            array_delete(fila, indice_digestao, 1);
+            array_delete(global.fila_lesma, indice_digestao, 1);
         } 
         
         //zerando timer

@@ -13,8 +13,8 @@
   "name":"obj_transicao",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objeto",
-    "path":"folders/Efeitos/Transicao/Objeto.yy",
+    "name":"transicao",
+    "path":"folders/efeitos/transicao.yy",
   },
   "parentObjectId":null,
   "persistent":false,

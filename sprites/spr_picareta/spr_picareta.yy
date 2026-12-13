@@ -29,8 +29,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Picareta",
-    "path":"folders/Sprites/Picareta.yy",
+    "name":"sprites_picareta",
+    "path":"folders/player/picareta/sprites_picareta.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

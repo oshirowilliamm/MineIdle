@@ -10,8 +10,8 @@
   "name":"obj_sombra",
   "overriddenProperties":[],
   "parent":{
-    "name":"Efeitos",
-    "path":"folders/Objects/Efeitos.yy",
+    "name":"sombra",
+    "path":"folders/efeitos/sombra.yy",
   },
   "parentObjectId":null,
   "persistent":true,

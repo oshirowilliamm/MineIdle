@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_dados",
   "parent":{
-    "name":"Dados",
-    "path":"folders/Scripts/Dados.yy",
+    "name":"scripts",
+    "path":"folders/geral/scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

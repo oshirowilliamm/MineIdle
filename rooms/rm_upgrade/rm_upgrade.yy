@@ -181,8 +181,8 @@
   ],
   "name":"rm_upgrade",
   "parent":{
-    "name":"Vila",
-    "path":"folders/Rooms/Vila.yy",
+    "name":"rooms",
+    "path":"folders/rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

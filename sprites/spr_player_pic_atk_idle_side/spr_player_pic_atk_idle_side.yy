@@ -31,7 +31,7 @@
   "origin":7,
   "parent":{
     "name":"Idle",
-    "path":"folders/Sprites/Player/Batendo/Idle.yy",
+    "path":"folders/player/sapo/sprites_sapo/batendo/Idle.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

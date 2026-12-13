@@ -47,8 +47,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Mina",
-    "path":"folders/Sprites/HUD/Mina.yy",
+    "name":"stamina",
+    "path":"folders/hud/stamina.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

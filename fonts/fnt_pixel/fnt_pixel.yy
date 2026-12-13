@@ -207,8 +207,8 @@
   "maintainGms1Font":false,
   "name":"fnt_pixel",
   "parent":{
-    "name":"Fonts",
-    "path":"folders/Fonts.yy",
+    "name":"fonts",
+    "path":"folders/geral/fonts.yy",
   },
   "pointRounding":0,
   "ranges":[

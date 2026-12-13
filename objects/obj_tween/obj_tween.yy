@@ -9,8 +9,8 @@
   "name":"obj_tween",
   "overriddenProperties":[],
   "parent":{
-    "name":"Tween",
-    "path":"folders/Efeitos/Tween/Tween.yy",
+    "name":"tween",
+    "path":"folders/efeitos/tween.yy",
   },
   "parentObjectId":null,
   "persistent":true,

@@ -10,8 +10,8 @@
   "name":"obj_iluminacao",
   "overriddenProperties":[],
   "parent":{
-    "name":"Iluminacao",
-    "path":"folders/Objects/Iluminacao.yy",
+    "name":"iluminacao",
+    "path":"folders/efeitos/iluminacao.yy",
   },
   "parentObjectId":null,
   "persistent":false,

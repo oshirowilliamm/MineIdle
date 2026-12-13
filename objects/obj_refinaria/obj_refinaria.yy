@@ -10,8 +10,8 @@
   "name":"obj_refinaria",
   "overriddenProperties":[],
   "parent":{
-    "name":"Refinacao",
-    "path":"folders/Objects/Vila/Refinacao.yy",
+    "name":"lesma",
+    "path":"folders/lesma.yy",
   },
   "parentObjectId":null,
   "persistent":true,

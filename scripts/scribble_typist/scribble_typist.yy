@@ -6,7 +6,7 @@
   "name":"scribble_typist",
   "parent":{
     "name":"Scribble",
-    "path":"folders/Efeitos/Scribble.yy",
+    "path":"folders/bibliotecas/Scribble.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

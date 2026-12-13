@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_macros",
   "parent":{
-    "name":"Geral",
-    "path":"folders/Scripts/Geral.yy",
+    "name":"scripts",
+    "path":"folders/geral/scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

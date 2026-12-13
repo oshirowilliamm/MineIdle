@@ -10,8 +10,8 @@
   "name":"obj_picareta",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"picareta",
+    "path":"folders/player/picareta.yy",
   },
   "parentObjectId":null,
   "persistent":true,

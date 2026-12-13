@@ -1,1 +1,2 @@
-y_minerio_atual = efeito_flutuar(y_minerio_atual, y_minerio);
+var _onda = sin(3 * current_time / 1000) * 5;
+y_efeito = lerp(y_efeito, y_minerio + _onda, .1);

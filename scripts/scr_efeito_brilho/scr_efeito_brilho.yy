@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_efeito_brilho",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Efeitos/Brilho/Scripts.yy",
+    "name":"brilho",
+    "path":"folders/efeitos/brilho.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

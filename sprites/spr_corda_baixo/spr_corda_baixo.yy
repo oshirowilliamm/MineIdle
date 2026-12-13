@@ -49,8 +49,8 @@
   },
   "origin":4,
   "parent":{
-    "name":"Mina",
-    "path":"folders/Sprites/Mina.yy",
+    "name":"sprites",
+    "path":"folders/mina/decoracao/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

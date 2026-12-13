@@ -6,8 +6,8 @@
   "name":"obj_seletor",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mina",
-    "path":"folders/Objects/Mina.yy",
+    "name":"picareta",
+    "path":"folders/player/picareta.yy",
   },
   "parentObjectId":null,
   "persistent":false,

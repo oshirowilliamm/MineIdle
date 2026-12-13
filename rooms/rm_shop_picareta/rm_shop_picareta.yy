@@ -32,8 +32,8 @@
   ],
   "name":"rm_shop_picareta",
   "parent":{
-    "name":"Vila",
-    "path":"folders/Rooms/Vila.yy",
+    "name":"rooms",
+    "path":"folders/rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

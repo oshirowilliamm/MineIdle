@@ -9,8 +9,8 @@
   "name":"obj_muda_room",
   "overriddenProperties":[],
   "parent":{
-    "name":"Outros",
-    "path":"folders/Objects/Outros.yy",
+    "name":"outros",
+    "path":"folders/geral/outros.yy",
   },
   "parentObjectId":null,
   "persistent":false,

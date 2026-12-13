@@ -37,8 +37,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Mina",
-    "path":"folders/Sprites/HUD/Mina.yy",
+    "name":"mochila",
+    "path":"folders/hud/mochila.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

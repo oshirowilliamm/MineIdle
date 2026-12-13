@@ -10,8 +10,8 @@
   "name":"obj_minerio",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mina",
-    "path":"folders/Objects/Mina.yy",
+    "name":"blocos",
+    "path":"folders/mina/blocos.yy",
   },
   "parentObjectId":{
     "name":"obj_colisao",

@@ -10,8 +10,8 @@
   "name":"obj_camera",
   "overriddenProperties":[],
   "parent":{
-    "name":"Upgrades",
-    "path":"folders/Objects/Vila/Upgrades.yy",
+    "name":"upgrades",
+    "path":"folders/upgrades.yy",
   },
   "parentObjectId":null,
   "persistent":false,

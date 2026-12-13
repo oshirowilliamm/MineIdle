@@ -6,8 +6,8 @@
   "name":"obj_calcada",
   "overriddenProperties":[],
   "parent":{
-    "name":"Decoracoes",
-    "path":"folders/Objects/Vila/Decoracoes.yy",
+    "name":"cenario",
+    "path":"folders/vila/cenario.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_tween",
   "parent":{
-    "name":"Tween",
-    "path":"folders/Efeitos/Tween/Tween.yy",
+    "name":"tween",
+    "path":"folders/efeitos/tween.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

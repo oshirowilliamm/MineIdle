@@ -9,8 +9,8 @@
   "name":"obj_tocha",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mina",
-    "path":"folders/Objects/Mina.yy",
+    "name":"decoracao",
+    "path":"folders/mina/decoracao.yy",
   },
   "parentObjectId":null,
   "persistent":false,

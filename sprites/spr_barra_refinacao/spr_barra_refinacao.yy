@@ -27,8 +27,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Refinacao",
-    "path":"folders/Sprites/Vila/Refinacao.yy",
+    "name":"sprites_lesma",
+    "path":"folders/lesma/sprites_lesma.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

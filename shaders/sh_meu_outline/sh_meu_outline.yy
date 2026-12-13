@@ -4,7 +4,7 @@
   "name":"sh_meu_outline",
   "parent":{
     "name":"Shaders",
-    "path":"folders/Efeitos/Scribble/(System - don't call these functions)/Shaders.yy",
+    "path":"folders/bibliotecas/Scribble/(System - don't call these functions)/Shaders.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_screenshake",
   "parent":{
-    "name":"Screenshake",
-    "path":"folders/Efeitos/Screenshake.yy",
+    "name":"screenshake",
+    "path":"folders/efeitos/screenshake.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_cores",
   "parent":{
-    "name":"Outros",
-    "path":"folders/Scripts/Outros.yy",
+    "name":"scripts",
+    "path":"folders/geral/scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

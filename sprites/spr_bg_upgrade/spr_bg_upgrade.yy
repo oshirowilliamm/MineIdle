@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Backgrounds",
-    "path":"folders/Sprites/Backgrounds.yy",
+    "name":"sprites_upgrade",
+    "path":"folders/upgrades/sprites_upgrade.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

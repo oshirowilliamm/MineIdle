@@ -6,8 +6,8 @@
   "name":"obj_fonte_sapo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Decoracoes",
-    "path":"folders/Objects/Vila/Decoracoes.yy",
+    "name":"cenario",
+    "path":"folders/vila/cenario.yy",
   },
   "parentObjectId":{
     "name":"obj_colisao",

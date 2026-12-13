@@ -49,8 +49,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Caixa_Info",
-    "path":"folders/Sprites/Vila/Upgrades/Caixa_Info.yy",
+    "name":"sprites_upgrade",
+    "path":"folders/upgrades/sprites_upgrade.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

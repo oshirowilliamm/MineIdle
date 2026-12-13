@@ -10,8 +10,8 @@
   "name":"obj_minerio_inv",
   "overriddenProperties":[],
   "parent":{
-    "name":"Inventario",
-    "path":"folders/Objects/Vila/Inventario.yy",
+    "name":"livro",
+    "path":"folders/vila/livro.yy",
   },
   "parentObjectId":null,
   "persistent":false,

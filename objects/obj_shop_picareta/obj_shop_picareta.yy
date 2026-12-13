@@ -11,8 +11,8 @@
   "name":"obj_shop_picareta",
   "overriddenProperties":[],
   "parent":{
-    "name":"Shop",
-    "path":"folders/Objects/Vila/Shop.yy",
+    "name":"shop_picareta",
+    "path":"folders/shop/shop_picareta.yy",
   },
   "parentObjectId":null,
   "persistent":false,

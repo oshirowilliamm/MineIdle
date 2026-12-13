@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":3,
   "parent":{
-    "name":"Vila",
-    "path":"folders/Sprites/HUD/Vila.yy",
+    "name":"livro",
+    "path":"folders/vila/livro.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

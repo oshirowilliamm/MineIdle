@@ -6,7 +6,7 @@
   "name":"scribble_font_rename",
   "parent":{
     "name":"Fonts",
-    "path":"folders/Efeitos/Scribble/Fonts.yy",
+    "path":"folders/bibliotecas/Scribble/Fonts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

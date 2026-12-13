@@ -11,8 +11,8 @@
   "name":"obj_player",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"sapo",
+    "path":"folders/player/sapo.yy",
   },
   "parentObjectId":null,
   "persistent":true,

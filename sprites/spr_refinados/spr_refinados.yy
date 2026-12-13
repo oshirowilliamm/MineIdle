@@ -28,8 +28,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Ores",
-    "path":"folders/Sprites/Minerios/Ores.yy",
+    "name":"drops",
+    "path":"folders/mina/drops.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

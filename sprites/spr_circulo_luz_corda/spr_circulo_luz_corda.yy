@@ -30,8 +30,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Iluminação",
-    "path":"folders/Sprites/Iluminação.yy",
+    "name":"sprites",
+    "path":"folders/efeitos/iluminacao/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

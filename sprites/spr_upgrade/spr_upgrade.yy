@@ -44,8 +44,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Upgrades",
-    "path":"folders/Sprites/Vila/Upgrades.yy",
+    "name":"sprites_upgrade",
+    "path":"folders/upgrades/sprites_upgrade.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

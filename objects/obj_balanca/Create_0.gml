@@ -1,4 +1,4 @@
-inicia_efeito_squash();
+escala = new efeito_escala();
 scribble_anim_wave(3, .1, .1);
 
 //infos passadas do minerio
@@ -7,14 +7,12 @@ categoria  = noone;
 sprite     = noone;
 minerio    = noone;
 
-escala  = 4;
-
 //controle do desenho
 desenho = false;
 
 //variaveis do desenho
 y_minerio = y - 125;
-y_minerio_atual = y_minerio;
+y_efeito = y_minerio;
 y_prato = y - 90;
 
 //variaveis de efeito
@@ -30,7 +28,7 @@ typist_nome = scribble_typist().in(1, 5);
 
 aplica_efeitos = function()
 {
-    efeito_squash(1.2, 1.2);
+    escala.squash(1.2, 1.2);
     escala_valor = 1.8;
     cor_minerio = cor_positivo;
     y_minerio = y - 135;
@@ -40,7 +38,7 @@ retorna_efeitos = function()
 {
     var _amt = .05;
     
-    retorna_squash(_amt);
+    escala.retorna(_amt);
     cor_minerio = merge_colour(cor_minerio, c_white, _amt);
     escala_valor = lerp(escala_valor, 1, _amt);
     y_minerio = lerp(y_minerio, y - 125, _amt);
@@ -58,7 +56,7 @@ desenha_prato = function()
         y_prato = lerp(y_prato, y - 90, .1);
     }
     
-    draw_sprite_ext(spr_balanca_prato, 0, x + 1, y_prato, xscale, yscale, 0, c_white, 1);
+    draw_sprite_ext(spr_balanca_prato, 0, x + 1, y_prato, escala.xscale, escala.yscale, 0, c_white, 1);
 }
 
 preco_minerio = function()
@@ -87,16 +85,19 @@ desenha_minerio = function()
     //desenhando o minerio quando esta desenhado
     if (desenho)
     {
+        var _xscale = 4 * escala.xscale;
+        var _yscale = 4 * escala.yscale;
+        
         //sombra
         draw_sprite_ext(spr_sombra, 0, x, y_prato - 5, 3, 1.2, 0, c_white, .25);
         
         //sprite do minerio
-        draw_sprite_ext(sprite, minerio.sprite, x, y_minerio_atual, escala * xscale, escala * yscale, 0, cor_minerio, 1);
+        draw_sprite_ext(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, 0, cor_minerio, 1);
         
         //se for especial
         if (categoria == "especiais")
         {
-            sprite_rainbow(sprite, minerio.sprite, x, y_minerio_atual, escala * xscale, escala * yscale);
+            sprite_rainbow(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale);
         }
         
         //nome

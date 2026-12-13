@@ -9,8 +9,8 @@
   "name":"obj_hud_moeda",
   "overriddenProperties":[],
   "parent":{
-    "name":"HUD",
-    "path":"folders/Objects/HUD.yy",
+    "name":"vila",
+    "path":"folders/hud/vila.yy",
   },
   "parentObjectId":null,
   "persistent":false,

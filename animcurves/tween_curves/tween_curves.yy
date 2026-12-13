@@ -440,8 +440,8 @@
   "function":2,
   "name":"tween_curves",
   "parent":{
-    "name":"Tween",
-    "path":"folders/Efeitos/Tween/Tween.yy",
+    "name":"tween",
+    "path":"folders/efeitos/tween.yy",
   },
   "resourceType":"GMAnimCurve",
   "resourceVersion":"2.0",

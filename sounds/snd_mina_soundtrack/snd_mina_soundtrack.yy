@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_mina_soundtrack",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"mina",
+    "path":"folders/mina.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

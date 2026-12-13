@@ -9,8 +9,8 @@
   "name":"obj_buraco",
   "overriddenProperties":[],
   "parent":{
-    "name":"Vila",
-    "path":"folders/Objects/Vila.yy",
+    "name":"cenario",
+    "path":"folders/vila/cenario.yy",
   },
   "parentObjectId":{
     "name":"obj_interagiveis",

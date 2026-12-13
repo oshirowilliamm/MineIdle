@@ -11,8 +11,8 @@
   "name":"obj_gerador_minerios",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mina",
-    "path":"folders/Objects/Mina.yy",
+    "name":"blocos",
+    "path":"folders/mina/blocos.yy",
   },
   "parentObjectId":null,
   "persistent":false,

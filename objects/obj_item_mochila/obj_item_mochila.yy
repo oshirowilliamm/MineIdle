@@ -9,8 +9,8 @@
   "name":"obj_item_mochila",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mochila",
-    "path":"folders/Objects/HUD/Mochila.yy",
+    "name":"mochila",
+    "path":"folders/hud/mochila.yy",
   },
   "parentObjectId":null,
   "persistent":false,

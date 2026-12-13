@@ -9,8 +9,8 @@
   "name":"obj_camera_alvo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Vila",
-    "path":"folders/Objects/Vila.yy",
+    "name":"vila",
+    "path":"folders/vila.yy",
   },
   "parentObjectId":null,
   "persistent":false,

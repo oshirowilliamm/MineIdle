@@ -10,8 +10,8 @@
   "name":"obj_troca_shop",
   "overriddenProperties":[],
   "parent":{
-    "name":"Shop",
-    "path":"folders/Objects/Vila/Shop.yy",
+    "name":"shop",
+    "path":"folders/shop.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -8,8 +8,8 @@
   "name":"obj_interagiveis",
   "overriddenProperties":[],
   "parent":{
-    "name":"Vila",
-    "path":"folders/Objects/Vila.yy",
+    "name":"vila",
+    "path":"folders/vila.yy",
   },
   "parentObjectId":{
     "name":"obj_colisao",

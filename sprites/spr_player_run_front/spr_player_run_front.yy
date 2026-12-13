@@ -37,8 +37,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Run",
-    "path":"folders/Sprites/Player/Run.yy",
+    "name":"run",
+    "path":"folders/player/sapo/sprites_sapo/run.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

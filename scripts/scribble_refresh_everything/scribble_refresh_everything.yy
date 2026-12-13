@@ -6,7 +6,7 @@
   "name":"scribble_refresh_everything",
   "parent":{
     "name":"Miscellaneous",
-    "path":"folders/Efeitos/Scribble/Miscellaneous.yy",
+    "path":"folders/bibliotecas/Scribble/Miscellaneous.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

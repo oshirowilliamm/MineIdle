@@ -32,7 +32,7 @@
   "origin":9,
   "parent":{
     "name":"Run",
-    "path":"folders/Sprites/Player/Batendo/Run.yy",
+    "path":"folders/player/sapo/sprites_sapo/batendo/Run.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

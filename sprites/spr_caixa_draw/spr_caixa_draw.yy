@@ -49,8 +49,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"HUD",
-    "path":"folders/Sprites/HUD.yy",
+    "name":"outros",
+    "path":"folders/geral/outros.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

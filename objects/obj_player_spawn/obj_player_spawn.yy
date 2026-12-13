@@ -8,8 +8,8 @@
   "name":"obj_player_spawn",
   "overriddenProperties":[],
   "parent":{
-    "name":"Outros",
-    "path":"folders/Objects/Outros.yy",
+    "name":"sapo",
+    "path":"folders/player/sapo.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_transicao",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Efeitos/Transicao/Scripts.yy",
+    "name":"transicao",
+    "path":"folders/efeitos/transicao.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -30,8 +30,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Picareta",
-    "path":"folders/Sprites/Picareta.yy",
+    "name":"picareta",
+    "path":"folders/player/picareta.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

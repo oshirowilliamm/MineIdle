@@ -14,8 +14,8 @@
   "out_tilehborder":2,
   "out_tilevborder":2,
   "parent":{
-    "name":"Tile Sets",
-    "path":"folders/Tile Sets.yy",
+    "name":"cenario",
+    "path":"folders/mina/cenario.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",

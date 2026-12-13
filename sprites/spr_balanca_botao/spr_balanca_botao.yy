@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Shop",
-    "path":"folders/Sprites/Vila/Shop.yy",
+    "name":"sprites",
+    "path":"folders/shop/sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

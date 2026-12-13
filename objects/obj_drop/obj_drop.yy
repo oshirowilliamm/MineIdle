@@ -10,8 +10,8 @@
   "name":"obj_drop",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mina",
-    "path":"folders/Objects/Mina.yy",
+    "name":"drops",
+    "path":"folders/mina/drops.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Outros",
-    "path":"folders/Sprites/Outros.yy",
+    "name":"outros",
+    "path":"folders/geral/outros.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

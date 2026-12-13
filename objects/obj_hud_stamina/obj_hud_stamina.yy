@@ -10,8 +10,8 @@
   "name":"obj_hud_stamina",
   "overriddenProperties":[],
   "parent":{
-    "name":"HUD",
-    "path":"folders/Objects/HUD.yy",
+    "name":"stamina",
+    "path":"folders/hud/stamina.yy",
   },
   "parentObjectId":null,
   "persistent":false,
