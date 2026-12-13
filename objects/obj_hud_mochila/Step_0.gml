@@ -1,3 +1,5 @@
+frame++;
+
 //y fica flutuando
 y_mochila = display_get_gui_height() - 120 + sin(current_time / 300) * 3;
 

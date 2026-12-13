@@ -16,6 +16,12 @@ timer_aviso = 0;
 texto_voador = noone;
 peso_voador  = 0;
 
+//estado da mochila pra quando ta aberto ou fechado
+estado = noone;
+frame = 0;
+
+
+
 
 
 player_desmaio = function()
@@ -84,7 +90,7 @@ infos = function()
     var _escala_x = global.escala_hud * escala.xscale;
     var _escala_y = global.escala_hud * escala.yscale;
     
-    var _mouse_sobre = mouse_sobre_ui(x_mochila, y_mochila, spr_mochila, _escala_x, _escala_y);
+    var _mouse_sobre = mouse_sobre_ui(x_mochila, y_mochila, spr_mochila_abrindo, _escala_x, _escala_y);
     
     //se o mouse tiver em cima, cria a info
     if (_mouse_sobre)
@@ -97,7 +103,7 @@ infos = function()
     }
 }
 
-desenha_mochila = function()
+mochila_aberta = function()
 {
     //so desenha na mina
     if (!array_contains(global.rooms_mina, room)) return;
@@ -109,7 +115,7 @@ desenha_mochila = function()
     var _porc = porcentagem(peso_atual);
     
     //fundo
-    draw_sprite_ext(spr_mochila, 1, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
+    draw_sprite_ext(spr_mochila_aberta, 1, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
     
     //cheia, treme
     if (_porc >= 100)
@@ -128,12 +134,47 @@ desenha_mochila = function()
     if (_porc > 0)
     {
         var _index = 2 + min(floor(_porc / 20), 5);
-        draw_sprite_ext(spr_mochila, _index, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
+        draw_sprite_ext(spr_mochila_aberta, _index, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
     }
     
     //frente
-    draw_sprite_ext(spr_mochila, 0, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
+    draw_sprite_ext(spr_mochila_aberta, 0, _x, _y, _escala_x, _escala_y, 0, c_white, 1);
     
     texto_capacidade();
     infos();
 }
+
+estado_fechado = function()
+{
+    draw_sprite_ext(spr_mochila_fechada, 0, x_mochila, y_mochila, global.escala_hud, global.escala_hud, 0, c_white, 1);
+    
+    //quando tiver algum item na mochila, a mochila abre
+    if (global.mochila.peso_atual > 0)
+    {
+        frame = 0;
+        estado = estado_abrindo;
+    }
+}
+
+estado_abrindo = function()
+{
+    //mochila com animação
+    var _frame = (10 * frame) / FPS;
+    var _frame_desenhado = min(_frame, sprite_get_number(spr_mochila_abrindo) - 1);
+    draw_sprite_ext(spr_mochila_abrindo, _frame_desenhado, x_mochila, y_mochila, global.escala_hud, global.escala_hud, 0, c_white, 1);
+    
+    //itens caindo
+    with (obj_item_mochila) 
+    {
+    	draw_sprite_ext(sprite_index, image_index, x, y, global.escala_hud, global.escala_hud, image_angle, image_blend, image_alpha);
+    }
+    
+    //quando terminar de abrir, fica so aberta
+    if (_frame >= sprite_get_number(spr_mochila_abrindo))
+    {
+        estado = mochila_aberta;
+    }
+}
+
+
+estado = estado_fechado;
