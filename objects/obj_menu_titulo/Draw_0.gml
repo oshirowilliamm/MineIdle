@@ -1,0 +1,1 @@
+texto_scribble(x, y, titulo,,, 1, 1);

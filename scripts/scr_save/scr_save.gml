@@ -81,11 +81,8 @@ function load_fila_lesma(_struct)
     }
 }
 
-//função para salvar o jogo
-function save_game()
+function guarda_dados()
 {
-    if (!USA_SAVE) return;
-    
     //struct dos meus dados
     var _struct =
     {
@@ -98,8 +95,29 @@ function save_game()
         fila_lesma:     global.fila_lesma,
     };
     
+    return _struct;
+}
+
+function aplica_dados(_struct)
+{
+    //passando as infos para as variaveis globais
+    global.dados.moeda          = _struct.moeda;
+    load_upgrade                (_struct);
+    global.inventario_global    = _struct.inventario;
+    global.nivel_picareta       = _struct.nivel_picareta;
+    load_picareta_comprada      (_struct);
+    global.picareta             = global.tipos_picareta[global.nivel_picareta];
+    global.dados.run_atual      = _struct.run;
+    load_fila_lesma             (_struct);
+}
+
+//função para salvar o jogo
+function save_game()
+{
+    if (!USA_SAVE) return;
+    
     //convertendo a struct em string 
-    var _data = json_stringify(_struct);
+    var _data = json_stringify(guarda_dados());
     
     //criando o buffer
     var _buff = buffer_create(0, buffer_grow, 1);
@@ -132,16 +150,15 @@ function load_game()
     //convertendo o json pra struct
     var _struct = json_parse(_string);
     
-    //passando as infos para as variaveis globais
-    global.dados.moeda          = _struct.moeda;
-    load_upgrade                (_struct);
-    global.inventario_global    = _struct.inventario;
-    global.nivel_picareta       = _struct.nivel_picareta;
-    load_picareta_comprada      (_struct);
-    global.picareta             = global.tipos_picareta[global.nivel_picareta];
-    global.dados.run_atual      = _struct.run;
-    load_fila_lesma             (_struct);
+    aplica_dados(_struct);
     
     //deletando o buffer dps de ter usado ele
     buffer_delete(_buff);
+}
+
+//salva save por cima
+function new_game()
+{
+    aplica_dados(json_parse(global.jogo_zerado));
+    save_game();
 }

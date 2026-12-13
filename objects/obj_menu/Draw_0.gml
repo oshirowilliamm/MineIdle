@@ -1,1 +1,0 @@
-texto_scribble(room_width / 2, 50, texto,,, 1, 1);

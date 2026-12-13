@@ -1,3 +1,4 @@
+global.jogo_zerado = json_stringify(guarda_dados());
 load_game();
 
 //atualizando o tamanho do display pra full hd

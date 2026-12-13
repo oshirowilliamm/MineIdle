@@ -1,1 +1,1 @@
-texto_scribble(x, y, texto,,, 1, 1);
+desenha_menu();
