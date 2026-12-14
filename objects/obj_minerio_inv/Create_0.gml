@@ -246,7 +246,7 @@ desenha_minerio = function()
             //se for especial
             else
             {
-                desenha_especial(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, minerio_cor, minerio_alpha);
+                desenha_especial(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, minerio_cor, minerio.cor, minerio_alpha);
             }
             
             texto_scribble(x + _recuo, y + _recuo, _texto,,, 1, 1);

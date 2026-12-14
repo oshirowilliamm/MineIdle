@@ -459,6 +459,7 @@
     {"id":{"name":"spr_poste","path":"sprites/spr_poste/spr_poste.yy",},},
     {"id":{"name":"spr_rachaduras","path":"sprites/spr_rachaduras/spr_rachaduras.yy",},},
     {"id":{"name":"spr_rect","path":"sprites/spr_rect/spr_rect.yy",},},
+    {"id":{"name":"spr_refinados_halo","path":"sprites/spr_refinados_halo/spr_refinados_halo.yy",},},
     {"id":{"name":"spr_refinados","path":"sprites/spr_refinados/spr_refinados.yy",},},
     {"id":{"name":"spr_retangulo","path":"sprites/spr_retangulo/spr_retangulo.yy",},},
     {"id":{"name":"spr_sapao","path":"sprites/spr_sapao/spr_sapao.yy",},},
@@ -480,9 +481,9 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"rm_shop","path":"rooms/rm_shop/rm_shop.yy",},},
     {"roomId":{"name":"rm_mina","path":"rooms/rm_mina/rm_mina.yy",},},
     {"roomId":{"name":"rm_vila","path":"rooms/rm_vila/rm_vila.yy",},},
-    {"roomId":{"name":"rm_shop","path":"rooms/rm_shop/rm_shop.yy",},},
     {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"roomId":{"name":"rm_upgrade","path":"rooms/rm_upgrade/rm_upgrade.yy",},},
     {"roomId":{"name":"rm_shop_picareta","path":"rooms/rm_shop_picareta/rm_shop_picareta.yy",},},

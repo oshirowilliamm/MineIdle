@@ -92,12 +92,15 @@ desenha_minerio = function()
         draw_sprite_ext(spr_sombra, 0, x, y_prato - 5, 3, 1.2, 0, c_white, .25);
         
         //sprite do minerio
-        draw_sprite_ext(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, 0, cor_minerio, 1);
-        
-        //se for especial
-        if (categoria == "especiais")
+        //se n for especial
+        if (categoria != "especiais")
         {
-            sprite_rainbow(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale);
+            draw_sprite_ext(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, 0, cor_minerio, 1);
+        }
+        //se for especial
+        else
+        {
+            desenha_especial(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, cor_minerio, minerio.cor);
         }
         
         //nome
