@@ -32,6 +32,9 @@ dano_stamina = 1 / FPS;
 tecla = noone;
 alcance_tecla = 30;
 
+//variaveis pro passo
+tempo_passo = 27;
+timer_passo = 0;
 
 
 
@@ -44,6 +47,25 @@ inputs = function()
     up      = keyboard_check(ord("W"));
     down    = keyboard_check(ord("S"));
     click   = mouse_check_button(mb_left);
+}
+
+som_passo = function()
+{
+    //passando o timer do passo
+    if (timer_passo > 0)
+    {
+        timer_passo--;
+    }
+    //se o timer passou e o player esta visivel
+    else if (visible)
+    {
+        //tocando o som de passo
+        var _passos = choose(snd_passo0, snd_passo1, snd_passo2, snd_passo3, snd_passo4);
+        toca_som(_passos, .1);
+        
+        //reseta o timer do passo
+        timer_passo = tempo_passo;
+    }
 }
 
 aplica_velocidade = function()
@@ -62,6 +84,9 @@ aplica_velocidade = function()
         var _spd = upgrade_valor("velocidade") * 1.5 / 100;
         hspd = lengthdir_x(_spd, _dir);
         vspd = lengthdir_y(_spd, _dir);
+        
+        //som de passo
+        som_passo();
     }
     //se ta parado, fica parado
     else

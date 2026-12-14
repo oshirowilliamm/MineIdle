@@ -15,7 +15,7 @@
   "name":"snd_hit_bloco_errado",
   "parent":{
     "name":"sons",
-    "path":"folders/mina/drops/sons.yy",
+    "path":"folders/player/picareta/sons.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

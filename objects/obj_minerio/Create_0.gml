@@ -45,12 +45,31 @@ descarrega_bloco = function()
     }
 }
 
+som_bloco = function()
+{
+    //som da pedra
+    if (dados.tipo == "pedra")
+    {
+        toca_som(snd_dano, .1);
+    }
+    //som minerio
+    else
+    {
+        var _sons = choose(snd_dano_minerio0, snd_dano_minerio1, snd_dano_minerio2, snd_dano_minerio3, snd_dano_minerio4);
+        toca_som(_sons, .1);
+    }
+}
+
 recebe_dano = function(_dano, _critico = false)
 {
     //golpe sem dano
     if (_dano <= 0)
     {
-        toca_som(snd_hit_bloco_errado, .2);
+        //som
+        var _sons = choose(snd_picareta_errada0, snd_picareta_errada1, snd_picareta_errada2, snd_picareta_errada3, snd_picareta_errada4);
+        toca_som(_sons, .1);
+        
+        //efeitos
         screenshake(2);
         escala.squash(.8);
         return;
@@ -69,7 +88,7 @@ recebe_dano = function(_dano, _critico = false)
     if (vida <= 0) return;
     
     //efeitos
-    toca_som(snd_hit_bloco, .4);
+    som_bloco();
     screenshake(2);
     escala.squash(.8);
     aplica_efeito_brilho(_critico ? cor_negativo : c_white);
@@ -187,7 +206,14 @@ atualiza_brilho = function()
 
 desenha_brilho = function()
 {
-    if (brilho_frame < 0) return;
+    //brilhinho
+    if (brilho_frame > 0)
+    {
+        draw_sprite(brilho_sprite, brilho_frame, x, y);
+    }
     
-    draw_sprite(brilho_sprite, brilho_frame, x, y);
+    //brilho do minerio
+    gpu_set_blendmode(bm_add);
+    draw_sprite_ext(spr_blocos_brilho, image_index, x, y, xscale, yscale, 0, c_white, .7);
+    gpu_set_blendmode(bm_normal);
 }

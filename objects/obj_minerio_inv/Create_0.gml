@@ -111,6 +111,10 @@ interage_shop = function()
         //ganhando dinheiro
         global.dados.moeda += minerio.get_valor() * _qtd_venda;
         
+        //som
+        var _sons = choose(snd_venda0, snd_venda1, snd_venda2);
+        toca_som(_sons, .1);
+        
         //efeitos
         escala_efeito.squash(.6, 1.4);
         y_efeito = ystart - 30;

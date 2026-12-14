@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_hit_bloco",
+  "%Name":"snd_dano_minerio4",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,17 +10,17 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.72297055,
+  "duration":0.8302948,
   "exportDir":"",
-  "name":"snd_hit_bloco",
+  "name":"snd_dano_minerio4",
   "parent":{
-    "name":"sons",
-    "path":"folders/mina/drops/sons.yy",
+    "name":"dano_minerio",
+    "path":"folders/player/picareta/sons/dano_minerio.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_hit_bloco.wav",
-  "volume":0.21,
+  "soundFile":"snd_dano_minerio4.ogg",
+  "volume":0.3,
 }

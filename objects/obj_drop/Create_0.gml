@@ -97,6 +97,10 @@ coleta = function(_dist)
             aplica_efeito_brilho(global.minerios[$ other.tipo_item].cor);
         }
         
+        //som
+        audio_stop_sound(snd_drop1);
+        toca_som(snd_drop1, .5);
+        
         //destruindo o drop
         instance_destroy();
     }
