@@ -159,7 +159,7 @@ estado_fechado = function()
 estado_abrindo = function()
 {
     //mochila com animação
-    var _frame = (10 * frame) / FPS;
+    var _frame = (12 * frame) / FPS;
     var _frame_desenhado = min(_frame, sprite_get_number(spr_mochila_abrindo) - 1);
     draw_sprite_ext(spr_mochila_abrindo, _frame_desenhado, x_mochila, y_mochila, global.escala_hud, global.escala_hud, 0, c_white, 1);
     

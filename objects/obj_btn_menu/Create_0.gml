@@ -11,7 +11,6 @@ deslocamento = 0;
 estava_sobre = false;
 
 
-
 selecao = function()
 {
     switch (texto)
@@ -58,6 +57,7 @@ desenha_menu = function(_mx = mouse_x, _my = mouse_y)
     
     if (_mouse_sobre)
     {
+        
         //desloca pra direita
         deslocamento = lerp(deslocamento, 10, .1);
         
@@ -68,6 +68,7 @@ desenha_menu = function(_mx = mouse_x, _my = mouse_y)
         if (!estava_sobre)
         {
             escala.squash(1.2);
+            toca_som(snd_hover, .1);
             estava_sobre = true;
         }
         
@@ -75,6 +76,7 @@ desenha_menu = function(_mx = mouse_x, _my = mouse_y)
         if (global.mouse_pressed)
         {
             selecao();
+            toca_som(snd_click, .1);
         }
     }
     else

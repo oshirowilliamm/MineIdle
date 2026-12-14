@@ -1,5 +1,6 @@
 //efeitos
 escala = new efeito_escala();
+hover = false;
 
 
 
@@ -25,18 +26,30 @@ selecao = function()
     
     if (_mouse_sobre)
     {
+        //som de hover
+        if (!hover)
+        {
+            toca_som(snd_hover, .1);
+            hover = true;
+        }
+        
         escala.atualiza(1.3,, .2);
         
+        //mudando o modo
         if (global.mouse_pressed) 
         {
             troca_modo();
             
             escala.squash(2, 2);
+            
+            //som
+            toca_som(snd_click, .1);
         }
     }
     else
     {
         escala.retorna(.2);
+        hover = false;
     }
 }
 

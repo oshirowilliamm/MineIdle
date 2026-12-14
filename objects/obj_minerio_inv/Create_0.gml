@@ -19,6 +19,9 @@ bloqueado = false;
 minerio_alpha = 1
 minerio_cor = c_white;
 
+//hover
+hover = false;
+
 
 
 
@@ -113,7 +116,7 @@ interage_shop = function()
         
         //som
         var _sons = choose(snd_venda0, snd_venda1, snd_venda2);
-        toca_som(_sons);
+        toca_som(_sons, .1);
         
         //efeitos
         escala_efeito.squash(.6, 1.4);
@@ -193,6 +196,13 @@ selecao = function()
                 {
                     interage_vila();
                 }
+                
+                //som
+                if (!hover)
+                {
+                    toca_som(snd_hover);
+                    hover = true;
+                }
             }
             //n tem nada
             else
@@ -215,6 +225,7 @@ selecao = function()
     {
         escala_efeito.retorna();
         y_efeito = lerp(y_efeito, ystart, .1);
+        hover = false;
     }
 }
 

@@ -1,4 +1,6 @@
 image_index = index;
+hover = false;
+
 
 
 
@@ -18,6 +20,13 @@ selecao = function()
     
     if (_mouse_sobre)
     {
+        //som hover
+        if (!hover)
+        {
+            toca_som(snd_hover, .1);
+            hover = true;
+        }
+        
         if (global.mouse_hold)
         {
             //mouse segurando o botão
@@ -33,11 +42,16 @@ selecao = function()
         if (global.mouse_released)
         {
             cria_transicao(destino);
+            
+            //som
+            toca_som(snd_click, .1);   
         }
     }
     //normal
     else
     {
         tween_scale(1.5, tween_animation.back, 30);
+        hover = false;
+        apertado = false;
     }
 }

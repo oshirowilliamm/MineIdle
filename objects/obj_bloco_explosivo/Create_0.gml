@@ -19,7 +19,7 @@ recebe_dano = function(_dano, _critico = false)
     if (estado != estado_parado) return;
     
     //efeitos
-    toca_som(snd_hit_bloco, .4);
+    toca_som(snd_dano_bloco_explosivo, .1);
     screenshake(2);
     escala.squash(.8);
     aplica_efeito_brilho(c_white);
@@ -80,15 +80,18 @@ estado_explodindo = function()
             //dano do centro
             if (_dist <= raio_quebra)
             {
-                _bloco.recebe_dano(_bloco.vida, false);
+                _bloco.recebe_dano(_bloco.vida, false, false);
             }
             //dano da borda
             else
             {
-                _bloco.recebe_dano(_bloco.vida * .4, false);
+                _bloco.recebe_dano(_bloco.vida * .4, false, false);
             }
         }
     }
+    
+    //som
+    toca_som(snd_bloco_explodindo);
     
     //se destruindo
     marca_quebrado();

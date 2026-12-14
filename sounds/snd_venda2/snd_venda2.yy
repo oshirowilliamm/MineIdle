@@ -15,7 +15,7 @@
   "name":"snd_venda2",
   "parent":{
     "name":"sons",
-    "path":"folders/vila/livro/sons.yy",
+    "path":"folders/shop/sons.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

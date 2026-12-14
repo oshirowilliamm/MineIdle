@@ -30,7 +30,7 @@ dano_stamina = 1 / FPS;
 
 //variaveis para tecla de interação
 tecla = noone;
-alcance_tecla = 30;
+alcance_tecla = 40;
 
 //variaveis pro passo
 tempo_passo = 27;

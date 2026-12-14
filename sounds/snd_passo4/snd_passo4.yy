@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"snd_passo4.ogg",
-  "volume":0.02,
+  "volume":0.05,
 }

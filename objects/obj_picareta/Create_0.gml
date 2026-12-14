@@ -202,7 +202,10 @@ aplica_golpe = function()
                 stamina_critico(_critico);
                 
                 //efeito de numero
-                efeito_numero(formata_numero(_dano), _critico);
+                if (!bloco.explosivo)
+                {
+                    efeito_numero(formata_numero(_dano), _critico);
+                }
             }
             //se n tem
             else
@@ -242,6 +245,12 @@ meu_seletor = function()
         //atualizando a posição do seletor
         seletor.x = bloco.x;
         seletor.y = bloco.y;
+        
+        //destroi se o bloco explosivo esta explodindo
+        if (bloco.explosivo)
+        {
+            if (bloco.estado != bloco.estado_parado) instance_destroy(seletor);
+        }
     }
     //se n tem bloco na minha visao
     else

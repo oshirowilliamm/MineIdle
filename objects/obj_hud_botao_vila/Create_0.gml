@@ -1,5 +1,5 @@
 escala = new efeito_escala();
-
+hover = false;
 
 
 
@@ -22,17 +22,31 @@ selecao = function(_x, _y, _xscale, _yscale)
     if (mouse_sobre_ui(_x, _y, spr_caixa_vila, _xscale, _yscale))
     {
         global.mouse_hud = true;
+        
+        //efeito
         escala.atualiza(1.1, 1.1);
         
+        //som
+        if (!hover)
+        {
+            toca_som(snd_hover, .1);
+            hover = true;
+        }
+        
+        //voltando pra vila
         if (global.mouse_pressed)
         {
             cria_transicao(rm_vila);
+            
+            //som
+            toca_som(snd_click, .1);
         }
     }
     else
     {
         global.mouse_hud = false;
         escala.retorna();
+        hover = false;
     }
 }
 

@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"snd_bloco_explodindo",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.31632653,
+  "exportDir":"",
+  "name":"snd_bloco_explodindo",
+  "parent":{
+    "name":"bloco_explosivo",
+    "path":"folders/player/picareta/sons/bloco_explosivo.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_bloco_explodindo.wav",
+  "volume":1.0,
+}

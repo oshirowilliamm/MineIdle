@@ -46,8 +46,10 @@ descarrega_bloco = function()
     }
 }
 
-som_bloco = function()
+som_bloco = function(_som)
 {
+    if (!_som) return;
+    
     //som da pedra
     if (dados.tipo == "pedra")
     {
@@ -61,14 +63,17 @@ som_bloco = function()
     }
 }
 
-recebe_dano = function(_dano, _critico = false)
+recebe_dano = function(_dano, _critico = false, _som = true)
 {
     //golpe sem dano
     if (_dano <= 0)
     {
         //som
-        var _sons = choose(snd_picareta_errada0, snd_picareta_errada1, snd_picareta_errada2, snd_picareta_errada3, snd_picareta_errada4);
-        toca_som(_sons, .1);
+        if (_som)
+        {
+            var _sons = choose(snd_picareta_errada0, snd_picareta_errada1, snd_picareta_errada2, snd_picareta_errada3, snd_picareta_errada4);
+            toca_som(_sons, .1);
+        }
         
         //efeitos
         screenshake(2);
@@ -89,7 +94,7 @@ recebe_dano = function(_dano, _critico = false)
     if (vida <= 0) return;
     
     //efeitos
-    som_bloco();
+    som_bloco(_som);
     screenshake(2);
     escala.squash(.8);
     aplica_efeito_brilho(_critico ? cor_negativo : c_white);
@@ -132,7 +137,7 @@ morre = function()
         marca_quebrado();
         
         //efeitos
-        toca_som(snd_bloco_destruindo);
+        toca_som(snd_bloco_destruindo, .1);
         screenshake(5);
         
         //dropando item

@@ -8,7 +8,9 @@
   ],
   "managed":true,
   "name":"obj_bloco_explosivo",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_minerio","path":"objects/obj_minerio/obj_minerio.yy",},"propertyId":{"name":"explosivo","path":"objects/obj_minerio/obj_minerio.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
+  ],
   "parent":{
     "name":"blocos",
     "path":"folders/mina/blocos.yy",

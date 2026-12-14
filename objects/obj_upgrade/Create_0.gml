@@ -10,6 +10,9 @@ info = noone;
 //y para o efeito de subir
 y_efeito = y;
 
+//variavel pro som
+hover = false;
+
 
 
 
@@ -83,6 +86,10 @@ comprando = function()
             //atualizando o estado, pra verificar o level
             checa_estado();
             
+            //som
+            audio_stop_sound(snd_compra_upgrade);
+            toca_som(snd_compra_upgrade, .2);
+            
             //efeitos
             escala.squash(.6, 1.5);
             y_efeito = ystart - 25;
@@ -105,12 +112,16 @@ selecao = function()
     
     if (_mouse_sobre)
     {
+        //som do hover
+        if (!hover)
+        {
+            toca_som(snd_hover, .1);
+            hover = true;
+        }
+        
         //efeitos
         escala.atualiza(1.2);
         y_efeito = lerp(y_efeito, ystart - 15, .1);
-        
-        //evento de compra do upgrade
-        if (global.mouse_pressed) comprando();
         
         //criando a info do upgrade
         if (!instance_exists(info))
@@ -122,12 +133,16 @@ selecao = function()
         {
             info.destroi = false;
         }
+        
+        //evento de compra do upgrade
+        if (global.mouse_pressed) comprando();
     }
     else
     {
         //retornando efeitos
         escala.retorna();
         y_efeito = lerp(y_efeito, ystart, .1);
+        hover = false;
         
         //destruindo a info
         if (instance_exists(info))

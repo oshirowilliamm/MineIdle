@@ -198,12 +198,24 @@ desenha_inventario = function()
     //interagindo
     if (mouse_sobre_ui(x_livro, y_livro, spr_livro, escala))
     {
+        //som
+        if (!inventario && (!array_contains(global.rooms_loja, room) && !global.refinacao_aberta))
+        {
+            toca_som(snd_livro_abre);
+        }
+        
         //abrindo o livro
         inventario = true;
         desenhar = true;
     }
     else
     {
+        //som
+        if (inventario && (!array_contains(global.rooms_loja, room) && !global.refinacao_aberta))
+        {
+            toca_som(snd_livro_fecha);
+        }
+        
         inventario = false;
     }
 }

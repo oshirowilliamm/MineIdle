@@ -11,6 +11,9 @@ progresso = 0;
 espaco = 150;
 spd = 1 / (.8 * FPS);
 
+//tocando som
+toca_som(snd_transicao_fechando);
+
 
 
 estado_cobrindo = function()
@@ -26,6 +29,9 @@ estado_cobrindo = function()
         
         //vai pra proxima fase
         estado = estado_descobrindo;
+        
+        //tocando som
+        toca_som(snd_transicao_abrindo);
     }
 }
 

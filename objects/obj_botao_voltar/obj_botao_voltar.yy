@@ -10,8 +10,8 @@
   "name":"obj_botao_voltar",
   "overriddenProperties":[],
   "parent":{
-    "name":"vila",
-    "path":"folders/hud/vila.yy",
+    "name":"outros",
+    "path":"folders/hud/outros.yy",
   },
   "parentObjectId":null,
   "persistent":false,

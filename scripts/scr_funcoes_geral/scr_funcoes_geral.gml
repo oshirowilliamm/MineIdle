@@ -3,7 +3,7 @@ randomise();
 
 
 //toca audio
-function toca_som(_snd, _pitch = .1)
+function toca_som(_snd, _pitch = 0)
 {
     var _p = random_range(1 - _pitch, 1 + _pitch);
     audio_play_sound(_snd, 0, 0, , , _p);

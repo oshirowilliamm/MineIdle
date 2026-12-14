@@ -21,6 +21,10 @@ onda = false;
 //variavel de efeito do botão
 botao_efx = 0;
 
+//variaveis pro som
+hover_picareta  = false;
+hover_botao     = false;
+
 
 
 
@@ -68,6 +72,13 @@ selecao = function()
     
     if (_mouse_sobre)
     {
+        //som do hover
+        if (!hover_picareta)
+        {
+            toca_som(snd_hover, .1);
+            hover_picareta = true;
+        }
+        
         //mouse segurando o botão
         if (global.mouse_hold)
         {
@@ -86,6 +97,9 @@ selecao = function()
         {
             //mandando a picareta pro centro
             obj_carrossel_picareta.vendo = index;
+            
+            //som
+            toca_som(snd_click, .1);
         }  
     }   
     //normal
@@ -93,6 +107,8 @@ selecao = function()
     {
         tween_scale(escala, tween_animation.back, 30);
         y_efeito = lerp(y_efeito, 0, .1);
+        hover_picareta = false;
+        apertado_picareta = false;
     }
 }
 
@@ -121,6 +137,13 @@ interacao_botao = function(_mouse_sobre)
 {
     if (_mouse_sobre)
     {
+        //som do hover
+        if (!hover_botao && global.nivel_picareta != index)
+        {
+            toca_som(snd_hover, .1);
+            hover_botao = true;
+        }
+        
         //mouse segurando o botão
         if (global.mouse_hold)
         {
@@ -161,6 +184,9 @@ interacao_botao = function(_mouse_sobre)
                     //equipando tbm
                     global.nivel_picareta = index;
                     global.picareta = global.tipos_picareta[global.nivel_picareta];
+                    
+                    //som
+                    toca_som(snd_cha_ching);
                 }
             }
             //equipando
@@ -168,6 +194,9 @@ interacao_botao = function(_mouse_sobre)
             {
                 global.nivel_picareta = index;
                 global.picareta = global.tipos_picareta[global.nivel_picareta];
+                
+                //som
+                toca_som(snd_click, .1);
             }
         }  
     }
@@ -176,6 +205,7 @@ interacao_botao = function(_mouse_sobre)
         //efeitos
         botao_efx = lerp(botao_efx, 0, .1); 
         escala_botao.retorna();
+        hover_botao = false;
     }
 }
 
