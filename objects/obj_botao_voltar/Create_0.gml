@@ -8,7 +8,7 @@ voltar = function()
     //voltar normal
     if (!lesma)
     {
-        cria_transicao(rm_vila, "tela");
+        cria_transicao(rm_vila);
     }
     //voltar da refinação
     else

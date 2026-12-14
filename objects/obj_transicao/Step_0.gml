@@ -1,1 +1,1 @@
-atualiza_posicao_sequence();
+estado();

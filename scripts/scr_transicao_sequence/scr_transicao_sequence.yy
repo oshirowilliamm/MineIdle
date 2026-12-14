@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_transicao_sequence",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_transicao_sequence",
+  "parent":{
+    "name":"transicao",
+    "path":"folders/efeitos/transicao.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

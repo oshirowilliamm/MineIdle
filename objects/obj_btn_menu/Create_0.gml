@@ -18,12 +18,12 @@ selecao = function()
     {
         //menu
         case "Continuar":
-            cria_transicao(rm_vila, "tela");
+            cria_transicao(rm_vila);
         break;
         
         case "Novo Jogo":
             new_game();
-            cria_transicao(rm_vila, "tela");
+            cria_transicao(rm_vila);
         break;
         
         case "Opções":

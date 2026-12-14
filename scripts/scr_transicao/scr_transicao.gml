@@ -1,5 +1,5 @@
 //função que chama a transicao
-function cria_transicao(_destino = noone, _tipo = "player", _x = -1, _y = -1)
+function cria_transicao(_destino = noone, _xplayer = -1, _yplayer = -1)
 {
     //se tiver rolando uma transicao, n ativa
     if (global.transicao) return;
@@ -15,8 +15,7 @@ function cria_transicao(_destino = noone, _tipo = "player", _x = -1, _y = -1)
     global.transicao = true;
     
     //criando o objeto transição
-    var _infos = {destino: _destino, transicao1: sq_transicao_1, transicao2: sq_transicao_2, tipo: _tipo};
-    instance_create_depth(0, 0, 0, obj_transicao, _infos);
+    instance_create_depth(0, 0, 0, obj_transicao, {destino: _destino});
     
     //se o destino for a vila é diferente
     if (_destino == rm_vila)
@@ -40,7 +39,7 @@ function cria_transicao(_destino = noone, _tipo = "player", _x = -1, _y = -1)
     //definindo spawn de outros destinos
     else
     {
-        global.spawn_x = _x;
-        global.spawn_y = _y;
+        global.spawn_x = _xplayer;
+        global.spawn_y = _yplayer;
     }
 }   

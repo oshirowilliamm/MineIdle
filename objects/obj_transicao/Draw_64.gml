@@ -1,10 +1,16 @@
-//desenhando 
-if (escurecer_tudo)
+for (var i = 0; i <= width; i += espaco) 
 {
-    var _w = display_get_gui_width();
-    var _h  = display_get_gui_height();
-    
-    draw_set_color(c_black);
-    draw_rectangle(0, 0, _w, _h, false);
-    draw_set_color(-1);
+	for (var j = 0; j <= height; j += espaco) 
+    {
+        //delay dos losangos de cima esquerda pra baixo direita
+        var _atraso = (i + j) / (width + height);
+        //progresso de acordo com o atraso
+        var _prog = clamp(progresso * 3 - _atraso * 2, 0, 1);
+        //tamanho de acordo com o progresso
+    	var _tam = espaco * _prog;
+        
+        //desenhando os losangos
+        var _escala = (_tam * 2) / (sprite_get_width(spr_losango) - 5);
+        draw_sprite_ext(spr_losango, 0, i, j, _escala, _escala, 0, c_black, 1);
+    }
 }

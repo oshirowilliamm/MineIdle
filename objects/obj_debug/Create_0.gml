@@ -596,7 +596,7 @@ depth = -99999;
             global.dest_y = SPAWN_Y_VILA;
         }
 
-        cria_transicao(_sala,, _x, _y);
+        cria_transicao(_sala, _x, _y);
     }
 
     tira_screenshot = function()
