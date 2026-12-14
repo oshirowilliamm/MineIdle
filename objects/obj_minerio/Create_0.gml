@@ -23,6 +23,7 @@ timer_regen = tempo_regen;
 brilho_timer    = irandom_range(1 * FPS, 6 * FPS);
 brilho_frame    = -1;
 brilho_sprite   = spr_brilhinho1;
+u_tempo = shader_get_uniform(sh_reflexo, "u_tempo");
 
 
 
@@ -170,7 +171,7 @@ desenha_rachaduras = function()
     var _index = min(4, _vida);
     
     //desenhando as rachaduras
-    draw_sprite_ext(spr_rachaduras, _index, x, y, xscale, yscale, 0, c_white, 1);
+    draw_sprite_ext(spr_rachaduras, _index, x, y, escala.xscale, escala.yscale, 0, c_white, 1);
 }
 
 atualiza_brilho = function()
@@ -211,9 +212,9 @@ desenha_brilho = function()
     {
         draw_sprite(brilho_sprite, brilho_frame, x, y);
     }
-    
-    //brilho do minerio
-    gpu_set_blendmode(bm_add);
-    draw_sprite_ext(spr_blocos_brilho, image_index, x, y, xscale, yscale, 0, c_white, .7);
-    gpu_set_blendmode(bm_normal);
+}
+
+desenha_minerio = function()
+{
+    draw_sprite_ext(sprite_index, image_index, x, y, escala.xscale, escala.yscale, image_angle, image_blend, image_alpha);
 }

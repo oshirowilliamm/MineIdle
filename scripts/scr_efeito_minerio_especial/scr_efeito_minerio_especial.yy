@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_efeito_rainbow",
+  "%Name":"scr_efeito_minerio_especial",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_efeito_rainbow",
+  "name":"scr_efeito_minerio_especial",
   "parent":{
     "name":"efeitos",
     "path":"folders/efeitos.yy",

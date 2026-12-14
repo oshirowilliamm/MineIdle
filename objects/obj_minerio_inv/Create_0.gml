@@ -113,7 +113,7 @@ interage_shop = function()
         
         //som
         var _sons = choose(snd_venda0, snd_venda1, snd_venda2);
-        toca_som(_sons, .1);
+        toca_som(_sons);
         
         //efeitos
         escala_efeito.squash(.6, 1.4);
@@ -238,12 +238,15 @@ desenha_minerio = function()
         //se tem mais que 0
         if (_qtd > 0)
         {
-            draw_sprite_ext(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, 0, minerio_cor, minerio_alpha);
-            
-            //se for especial
-            if (categoria == "especiais")
+            //se n for especial
+            if (categoria != "especiais")
             {
-                sprite_rainbow(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale);
+                draw_sprite_ext(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, 0, minerio_cor, minerio_alpha);
+            }
+            //se for especial
+            else
+            {
+                desenha_especial(sprite, minerio.sprite, x, y_efeito, _xscale, _yscale, minerio_cor, minerio_alpha);
             }
             
             texto_scribble(x + _recuo, y + _recuo, _texto,,, 1, 1);

@@ -36,7 +36,7 @@ luz_player = function(_cam_x, _cam_y)
     }
 }
 
-brilho_minerio = function(_cam_x, _cam_y)
+brilho_minerio = function()
 {
     if (!instance_exists(obj_minerio)) return;
     
@@ -45,13 +45,9 @@ brilho_minerio = function(_cam_x, _cam_y)
         //tirando a pedra
         if (dados.tipo != "pedra")
         {
-            //posição
-            var _x = x - _cam_x;
-            var _y = y - _cam_y;
-            var _flick = random_range(-0.01, 0.01);
-            var _brilho = .7 + _flick;
-            
-            draw_sprite_ext(spr_circulo_luz_minerios, 0, _x, _y, xscale, yscale, 0, dados.cor, .5);
+            //brilho do minerio
+            draw_sprite_ext(spr_blocos_halo, image_index, x, y, xscale, yscale, 0, dados.cor, .8);
+            draw_sprite_ext(spr_blocos_brilho, image_index, x, y, xscale, yscale, 0, c_white, .4);
         }
     }
 }
@@ -202,7 +198,7 @@ desenha_escuridao = function()
     //desenhando o brilho abaixo da surface
     gpu_set_blendmode(bm_add);
     
-    //brilho_minerio(0, 0);
+    brilho_minerio();
     
     gpu_set_blendmode(bm_normal);
     

@@ -12,6 +12,17 @@ desenho = false;
 escala = global.escala_hud;
 alpha = 0;
 
+//posição dos slots
+slot_pos = 
+[
+    [[2, -51]], 
+    [[16, -48], [-15, -41]],
+    [[-31, -49], [-17, -24], [5, -49], [22, -21], [37, -54], [58, -31]],
+    [[-31, -49], [-17, -24], [5, -49], [22, -21], [37, -54], [58, -31]],
+    [[-31, -49], [-17, -24], [5, -49], [22, -21], [37, -54], [58, -31]],
+    [[-31, -49], [-17, -24], [5, -49], [22, -21], [37, -54], [58, -31]],
+]
+
 
 
 
@@ -144,12 +155,9 @@ desenha_slots = function()
     }
     
     //desenhando os slots
-    var _w = 28 * upgrade_valor("espacos_barriga") + 4;
-    var _h = sprite_get_height(spr_slot_refinacao);
-    var _x = x - _w / 2;
-    var _y = y - 55;
+    var _frame = upgrade_valor("espacos_barriga") - 1;
     
-    draw_sprite_stretched_ext(spr_slot_refinacao, 0, _x, _y, _w, _h, c_white, alpha);
+    draw_sprite_ext(spr_slot_refinacao, _frame, x, y, image_xscale, image_yscale, 0, c_white, alpha);
     
     //desenhando os minerios
     for (var i = 0; i < array_length(global.fila_lesma); i++)
@@ -160,8 +168,9 @@ desenha_slots = function()
         if (_slot.qtd_visual > 0)
         {
             //desenhando item
-            var _xitem = _x + 16 + 28 * i;
-            var _yitem = _y + 14;
+            var _pos = slot_pos[_frame][i];
+            var _xitem = x + _pos[0] * image_xscale;
+            var _yitem = y + _pos[1] * image_yscale;
             
             draw_sprite_ext(_slot.sprite, _slot.index, _xitem, _yitem, 1, 1, 0, c_white, alpha);
             texto_scribble(_xitem + 7, _yitem, formata_numero(_slot.qtd_visual), .5,, 1);
@@ -174,8 +183,8 @@ desenha_slots = function()
                 //desenhando a barra
                 var _wbar = sprite_get_width(spr_barra_refinacao);
                 var _hbar = sprite_get_height(spr_barra_refinacao);
-                var _xbar = _x + 3;
-                var _ybar = _y + 24;
+                var _xbar = _xitem - _wbar / 2 + 1;
+                var _ybar = _yitem + 10;
                 
                 draw_sprite_stretched_ext(spr_barra_refinacao, 1, _xbar, _ybar, _wbar, _hbar, c_white, alpha);
                 draw_sprite_stretched_ext(spr_barra_refinacao, 2, _xbar, _ybar, _wbar * _digestao, _hbar, cor_positivo, alpha);

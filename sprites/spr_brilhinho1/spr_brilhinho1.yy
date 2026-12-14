@@ -28,8 +28,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"sprites",
-    "path":"folders/mina/blocos/sprites.yy",
+    "name":"efeitos",
+    "path":"folders/mina/blocos/sprites/efeitos.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
