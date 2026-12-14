@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_blur",
+  "name":"sh_blur",
+  "parent":{
+    "name":"efeitos",
+    "path":"folders/efeitos.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

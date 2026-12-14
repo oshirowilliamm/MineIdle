@@ -1,8 +1,16 @@
-global.jogo_zerado = json_stringify(guarda_dados());
-load_game();
 
 //atualizando o tamanho do display pra full hd
 display_set_gui_size(1920, 1080);
+
+//salvando o jogo cru para o new game
+global.jogo_zerado = json_stringify(guarda_dados());
+
+//carregando o save
+load_game();
+
+//variaveis pro pause
+pause = false;
+fundo = noone;
 
 //variaveis de mouse
 global.mouse_hud        = false;
@@ -43,6 +51,78 @@ click_segurado = function()
     }
 }
 
+//função do pause
+alterna_pause = function()
+{
+    pause = !pause;
+    
+    //desativando o jogo
+    if (pause)
+    {
+        //tirando foto do fundo
+        var _w = surface_get_width(application_surface);
+        var _h = surface_get_height(application_surface);
+        fundo = sprite_create_from_surface(application_surface, 0, 0, _w, _h, 0, 0, 0, 0);
+        
+        //desativando todos as instancias
+        instance_deactivate_all(true);
+        audio_pause_all();
+        
+        //criando os botoes
+        var _x = 60;
+        var _y = display_get_gui_height() / 2;
+        var _espaco = 150;
+        
+        instance_create_depth(_x, _y, -9999, obj_btn_menu, {texto: "Retomar", gui: true});
+        instance_create_depth(_x, _y + _espaco, -9999, obj_btn_menu, {texto: "Opções", gui: true});
+        instance_create_depth(_x, _y + _espaco * 2, -9999, obj_btn_menu, {texto: "Salvar e Sair", gui: true});
+    }
+    else
+    {
+        //destruindo os botoes
+        with (obj_btn_menu) instance_destroy();
+        
+        //deletando a foto
+        sprite_delete(fundo);
+        
+        //reativando todas as instancias
+        instance_activate_all();
+        audio_resume_all();
+    }
+}
+
+pausando = function()
+{
+    //ativando o pause com esc
+    if (keyboard_check_pressed(vk_escape))
+    {
+        //n pode pausar
+        if (!pause && (room == rm_menu || global.transicao || instance_exists(obj_botao_voltar))) return;   
+        
+        alterna_pause();
+    }
+}
+
+//tela do fundo do pause
+desenha_pause = function()
+{
+    if (!pause) return;
+    
+    var _w = display_get_gui_width();
+    var _h = display_get_gui_height();
+    
+    //desenhando o fundo
+    shader_set(sh_blur);
+    draw_sprite_stretched(fundo, 0, 0, 0, _w, _h);
+    shader_reset();
+    
+    //desenhando retangulo preto
+    draw_set_alpha(.5);
+    draw_set_colour(c_black);
+    draw_rectangle(0, 0, _w, _h, false);
+    draw_set_colour(c_white);
+    draw_set_alpha(1);
+}
 
 //fonte com outline
 font_outline = function()

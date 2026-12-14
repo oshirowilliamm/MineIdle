@@ -5,3 +5,6 @@ global.mouse_released   = mouse_check_button_released(mb_left);
 
 //fazendo o click segurado
 click_segurado();
+
+//pausando o jogo
+pausando();

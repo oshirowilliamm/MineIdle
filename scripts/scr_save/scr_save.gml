@@ -159,6 +159,15 @@ function load_game()
 //salva save por cima
 function new_game()
 {
+    //zerando os dados do jogo
     aplica_dados(json_parse(global.jogo_zerado));
+    
+    //garatindo que a mochila fique vazia
+    mochila_esvazia();
+    
+    //tirando os minerios refinados do chao
+    with (obj_drop_refinado) instance_destroy();
+    
+    //salvando os dados do jogo zerado
     save_game();
 }
