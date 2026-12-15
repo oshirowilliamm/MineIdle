@@ -2,6 +2,7 @@
 tempo_digestao = 0;
 timer_digestao = 0;
 indice_digestao = -1;
+avisou = false;
 
 
 
@@ -150,6 +151,18 @@ digerindo = function()
     //contando o tempo
     timer_digestao++;
     
+    //lesma cagando
+    if (!avisou && timer_digestao >= tempo_digestao - 20)
+    {
+        with (obj_lesma) 
+        {
+            estado = cagando;
+            image_index = 0;
+        }
+        
+        avisou = true;
+    }
+    
     //quando o terminar de digerir
     if (timer_digestao >= tempo_digestao)
     {
@@ -168,5 +181,6 @@ digerindo = function()
         
         //zerando timer
         timer_digestao = 0;
+        avisou = false;
     }
 }

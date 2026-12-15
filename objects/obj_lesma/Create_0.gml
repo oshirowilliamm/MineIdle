@@ -104,6 +104,16 @@ abrindo_boca = function()
     }
 }
 
+cagando = function()
+{
+    sprite_index = spr_lesma_cagando;
+    
+    if (image_index >= image_number - 1)
+    {
+        estado = parada;
+    }
+}
+
 //definindo estado
 estado = parada;
 

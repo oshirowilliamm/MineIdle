@@ -13,6 +13,9 @@ y_efeito = y;
 //variavel pro som
 hover = false;
 
+//variavel pro giro
+dest_angle = 240;
+
 
 
 
@@ -112,16 +115,19 @@ selecao = function()
     
     if (_mouse_sobre)
     {
-        //som do hover
+        //hover 
         if (!hover)
         {
             toca_som(snd_hover, .1);
             hover = true;
         }
         
+        //girando
+        image_angle = lerp(image_angle, dest_angle, .1);
+        
         //efeitos
         escala.atualiza(1.2);
-        y_efeito = lerp(y_efeito, ystart - 15, .1);
+        y_efeito = lerp(y_efeito, ystart - 20, .1);
         
         //criando a info do upgrade
         if (!instance_exists(info))
@@ -143,6 +149,9 @@ selecao = function()
         escala.retorna();
         y_efeito = lerp(y_efeito, ystart, .1);
         hover = false;
+        
+        //voltando
+        image_angle = lerp(image_angle, 0, .1);
         
         //destruindo a info
         if (instance_exists(info))
@@ -263,7 +272,7 @@ desenha_conexao = function()
         var _dir = point_direction(x, y_efeito, _filho.x, _filho.y_efeito);
         
         //calculando raio com base na escala
-        var _base       = sprite_get_width(spr_upgrade_borda) / 2;
+        var _base       = sprite_get_width(spr_upgrade_fundo) / 2;
         var _raio_pai   = _base * escala.xscale;
         var _raio_filho = _base * _filho.escala.xscale;
         
@@ -324,8 +333,13 @@ desenha_upgrade = function()
     var _xscale = image_xscale * escala.xscale;
     var _yscale = image_yscale * escala.yscale;
     
+    //brilho
+    gpu_set_blendmode(bm_add);
+    draw_sprite_ext(spr_upgrade_fundo_halo, 0, x, y_efeito, _xscale, _yscale, 0, _cor, .2);
+    gpu_set_blendmode(bm_normal);
+    
     //desenhando o upgrade
-    draw_sprite_ext(spr_upgrade_borda, 0, x, y_efeito, _xscale, _yscale, 0, _cor, _alpha);
+    draw_sprite_ext(sprite_index, image_index, x, y_efeito, _xscale, _yscale, image_angle, _cor, _alpha);
     draw_sprite_ext(spr_upgrade, dados.sprite, x, y_efeito, _xscale, _yscale, 0, c_white, _alpha);
 }
 

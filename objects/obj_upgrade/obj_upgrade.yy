@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_upgrade_borda",
-    "path":"sprites/spr_upgrade_borda/spr_upgrade_borda.yy",
+    "name":"spr_upgrade_fundo",
+    "path":"sprites/spr_upgrade_fundo/spr_upgrade_fundo.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -38,7 +38,7 @@ timer_passo = 0;
 
 //variaveis pro mapa pro voo
 grade = noone;
-
+    
 
 
 
