@@ -32,6 +32,10 @@ if (y >= y_dest)
         peso_voador += other.peso;
         texto_voador.texto = string("[wave]+{0}kg[/]", peso_voador);
         texto_voador.reinicia(_x, _y);
+        
+        //som
+        var _sons = choose(snd_item_mochila0, snd_item_mochila1);
+        toca_som(_sons, .1);
     }
     
     instance_destroy();

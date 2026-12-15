@@ -24,19 +24,6 @@ frame = 0;
 
 
 
-player_desmaio = function()
-{
-    if (!instance_exists(obj_player)) return;
-    
-    //se o player estiver desmaiando, tira a hud
-    if (obj_player.estado == obj_player.estado_desmaio)
-    {
-        return true;
-    }
-    
-    return false;
-}
-
 porcentagem = function(_peso = peso_atual)
 {
     return (_peso / upgrade_valor("mochila")) * 100;

@@ -71,7 +71,8 @@ item_caindo = function()
 {
     if (!instance_exists(obj_hud_mochila)) return;
     
-    var _drop = instance_create_layer(obj_hud_mochila.x_mochila, -10, "HUD", obj_item_mochila);
+    var _x = obj_hud_mochila.x_mochila + random_range(-30, 30);
+    var _drop = instance_create_layer(_x, -10, "HUD", obj_item_mochila);
     
     _drop.sprite_index = spr_minerios;
     _drop.image_index = global.minerios[$ tipo_item].sprite;
@@ -116,9 +117,10 @@ atrai = function()
     var _timer_acabou = timer_andar <= 0;
     var _dist = point_distance(x, y, obj_player.x, obj_player.yy);
     var _dentro_raio = _dist <= raio_player;
+    var _player_desmaio = obj_player.estado != obj_player.estado_desmaio;
     
     //se pode ser puxado
-    if (_verifica_peso && _timer_acabou && _dentro_raio)
+    if (_verifica_peso && _timer_acabou && _dentro_raio && _player_desmaio && !global.transicao)
     {
         //direção do drop pro player
         var _dir = point_direction(x, y, obj_player.x, obj_player.yy);

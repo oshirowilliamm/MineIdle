@@ -36,8 +36,47 @@ alcance_tecla = 40;
 tempo_passo = 27;
 timer_passo = 0;
 
+//variaveis pro mapa pro voo
+grade = noone;
 
 
+
+
+cria_grade = function()
+{
+    //criando uma grade nova
+    if (grade != noone) mp_grid_destroy(grade);
+    grade = mp_grid_create(0, 0, room_width div 32, room_height div 32, 32, 32);
+    
+    //marcando os blocos
+    for (var i = 0; i < MAX_COLUNAS; i++) 
+    {
+    	for (var j = 0; j < MAX_LINHAS; j++) 
+        {
+        	if (global.blocos_struct[i][j] != "vazio")
+            {
+                var _x = (X_INICIAL + i * BLOCO_WIDTH) div 32;
+                var _y = (Y_INICIAL + j * BLOCO_HEIGHT) div 32;
+                
+                mp_grid_add_cell(grade, _x, _y);
+            }
+        }
+    }
+    
+    //marcando as paredes do tilemap
+    var _tile = layer_tilemap_get_id("Tile_Parede");
+    
+    for (var i = 0; i < room_width div 32; i++) 
+    {
+    	for (var j = 0; j < room_height div 32; j++) 
+        {
+        	if (tilemap_get(_tile, i, j) > 0)
+            {
+                mp_grid_add_cell(grade, i, j);
+            }
+        }
+    }
+}
 
 //metodos de movimento
 inputs = function()
@@ -312,6 +351,11 @@ estado_desmaio = function()
     }
 }
 
+estado_voando = function()
+{
+    
+}
+
 estado_transicao = function()
 {
     define_sprite(spr_player_idle_front, spr_player_idle_side, spr_player_idle_back);
@@ -336,6 +380,28 @@ estado_desativado = function()
 
 #region Outros Métodos
     
+    perde_itens = function()
+    {
+        //drops saindo do player
+        for (var i = 0; i < array_length(global.mochila.itens); i++) 
+        {
+        	var _drop = global.mochila.itens[i];
+            var _minerio = global.minerios[$ _drop];
+            
+            //criando os drops
+            var _infos = {index: _minerio.sprite, tipo: _drop};
+            var _obj = instance_create_depth(x, y, depth, obj_drop, _infos);
+            
+            //mudando o movimento deles
+            _obj.hspd = lengthdir_x(6, random(360));
+            _obj.vspd = lengthdir_y(6, random(360));
+        }
+        
+        //esvaziando a mochila
+        mochila_esvazia();
+        obj_hud_mochila.peso_atual = 0;
+    }
+    
     //stamina
     efeito_stamina = function()
     {
@@ -353,13 +419,17 @@ estado_desativado = function()
                 global.dados.stamina_atual -= dano_stamina;
             }
             
-            //se acabar, vai pro estado de desmaio
-            if (estado != estado_desmaio)
+            //estamina acabou
+            if (global.dados.stamina_atual <= 0)
             {
-                if (global.dados.stamina_atual <= 0)
+                //indo pro estado de desmaio
+                if (estado != estado_desmaio)
                 {
                     estado = estado_desmaio;
                     tempo_desmaio = 0;
+                    
+                    //perdendo os itens
+                    perde_itens();
                 }
             }
         }
