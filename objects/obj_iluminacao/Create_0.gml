@@ -173,7 +173,7 @@ desenha_escuridao = function()
         surface_set_target(sombra_surface);
         
         //desenhando a escuridao
-        draw_clear(cor_sombra);
+        draw_clear(c_black);
         
         //iluminação
         gpu_set_blendmode(bm_add);

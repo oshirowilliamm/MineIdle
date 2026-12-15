@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_tecla",
-    "path":"sprites/spr_tecla/spr_tecla.yy",
+    "name":"spr_e",
+    "path":"sprites/spr_e/spr_e.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -138,7 +138,7 @@ atrai = function()
 
 controla_drop = function()
 {
-    depth = -y;
+    depth = min(-y, layer_get_depth("Tile_Parede") - 10);
     
     pula();
     atrai();

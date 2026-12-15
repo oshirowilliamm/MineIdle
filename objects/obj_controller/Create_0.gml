@@ -97,7 +97,7 @@ pausando = function()
     if (keyboard_check_pressed(vk_escape))
     {
         //n pode pausar
-        if (!pause && (room == rm_menu || global.transicao || instance_exists(obj_botao_voltar))) return;   
+        if (!pause && (room == rm_menu || global.transicao || instance_exists(obj_voltar))) return;   
         
         alterna_pause();
     }

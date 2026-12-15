@@ -39,10 +39,12 @@ entra_refinacao = function()
     desenho = true;
     
     //criando o voltar
-    if (!instance_exists(obj_botao_voltar))
+    if (!instance_exists(obj_voltar))
     {
-        var _voltar = instance_create_layer(0, 0, "HUD", obj_botao_voltar);
+        var _voltar = instance_create_layer(0, 0, "HUD", obj_voltar);
         _voltar.lesma = true;
+        _voltar.texto_tutorial = ["Voltar", "Refinar Minério"];
+        _voltar.sprite_tutorial = [spr_esc, spr_mouse_left];
     }
 }
 

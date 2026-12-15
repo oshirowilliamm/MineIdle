@@ -1,17 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"obj_botao_voltar",
+  "%Name":"obj_voltar",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":64,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_botao_voltar",
+  "name":"obj_voltar",
   "overriddenProperties":[],
   "parent":{
-    "name":"outros",
-    "path":"folders/hud/outros.yy",
+    "name":"hud",
+    "path":"folders/hud.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -27,14 +27,14 @@
   "physicsShape":1,
   "physicsShapePoints":[],
   "physicsStartAwake":true,
-  "properties":[],
+  "properties":[
+    {"$GMObjectProperty":"v2","%Name":"texto_tutorial","filters":[],"listItems":[],"multiselect":false,"name":"texto_tutorial","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"[\"Voltar\"]","varType":4,},
+    {"$GMObjectProperty":"v2","%Name":"sprite_tutorial","filters":[],"listItems":[],"multiselect":false,"name":"sprite_tutorial","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"[spr_esc]","varType":4,},
+  ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_voltar",
-    "path":"sprites/spr_voltar/spr_voltar.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

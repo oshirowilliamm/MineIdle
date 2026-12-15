@@ -3,7 +3,7 @@ image_yscale = image_xscale;
 image_alpha = 0;
 
 y_efeito = 0;
-y_dest = 45;
+y_dest = 40;
 estado = noone;
 
 
@@ -25,7 +25,7 @@ comeco = function()
     }
     
     //pop
-    image_xscale = lerp(image_xscale, 1.5, .1);
+    image_xscale = lerp(image_xscale, 1, .1);
     image_yscale = image_xscale;
 }
 

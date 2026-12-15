@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_tutorial",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_tutorial",
+  "parent":{
+    "name":"hud",
+    "path":"folders/hud.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
