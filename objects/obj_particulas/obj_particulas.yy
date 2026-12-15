@@ -8,8 +8,8 @@
   "name":"obj_particulas",
   "overriddenProperties":[],
   "parent":{
-    "name":"efeitos",
-    "path":"folders/efeitos.yy",
+    "name":"particulas",
+    "path":"folders/efeitos/particulas.yy",
   },
   "parentObjectId":null,
   "persistent":false,

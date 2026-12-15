@@ -21,7 +21,7 @@ scribble_color_set("cor_minerio_refinado", #448CCB);
 #macro cor_upgrade_bloqueado #EE2F37
 #macro cor_stamina #42CC9B
 scribble_color_set("cor_upgrade_compra", #4dcb1f);
-scribble_color_set("cor_upgrade_max", #8150B2);
+scribble_color_set("cor_upgrade_max", #CC8F1B);
 scribble_color_set("cor_upgrade_bloqueado", #EE2F37);
 
 //upgrades itens

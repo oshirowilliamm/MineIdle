@@ -9,12 +9,5 @@ if (alpha_brilho > 0)
     shader_reset();
 }   
 
-
-if (keyboard_check_pressed(ord("G"))) cria_grade();
-
-if (grade != noone)
-{
-    draw_set_alpha(.3);
-    mp_grid_draw(grade);
-    draw_set_alpha(1);
-}
+//debug desenhando o path
+//if (grade != noone) draw_path(path, x_inicio, y_inicio, true);

@@ -12,8 +12,8 @@
     {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_loja","path":"objects/obj_loja/obj_loja.yy",},"propertyId":{"name":"dest_y","path":"objects/obj_loja/obj_loja.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"768",},
   ],
   "parent":{
-    "name":"upgrades",
-    "path":"folders/upgrades.yy",
+    "name":"outros",
+    "path":"folders/upgrades/outros.yy",
   },
   "parentObjectId":{
     "name":"obj_loja",

@@ -72,16 +72,6 @@ global.upgrades =
         soma_em:        "stamina"
     }),
     
-    alcance_lanterna: new cria_upgrade(
-    {
-        nome:           "Lanterna",
-        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]6[/].",
-        sprite:         2,
-        custo_base:     40,
-        valor_base:     30,
-        incremento:     6
-    }),
-    
     velocidade: new cria_upgrade(
     {
         nome:           "Velocidade Anfíbia",
@@ -93,6 +83,8 @@ global.upgrades =
         incremento:     10,
         sufixo:         "%"
     }),
+    
+    
     
     #endregion
     
@@ -141,6 +133,17 @@ global.upgrades =
         custo_base:     40,
         valor_base:     25,
         incremento:     10
+    }),
+    
+    alcance_lanterna: new cria_upgrade(
+    {
+        nome:           "Lanterna",
+        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]80%[/].",
+        sprite:         2,
+        custo_base:     40,
+        level_max:      3,
+        valor_base:     0,
+        incremento:     80
     }),
     
     #endregion

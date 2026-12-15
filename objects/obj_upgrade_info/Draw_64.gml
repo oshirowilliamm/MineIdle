@@ -1,3 +1,4 @@
 EM_TRANSICAO
 
-desenho();
+desenha_caixa();
+desenha_conteudo();

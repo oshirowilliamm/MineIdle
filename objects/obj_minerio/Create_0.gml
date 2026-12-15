@@ -23,7 +23,6 @@ timer_regen = tempo_regen;
 brilho_timer    = irandom_range(1 * FPS, 6 * FPS);
 brilho_frame    = -1;
 brilho_sprite   = spr_brilhinho1;
-u_tempo = shader_get_uniform(sh_reflexo, "u_tempo");
 
 
 

@@ -10,8 +10,8 @@
   "name":"obj_camera",
   "overriddenProperties":[],
   "parent":{
-    "name":"upgrades",
-    "path":"folders/upgrades.yy",
+    "name":"outros",
+    "path":"folders/upgrades/outros.yy",
   },
   "parentObjectId":null,
   "persistent":false,

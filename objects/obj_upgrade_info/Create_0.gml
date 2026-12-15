@@ -1,16 +1,26 @@
-//efeitos
-escala_efeito = new efeito_escala();
+scribble_anim_wave(2, .5, .05);
 
+//efeitos de escala
+escala_efeito = new efeito_escala();
+escala_efeito.xscale = .5;
+escala_efeito.yscale = .5;
+
+//efeitos de brilho
+alpha_brilho = 0;
+
+//efeitos de alpha
+alpha = 0;
+alpha_desc = 0;
+
+//efeitos de y
+y_dest = 40;
+destroi = false;
+
+
+//dados
 dados = dados_upgrade;
 escala = global.escala_hud;
 escala_txt = 2;
-
-//configurações da caixa
-margem = 20;
-caixa_width = 0;
-caixa_height = 0;
-desc_height = 0;
-wrap = 0;
 
 //posições
 x_caixa = 0;
@@ -18,29 +28,106 @@ y_caixa = 0;
 x_geral = 0;
 y_geral = 0;
 
-//variaveis de typist
-typist_nome = scribble_typist().in(1, 5);
-typist_desc = scribble_typist().in(.7, 5);
-typist_valor = scribble_typist().in(.5, 5);
-typist_custo = scribble_typist().in(1, 5);
-typist_level = scribble_typist().in(1, 5);
+//configurações da caixa
+margem          = 20;
+caixa_w         = 650;
+caixa_h         = 260;
+caixa_width     = 0;
+caixa_height    = 0;
+
+//textos
+texto_nome  = noone;
+texto_desc  = noone;
+texto_valor = noone;
+texto_level = noone;
+texto_custo = noone;
+
+//espacos entre os textos
+espaco_nome     = 40;
+espaco_desc     = 30;
+espaco_valor    = 40;
+espaco_level    = 60;
+espaco_fundo_custo = 45;
+
+//wrap do texto
+wrap = caixa_w - ((margem + 10) * 2);
+
+//altura da descrição
+desc_height = scribble(dados.descricao)
+    .starting_format("fnt_pixel_outline", c_white)
+    .scale(escala_txt)
+    .wrap(wrap)
+    .get_height();
+
+//guardando o level e moeda
+ultimo_level = -1;
+ultima_moeda = -1;
+
+
+
+//configs iniciais
+configs_caixa = function()
+{
+    //pegando a posição
+    var _gui = room_to_gui(x, y);
+    x_geral = _gui.x;
+    y_geral = _gui.y;
+    
+    //aplicando o efeito de escala
+    caixa_width = caixa_w * escala_efeito.xscale;
+    caixa_height = (caixa_h + desc_height) * escala_efeito.yscale;
+    
+    //definindo a posição da caixa
+    x_caixa = x_geral - (caixa_width / 2);
+    y_caixa = y_geral - caixa_height;
+}
+
+monta_textos = function()
+{
+    ultimo_level = dados.level_atual;
+    ultima_moeda = global.dados.moeda;
+    var _max = dados.level_atual >= dados.level_max;
+    
+    //valor atual e proximo
+    var _alvo  = dados.soma_em == "" ? id_upgrade : dados.soma_em;
+    var _total = upgrade_valor(_alvo);
+    var _atual = string(_total) + dados.sufixo;
+    var _prox  = string(_total + dados.incremento) + dados.sufixo;
+    
+    //setando o valor de acordo com o level
+    texto_valor = _max
+        ? string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]MAX[/]", _atual)
+        : string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]{1}[/]", _atual, _prox);
+    
+    //level
+    texto_level = string("[cor_upgrade_max]Lv. {0}/{1}[/]", dados.level_atual, dados.level_max);
+    
+    //custo
+    if (dados.custo_base == 0) //gratuito
+    {
+        texto_custo = "[wave][cor_upgrade_compra]Grátis![/]";
+    }
+    else if (_max) //maximo
+    {
+        texto_custo = "[cor_upgrade_compra]MAX![/]";
+    }
+    else //pode comprar ou não
+    {
+        var _custo  = dados.get_custo();
+        var _cor    = global.dados.moeda >= _custo ? "cor_upgrade_compra" : "cor_upgrade_bloqueado";
+        
+        texto_custo = string("[scale, 3][spr_moeda, 0][scale, 1] [{0}]${1}", _cor, formata_numero(_custo));
+    }
+}
 
 //efeitos
-alpha = 0;
-escala_efeito.xscale = .5;
-escala_efeito.yscale = .5;
-destroi = false;
-desenha = true;
-
-
-
-
 efeito_inicia = function()
 {
     if (destroi) return;
     
-    y = lerp(y, ystart - 30, .3);
+    y = lerp(y, ystart - y_dest, .2);
     alpha = lerp(alpha, 1, .08);
+    alpha_desc = lerp(alpha_desc, 1, .08);
     
     escala_efeito.atualiza(1, 1, .2);
 }
@@ -51,137 +138,91 @@ efeito_destroi = function()
     
     y = lerp(y, ystart, .3);
     alpha = lerp(alpha, 0, .15);
+    alpha_desc = lerp(alpha_desc, 0, .5);
     
     escala_efeito.atualiza(0, 0, .2);
     
+    //destruindo
     if (escala_efeito.xscale <= .1) instance_destroy();
 }
 
-
-
-calcula_config_caixa = function()
+efeito_compra = function()
 {
-    var _gui = room_to_gui(x, y);
-    x_geral = _gui.x;
-    y_geral = _gui.y;
-    
-    var _w = 600;
-    
-    //espaço que a descrição vai ocupar
-    wrap = _w - ((margem + 10) * 2);
-    desc_height = scribble(string(dados.descricao))
-        .starting_format("fnt_pixel_outline", c_white)
-        .scale(escala_txt)
-        .wrap(wrap)
-        .get_height();
-    
-    //calculando a altura da caixa
-    var _espacos_fixos = 260;
-    var _h = _espacos_fixos + desc_height;
-    
-    //aplicando o efeito de escala
-    caixa_width = _w * escala_efeito.xscale;
-    caixa_height = _h * escala_efeito.yscale;
-    
-    //definindo a posição da caixa
-    x_caixa = x_geral - (caixa_width / 2);
-    y_caixa = y_geral - caixa_height;
+    escala_efeito.squash(.5);
+    alpha_brilho = .6;
 }
 
-desenha_fundo = function()
+//desenhando a caixa do upgrade
+desenha_caixa = function()
 {
-    draw_set_alpha(alpha);
-    
-    //fundo
-    draw_sprite_stretched(spr_caixa_upgrade, 0, x_caixa, y_caixa, caixa_width, caixa_height); 
-    
-    //seta
-    var _xscale = escala * escala_efeito.xscale;
-    var _yscale = escala * escala_efeito.yscale; 
-    draw_sprite_ext(spr_caixa_upgrade_seta, 0, x_geral, y_geral, _xscale, _yscale, 0, c_white, alpha); 
-    
-    draw_set_alpha(1);
+    draw_sprite_stretched_ext(spr_caixa_upgrade, 0, x_caixa, y_caixa, caixa_width, caixa_height, cor, alpha);
 }
 
+desenha_caixa_brilha = function()
+{
+    if (alpha_brilho > 0)
+    {
+        shader_set(sh_muda_cor);
+        draw_sprite_stretched_ext(spr_caixa_upgrade, 0, x_caixa, y_caixa, caixa_width, caixa_height, c_white, alpha_brilho);
+        shader_reset();
+    }
+}
 
-
+//desenhando o textos 
 desenha_nome = function(_x, _y)
 {
-    scribble_anim_wave(2, .5, .05);
-    
     var _xscale = (escala_txt * escala_efeito.xscale) * 1.5;
     var _yscale = (escala_txt * escala_efeito.yscale) * 1.5;
+    var _texto  = string("[rainbow][wave]{0}[/]", dados.nome);
     
-    //nome
-    var _nome = string("[rainbow][wave]{0}[/]", dados.nome);
-    
-    texto_scribble_ext(_x, _y, _nome, _xscale, _yscale, 1, 1,, alpha,, typist_nome);
+    texto_scribble(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha);
 }
 
 desenha_descricao = function(_x, _y)
 {
-    var _xscale = escala_txt * escala_efeito.xscale;
-    var _yscale = escala_txt * escala_efeito.yscale;
-    
-    //descricao
-    var _desc = string(dados.descricao);
+    var _xscale = escala_txt;
+    var _yscale = escala_txt;
     
     //distancia do wrap
-    texto_scribble_ext(_x, _y, _desc, _xscale, _yscale, 1,,, alpha,, typist_desc, wrap);
+    texto_scribble_ext(_x, _y, dados.descricao, _xscale, _yscale, 1,,, alpha_desc,,, wrap);
 }
 
 desenha_valor = function(_x, _y)
 {
-    var _xscale = escala_txt - .5 * escala_efeito.xscale;
-    var _yscale = escala_txt - .5 * escala_efeito.yscale;
+    var _xscale = (escala_txt - .5) * escala_efeito.xscale;
+    var _yscale = (escala_txt - .5) * escala_efeito.yscale;
     
-    //pegando o sufixo se tiver
-    var _sufixo = dados.sufixo;
-    
-    //pegando o valor atual e o prox
-    var _alvo = dados.soma_em == "" ? id_upgrade : dados.soma_em;
-    var _total = upgrade_valor(_alvo);
-    
-    var _valor_atual = string(_total) + _sufixo;
-    var _prox_valor  = string(_total + dados.incremento) + _sufixo;
-    
-    //setando o valor de acordo com o level
-    var _valor = (dados.level_atual >= dados.level_max)
-        ? string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]MAX[/]", _valor_atual)
-        : string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]{1}[/]", _valor_atual, _prox_valor); 
-    
-    texto_scribble_ext(_x, _y, _valor, _xscale, _yscale, 1, 1,, alpha,, typist_valor);
+    texto_scribble(_x, _y, texto_valor, _xscale, _yscale, 1, 1,, alpha);
 }
 
 desenha_fundo_custo = function(_y)
 {
-    //cor do fundo
-    var _cor = #46467F;
+    var _cor = cor;
     
     //posição do fundo
     var _x1 = x_caixa + margem * escala_efeito.xscale;
     var _x2 = x_caixa + caixa_width - margem * escala_efeito.xscale;
-    var _y2 = y_caixa + caixa_height - 45 * escala_efeito.yscale;
+    var _y2 = y_caixa + caixa_height - espaco_fundo_custo * escala_efeito.yscale;
     
     //aplicando efeito do alpha
-    draw_set_alpha(alpha)
+    draw_set_alpha(alpha - .5)
     draw_rectangle_colour(_x1, _y, _x2, _y2, _cor, _cor, _cor, _cor, 0);
     draw_set_alpha(1)
 }
 
 desenha_level = function(_x, _y)
 {
+    //caixa do level
     var _xscale = escala * escala_efeito.xscale;
     var _yscale = escala * escala_efeito.yscale;
+    
+    draw_sprite_ext(spr_caixa_upgrade_level, 0, _x, _y, _xscale, _yscale, 0, cor, alpha);
+    
+    //level
     var _txt_xscale = escala_txt * escala_efeito.xscale;
     var _txt_yscale = escala_txt * escala_efeito.yscale;
     
-    //sprite da caixa do level
-    draw_sprite_ext(spr_caixa_upgrade_level, 0, _x, _y, _xscale, _yscale, 0, c_white, alpha);
-    
-    var _level = string("[cor_upgrade_max]Lv. {0}/{1}[/]", dados.level_atual, dados.level_max);
-    
-    texto_scribble_ext(_x, _y, _level, _txt_xscale, _txt_yscale, 1, 1,, alpha,, typist_level);
+    texto_scribble(_x, _y, texto_level, _txt_xscale, _txt_yscale, 1, 1,, alpha);
 }
 
 desenha_custo = function(_x, _y)
@@ -189,38 +230,10 @@ desenha_custo = function(_x, _y)
     var _xscale = escala_txt * escala_efeito.xscale;
     var _yscale = escala_txt * escala_efeito.yscale;
     
-    //se for de graça
-    if (dados.custo_base == 0)
-    {
-        var _texto = "[wave][cor_upgrade_compra]Grátis![/]";
-        texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);
-        
-        return;
-    }
-    
-    //se está no level maximo
-    if (dados.level_atual >= dados.level_max)
-    {
-        //desenhando MAX
-        var _texto = "[cor_upgrade_compra]MAX![/]";
-        texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);
-    }
-    //se n esta no level maximo
-    else
-    {
-        var _sprite = "[scale, 3][spr_moeda, 0][scale, 1]";
-        
-        //pegando a cor de acordo com o dinheiro q tenho
-        var _custo = formata_numero(dados.get_custo());
-        var _texto = (global.dados.moeda >= dados.get_custo())
-            ? string("{1} [cor_upgrade_compra]${0}", _custo, _sprite)
-            : string("{1} [cor_upgrade_bloqueado]${0}", _custo, _sprite);
-        
-        //texto do custo
-        texto_scribble_ext(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha,, typist_custo);
-    }
+    texto_scribble(_x, _y, texto_custo, _xscale, _yscale, 1, 1,, alpha);
 }
 
+//desenhando todos os textos juntos
 desenha_conteudo = function()
 {
     //y dos desenhos
@@ -228,32 +241,27 @@ desenha_conteudo = function()
     
     //nome
     desenha_nome(x_geral, _yy);
-    _yy += 40 * escala_efeito.yscale;
+    _yy += espaco_nome * escala_efeito.yscale;
     
     //descricao
     desenha_descricao(x_geral, _yy);
-    _yy += (desc_height + 30) * escala_efeito.yscale;
+    _yy += (desc_height + espaco_desc) * escala_efeito.yscale;
     
     //valor
     desenha_valor(x_geral, _yy);
-    _yy += 40 * escala_efeito.yscale;
+    _yy += espaco_valor * escala_efeito.yscale;
     
     //fundo do custo
     desenha_fundo_custo(_yy);
     
     //level
     desenha_level(x_geral, _yy);
-    _yy += 60 * escala_efeito.yscale;
+    _yy += espaco_level * escala_efeito.yscale;
     
     //custo
-    desenha_custo(x_geral, _yy)
+    desenha_custo(x_geral, _yy);
+    
+    desenha_caixa_brilha();
 }
 
-
-
-desenho = function()
-{
-    calcula_config_caixa();
-    desenha_fundo();
-    desenha_conteudo();
-}
+monta_textos();

@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"sprites_upgrade",
-    "path":"folders/upgrades/sprites_upgrade.yy",
+    "name":"outros",
+    "path":"folders/upgrades/outros.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -20,7 +20,7 @@ luz_player = function(_cam_x, _cam_y)
         var _flick = random_range(-0.01, 0.01);
         
         //dados da iluminação
-        var _alcance = upgrade_valor("alcance_lanterna") / 100;
+        var _alcance = .3 * (1 + upgrade_valor("alcance_lanterna") / 100);
         var _brilho = 1 + _flick;
         var _escala = _alcance + _flick;
         

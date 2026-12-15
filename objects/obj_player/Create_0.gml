@@ -38,45 +38,13 @@ timer_passo = 0;
 
 //variaveis pro mapa pro voo
 grade = noone;
-    
+path = path_add();
+x_inicio = 205;
+y_inicio = y + 5;
+spd_voo = 1.2;
 
 
 
-cria_grade = function()
-{
-    //criando uma grade nova
-    if (grade != noone) mp_grid_destroy(grade);
-    grade = mp_grid_create(0, 0, room_width div 32, room_height div 32, 32, 32);
-    
-    //marcando os blocos
-    for (var i = 0; i < MAX_COLUNAS; i++) 
-    {
-    	for (var j = 0; j < MAX_LINHAS; j++) 
-        {
-        	if (global.blocos_struct[i][j] != "vazio")
-            {
-                var _x = (X_INICIAL + i * BLOCO_WIDTH) div 32;
-                var _y = (Y_INICIAL + j * BLOCO_HEIGHT) div 32;
-                
-                mp_grid_add_cell(grade, _x, _y);
-            }
-        }
-    }
-    
-    //marcando as paredes do tilemap
-    var _tile = layer_tilemap_get_id("Tile_Parede");
-    
-    for (var i = 0; i < room_width div 32; i++) 
-    {
-    	for (var j = 0; j < room_height div 32; j++) 
-        {
-        	if (tilemap_get(_tile, i, j) > 0)
-            {
-                mp_grid_add_cell(grade, i, j);
-            }
-        }
-    }
-}
 
 //metodos de movimento
 inputs = function()
@@ -250,27 +218,38 @@ quebra_bloco = function()
 
 fim_animacao_minerar = function()
 {
-    if (image_index >= image_number - 1)
+    golpe_aplicado = false;
+    
+    //se continuar minerando
+    if (click && picareta.cooldown_atual <= 0)
     {
-        golpe_aplicado = false;
-        
-        //se continuar minerando
-        if (click && picareta.cooldown_atual <= 0)
-        {
-            image_index = 0;
-            picareta.inicia_golpe();
-        }
-        //se parar de minerar
-        else
-        {
-            usando_equip = false;
-            picareta.encerra_golpe();
-            estado = estado_andando;
-            
-            //voltando a velocidade
-            image_speed = 1;
-        }
+        image_index = 0;
+        picareta.inicia_golpe();
     }
+    //se parar de minerar
+    else
+    {
+        usando_equip = false;
+        picareta.encerra_golpe();
+        estado = estado_andando;
+        
+        //voltando a velocidade
+        image_speed = 1;
+    }
+}
+
+cancela_mineracao = function()
+{
+    //resetando a picareta
+    with (picareta)
+    {
+        encerra_golpe();
+        cooldown_atual = 0;
+    }
+    
+    usando_equip = false;
+    golpe_aplicado = false;
+    image_speed = 1;
 }
 
 //metodos de estado
@@ -320,13 +299,31 @@ estado_minerando = function()
     
     //quebrando o bloco
     quebra_bloco();
+}
+
+estado_voando = function()
+{
+    cancela_mineracao();
+        
+    define_sprite(spr_player_idle_front, spr_player_idle_side, spr_player_idle_back);
+    ajusta_direcao();
     
-    //no fim da animação, sai do estado
-    fim_animacao_minerar();
+    //fica parado
+    hspd = 0;
+    vspd = 0;
+    
+    //ao chegar no destino
+    if (path_position >= 1)
+    {
+        path_end();
+        estado = estado_parado;
+    }
 }
 
 estado_desmaio = function()
 {
+    cancela_mineracao();
+    
     //fica parado
     hspd = 0;
     vspd = 0;
@@ -335,14 +332,8 @@ estado_desmaio = function()
     define_sprite(spr_player_idle_front, spr_player_idle_side, spr_player_idle_back);
     image_angle = lerp(image_angle, 90, .1);
     
+    //rodando o tempo de desmaio
     tempo_desmaio++;
-    
-    //resetando a picareta
-    if (instance_exists(picareta))
-    {
-        picareta.encerra_golpe();
-        picareta.cooldown_atual = 0;
-    }
     
     //qnd o tempo passar, rola a transição
     if (tempo_desmaio >= 1.5 * FPS)
@@ -351,13 +342,11 @@ estado_desmaio = function()
     }
 }
 
-estado_voando = function()
-{
-    
-}
-
 estado_transicao = function()
 {
+    cancela_mineracao();
+    path_end();
+    
     define_sprite(spr_player_idle_front, spr_player_idle_side, spr_player_idle_back);
     
     //fica parado
@@ -373,6 +362,7 @@ estado_transicao = function()
 
 estado_desativado = function()
 {
+    cancela_mineracao();
     define_sprite(spr_player_idle_front, spr_player_idle_side, spr_player_idle_back);
     hspd = 0;
     vspd = 0; 
@@ -380,6 +370,7 @@ estado_desativado = function()
 
 #region Outros Métodos
     
+    //stamina
     perde_itens = function()
     {
         //drops saindo do player
@@ -402,7 +393,6 @@ estado_desativado = function()
         obj_hud_mochila.peso_atual = 0;
     }
     
-    //stamina
     efeito_stamina = function()
     {
         //se estiver fora da mina, recarrega a stamina
@@ -422,9 +412,12 @@ estado_desativado = function()
             //estamina acabou
             if (global.dados.stamina_atual <= 0)
             {
-                //indo pro estado de desmaio
                 if (estado != estado_desmaio)
                 {
+                    //tirando o path do voo
+                    path_end();
+                    
+                    //indo pro estado de desmaio
                     estado = estado_desmaio;
                     tempo_desmaio = 0;
                     
@@ -483,16 +476,10 @@ estado_desativado = function()
             image_xscale = 1;
             image_yscale = 1;
             image_angle = 0;
-            usando_equip = false;
-            golpe_aplicado = false;
             tempo_desmaio = 0;
             
-            //resetando a picareta
-            if (instance_exists(picareta))
-            {
-                picareta.encerra_golpe();
-                picareta.cooldown_atual = 0;
-            }
+            //resetando picareta
+            cancela_mineracao();
             
             //garatindo seu estado
             estado = estado_parado;
@@ -592,6 +579,61 @@ estado_desativado = function()
         if (keyboard_check_pressed(ord("E")))
         {
             _alvo.acao();
+        }
+    }
+    
+    //voltar pra vila
+    cria_grade = function()
+    {
+        //criando uma grade nova
+        if (grade != noone) mp_grid_destroy(grade);
+        grade = mp_grid_create(0, 11, room_width div 32, room_height div 32, 32, 32);
+        
+        //marcando os blocos
+        for (var i = 0; i < MAX_COLUNAS; i++) 
+        {
+        	for (var j = 0; j < MAX_LINHAS; j++) 
+            {
+            	if (global.blocos_struct[i][j] != "vazio")
+                {
+                    var _x = (X_INICIAL + i * BLOCO_WIDTH) div 32;
+                    var _y = (Y_INICIAL + j * BLOCO_HEIGHT) div 32;
+                    
+                    mp_grid_add_cell(grade, _x, _y);
+                }
+            }
+        }
+        
+        //marcando as paredes do tilemap
+        var _tile = layer_tilemap_get_id("Tile_Parede");
+        
+        for (var i = 0; i < room_width div 32; i++) 
+        {
+        	for (var j = 0; j < room_height div 32; j++) 
+            {
+            	if (tilemap_get(_tile, i, j) > 0)
+                {
+                    mp_grid_add_cell(grade, i, j);
+                }
+            }
+        }
+    }
+    
+    volta_inicio = function()
+    {
+        cancela_mineracao();
+        
+        //criando a grade
+        cria_grade();
+        
+        //criando o caminho do sapo até o inicio da vila pela grade
+        var _caminho_existe = mp_grid_path(grade, path, x, y, x_inicio, y_inicio, false);
+        
+        //iniciando o caminho
+        if (_caminho_existe)
+        {
+            path_start(path, spd_voo, path_action_stop, true);
+            estado = estado_voando;
         }
     }
     

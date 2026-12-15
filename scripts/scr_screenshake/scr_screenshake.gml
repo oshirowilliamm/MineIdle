@@ -1,7 +1,12 @@
 function screenshake(_shake)
 {
-    if (!instance_exists(obj_screenshake)) exit;
+    //se n existe, cria
+    if (!instance_exists(obj_screenshake))
+    {
+        instance_create_depth(0, 0, -9999, obj_screenshake);
+    }
     
+    //colocando o valor do shake
     with (obj_screenshake) 
     {
         if (_shake > shake)

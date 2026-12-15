@@ -1,0 +1,2 @@
+escala = 1;
+alpha = .4;

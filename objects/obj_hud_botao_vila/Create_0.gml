@@ -1,4 +1,5 @@
 escala = new efeito_escala();
+texto = "Voltar";
 hover = false;
 
 
@@ -16,6 +17,29 @@ player_desmaio = function()
     return false;
 }
 
+click = function()
+{
+    with (obj_player) 
+    {
+        //voando
+    	if (estado != estado_voando)
+        {
+            volta_inicio();
+        }
+        //cancelando
+        else
+        {
+            path_end();
+            estado = estado_parado;
+        }
+    }
+    
+    //efeitos
+    escala.squash(.8, .8);
+    
+    //som
+    toca_som(snd_click, .1);
+}
 
 selecao = function(_x, _y, _xscale, _yscale)
 {
@@ -36,10 +60,7 @@ selecao = function(_x, _y, _xscale, _yscale)
         //voltando pra vila
         if (global.mouse_pressed)
         {
-            cria_transicao(rm_vila);
-            
-            //som
-            toca_som(snd_click, .1);
+            click();
         }
     }
     else
@@ -59,11 +80,13 @@ desenha_botao_vila = function()
     var _xscale = global.escala_hud * escala.xscale;
     var _yscale = global.escala_hud * escala.yscale;
     
+    texto = obj_player.estado != obj_player.estado_voando ? "Voltar" : "Cancelar"; 
+    
     //fundo
     draw_sprite_ext(spr_caixa_vila, 0, _x, _y, _xscale, _yscale, 0, c_white, 1);
     
     //simbolo da vila
-    texto_scribble(_x, _y - 8, "Voltar", 2 * escala.xscale, 2 * escala.yscale, 1, 1);
+    texto_scribble(_x, _y - 8, texto, 2 * escala.xscale, 2 * escala.yscale, 1, 1);
     
     selecao(_x, _y, _xscale, _yscale);
 }

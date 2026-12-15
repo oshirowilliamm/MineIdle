@@ -152,7 +152,7 @@ digerindo = function()
     timer_digestao++;
     
     //lesma cagando
-    if (!avisou && timer_digestao >= tempo_digestao - 20)
+    if (!avisou && timer_digestao >= tempo_digestao - 19)
     {
         with (obj_lesma) 
         {

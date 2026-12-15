@@ -12,6 +12,7 @@ global.debug = false;
 //transicao
 global.transicao = false;
 #macro EM_TRANSICAO if (global.transicao) exit
+#macro EM_DESCOBRINDO if (instance_exists(obj_transicao) && obj_transicao.estado == obj_transicao.estado_descobrindo) exit
 
 
 //save

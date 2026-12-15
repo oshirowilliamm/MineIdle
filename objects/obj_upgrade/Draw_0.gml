@@ -1,2 +1,3 @@
-desenha_conexao();
+EM_DESCOBRINDO
+
 desenha_upgrade();
