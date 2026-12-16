@@ -17,8 +17,8 @@ if (y >= y_dest)
         escala.squash(1.5, .5);
         
         //efeito de texto voador
-        var _x = x_mochila + 180;
-        var _y = y_mochila + 10;
+        var _x = x_mochila + 120;
+        var _y = y_mochila + 30;
         
         //se n tem texto, cria um novo
         if (!instance_exists(texto_voador))

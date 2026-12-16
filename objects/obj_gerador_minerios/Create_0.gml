@@ -33,7 +33,7 @@ for (var i = 0; i < MAX_COLUNAS; i++)
 pega_chances = function(_minerio)
 {
     var _upgrade_minerio1 = 1 + upgrade_valor("mais_minerios") / 100;
-    var _upgrade_minerio2 = 1 + (upgrade_valor("mais_minerios") * 10) / 100;
+    var _upgrade_minerio2 = 1 + (upgrade_valor("mais_minerios") * 5) / 100;
     var _upgrade_cristal = 1 + upgrade_valor("mais_cristais") / 100;
     
     //chances dos minerios e cristal

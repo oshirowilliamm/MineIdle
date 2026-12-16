@@ -1,5 +1,7 @@
 escala = new efeito_escala();
 
+stamina_max = global.stamina_max;
+
 //stamina que vai ser mostrada
 stamina_desenhada = 0;
 
@@ -33,6 +35,12 @@ player_desmaio = function()
     }
     
     return false;
+}
+
+//checa o valor maximo da stamina o tempo todo
+checa_stamina_max = function()
+{
+    stamina_max = global.stamina_max * (1 + upgrade_valor("stamina") / 100);
 }
 
 //efeitos
@@ -94,8 +102,8 @@ recupera_stamina = function()
     escala.squash(1.2, 1.3);
     
     //recupera 10% de stamina
-    var _porc = upgrade_valor("stamina") * .1;
-    global.dados.stamina_atual = min(global.dados.stamina_atual + _porc, upgrade_valor("stamina"));
+    var _porc = stamina_max * .1;
+    global.dados.stamina_atual = min(global.dados.stamina_atual + _porc, stamina_max);
 }
 
 //desenho da stamina
@@ -113,7 +121,7 @@ infos = function(_xbar, _ybar, _width)
         
         //pegando o valor
         var _stamina_atual  = formata_numero(round(global.dados.stamina_atual));
-        var _stamina_max    = formata_numero(upgrade_valor("stamina"));
+        var _stamina_max    = formata_numero(stamina_max);
         var _texto = string("[wheel]{0} / {1}[/]", _stamina_atual, _stamina_max);
         
         //texto
@@ -128,7 +136,7 @@ desenha_stamina = function()
     
     //pegando valor da stamina descendo em blocos
     var _blocos     = ceil(global.dados.stamina_atual / 5);
-    var _stamina    = _blocos * 5 / upgrade_valor("stamina");
+    var _stamina    = _blocos * 5 / stamina_max;
     stamina_desenhada = lerp(stamina_desenhada, _stamina, .1);
     
     //efeitos

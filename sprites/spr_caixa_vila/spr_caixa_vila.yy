@@ -44,8 +44,8 @@
   },
   "origin":4,
   "parent":{
-    "name":"outros",
-    "path":"folders/hud/outros.yy",
+    "name":"botao_voltar",
+    "path":"folders/hud/botao_voltar.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

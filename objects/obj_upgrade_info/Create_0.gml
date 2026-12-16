@@ -100,7 +100,7 @@ monta_textos = function()
         : string("[delay, 500][c_ltgray]{0} -> [/][cor_upgrade_compra]{1}[/]", _atual, _prox);
     
     //level
-    texto_level = string("[cor_upgrade_max]Lv. {0}/{1}[/]", dados.level_atual, dados.level_max);
+    texto_level = string("[cor_upgrade_max]{0} / {1}[/]", dados.level_atual, dados.level_max);
     
     //custo
     if (dados.custo_base == 0) //gratuito

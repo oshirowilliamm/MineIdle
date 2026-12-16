@@ -54,7 +54,7 @@ depth = -99999;
 
     //quanto o turbo soma nos upgrades de velocidade e lanterna
     turbo_velocidade    = 200;
-    turbo_lanterna      = 150;
+    turbo_lanterna      = 400;
 
     //guardando o estado anterior pra só agir quando mudar
     noclip_anterior     = false;

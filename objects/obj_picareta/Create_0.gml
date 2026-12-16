@@ -9,12 +9,19 @@ cooldown_atual = 0;
 
 //controles para o bloco e o seletor
 bloco = noone;
+alvos = [];
+
+//variaveis do seletor
 seletor = noone;
+x_sel = 0;
+y_sel = 0;
+xscale_sel = 0;
+yscale_sel = 0;
 
 
 
 
-//metodos auxiliares
+//metodos visuais
 segue_player = function()
 {
     if (instance_exists(dono))
@@ -71,9 +78,93 @@ define_sprite = function()
     }
 }
 
+//pegando os blocos que vou minerar
+adiciona_alvo = function(_x, _y)
+{
+    var _bloco = instance_position(_x, _y, obj_minerio);
+    
+    if (_bloco != noone)
+    {
+        //colocando o bloco da lista de alvos
+        array_push(alvos, _bloco);
+    }   
+}
+
+primeiro_bloco = function(_pos, _inicial, _quantidade)
+{
+    //calculo do centro do primeiro bloco de um grupo, com a mira no centro
+    var _mira = (_pos - _inicial) / BLOCO_WIDTH + .5;
+    var _casa = round(_mira - _quantidade / 2); 
+    
+    return _inicial + _casa * BLOCO_WIDTH;
+}
+
+define_alvos = function(_x, _y, _dir)
+{   
+    var _dx = lengthdir_x(1, _dir);
+    var _dy = lengthdir_y(1, _dir);
+    
+    var _colunas, _linhas, _x1, _y1;
+    
+    //mirando para os lados
+    if (abs(_dx) > abs(_dy))
+    {
+        _colunas = global.picareta.profundidade;
+        _linhas  = global.picareta.largura;
+        
+        //esquerda
+        if (_dx < 0)
+        {
+            _x1 = bloco.x - (_colunas - 1) * BLOCO_WIDTH;
+        }
+        //direita
+        else
+        {
+            _x1 = bloco.x;
+        }
+        
+        _y1 = primeiro_bloco(_y, Y_INICIAL, _linhas);
+    }
+    //mirando para cima ou baixo
+    else
+    {
+        _colunas = global.picareta.largura;
+        _linhas  = global.picareta.profundidade;
+        
+        _x1 = primeiro_bloco(_x, X_INICIAL, _colunas);
+        
+        //cima
+        if (_dy < 0) 
+        {
+            _y1 = bloco.y - (_linhas - 1) * BLOCO_HEIGHT;
+        }
+        //baixo
+        else
+        {
+            _y1 = bloco.y;
+        }
+    }
+    
+    //pegando os blocos do retângulo
+    for (var i = 0; i < _colunas; i++)
+    {
+        for (var j = 0; j < _linhas; j++)
+        {
+            adiciona_alvo(_x1 + i * BLOCO_WIDTH, _y1 + j * BLOCO_HEIGHT);
+        }
+    }
+    
+    //seletor cobrindo o retângulo
+    xscale_sel = (_colunas - 1) * BLOCO_WIDTH;
+    yscale_sel = (_linhas - 1) * BLOCO_HEIGHT;
+    x_sel = _x1 + xscale_sel / 2;
+    y_sel = _y1 + yscale_sel / 2;
+}
+
 linha_mineracao = function()
 {
     bloco = noone;
+    alvos = [];
     
     //pegando a distancia da linha
     var _dir = point_direction(dono.x, dono.yy, mouse_x, mouse_y);
@@ -92,6 +183,7 @@ linha_mineracao = function()
         if (_bloco != noone)
         {
             bloco = _bloco;
+            define_alvos(_x, _y, _dir);
             break;
         }
     }
@@ -101,6 +193,7 @@ linha_mineracao = function()
     linha_y = _y;
 }
 
+//metodos de iniciação e encerramento do golpe
 inicia_golpe = function()
 {
     visible = true;
@@ -111,8 +204,8 @@ encerra_golpe = function()
     visible = false;
 }
 
-//metodos de mineração
-efeito_numero = function(_dano, _critico)
+//efeito
+efeito_numero = function(_bloco, _dano, _critico)
 {
     var _variaveis = {};
     
@@ -140,32 +233,18 @@ efeito_numero = function(_dano, _critico)
     
     //criando o numero
     var _random = choose(-3, -2, 2, 3);
-    var _x = bloco.x + _random;
-    var _y = bloco.y - 10 + _random;
+    var _x = _bloco.x + _random;
+    var _y = _bloco.y - 10 + _random;
     
     instance_create_depth(_x, _y, -9999, obj_efx_numero_dano, _variaveis);
 }
 
+//upgrade
 critico = function()
 {
     //se aconteceu o critico, retorna true ou false
     return random(100) < upgrade_valor("chance_critico");
     //return random(100) < 100;
-}
-
-calcula_dano = function(_critico)
-{
-    //calculando o dano
-    var _upgrade = 1 + upgrade_valor("dano_picareta") / 100;
-    var _dano = global.picareta.dano * _upgrade;
-    
-    //se tiver critico, recalcula o dano
-    if (_critico)
-    {
-        _dano *= 2;
-    }
-    
-    return ceil(_dano);
 }
 
 stamina_critico = function(_critico)
@@ -181,56 +260,77 @@ stamina_critico = function(_critico)
     }
 }
 
-aplica_golpe = function()
+//metodos de mineração
+calcula_dano = function(_critico)
 {
-    if (global.dados.stamina_atual > 0)
+    //calculando o dano
+    var _upgrade = 1 + upgrade_valor("dano_picareta") / 100;
+    var _dano = global.picareta.dano * _upgrade;
+    
+    //se tiver critico, recalcula o dano
+    if (_critico)
     {
-        //dando dano
-        if (bloco)
-        {
-            //se tem a picareta necessária pra quebrar 
-            if (global.nivel_picareta >= bloco.dados.picareta)
-            {
-                //pegando o dano e o critico
-                var _critico = critico();
-                var _dano = calcula_dano(_critico);
-                
-                //aplicando dano
-                bloco.recebe_dano(_dano, _critico);
-                
-                //critico stamina
-                stamina_critico(_critico);
-                
-                //efeito de numero
-                if (!bloco.explosivo)
-                {
-                    efeito_numero(formata_numero(_dano), _critico);
-                }
-            }
-            //se n tem
-            else
-            {
-                //da 0 de dano
-                bloco.recebe_dano(0, false);
-                
-                //efeito do aviso
-                var _x = obj_player.x;
-                var _y = obj_player.yy - 20;
-                var _struct = {texto: "Preciso de uma picareta melhor!"};
-                
-                if (!instance_exists(obj_efx_mensagem))
-                {
-                    instance_create_depth(_x, _y, -9999, obj_efx_mensagem, _struct);
-                }
-            }
-        }
+        _dano *= 2;
+    }
+    
+    return ceil(_dano);
+}
+
+golpeia_bloco = function(_bloco)
+{
+    if (!instance_exists(_bloco)) return;
+    
+    //se tem a picareta necessária pra quebrar
+    if (global.nivel_picareta >= _bloco.dados.picareta)
+    {
+        //pegando o dano e o critico
+        var _critico = critico();
+        var _dano = calcula_dano(_critico);
         
-        //aplicando o cooldown
-        cooldown_atual = global.picareta.cooldown;
+        //aplicando dano
+        _bloco.recebe_dano(_dano, _critico);
+        
+        //critico stamina
+        stamina_critico(_critico);
+        
+        //efeito de numero (n tem no bloco explosivo)
+        if (!_bloco.explosivo)
+        {
+            efeito_numero(_bloco, formata_numero(_dano), _critico);
+        }
+    }
+    //se n tem
+    else
+    {
+        //da 0 de dano
+        _bloco.recebe_dano(0, false);
+        
+        //efeito do aviso
+        var _x = obj_player.x;
+        var _y = obj_player.yy - 20;
+        var _struct = {texto: "Preciso de uma picareta melhor!"};
+        
+        if (!instance_exists(obj_efx_mensagem))
+        {
+            instance_create_depth(_x, _y, -9999, obj_efx_mensagem, _struct);
+        }
     }
 }
 
-//metodos de selecao
+aplica_golpe = function()
+{
+    //rodando a lista de blocos
+    for (var i = 0; i < array_length(alvos); i++) 
+    {
+        //aplicando o golpe em cada bloco da lista
+    	golpeia_bloco(alvos[i]);
+    }
+    
+    //ativando cooldown
+    cooldown_atual = global.picareta.cooldown;
+}   
+
+//metodos de selecao    
 meu_seletor = function()
 {
     //se existe o bloco
@@ -243,8 +343,10 @@ meu_seletor = function()
         }
         
         //atualizando a posição do seletor
-        seletor.x = bloco.x;
-        seletor.y = bloco.y;
+        seletor.x = x_sel;
+        seletor.y = y_sel;
+        seletor.image_xscale = 1 + xscale_sel / sprite_get_width(spr_seletor);
+        seletor.image_yscale = 1 + yscale_sel / sprite_get_height(spr_seletor);
         
         //destroi se o bloco explosivo esta explodindo
         if (bloco.explosivo)

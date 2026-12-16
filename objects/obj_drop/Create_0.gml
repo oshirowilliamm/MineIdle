@@ -15,7 +15,7 @@ grav = .3;
 flutuando = false;
 
 //variaveis de coleta
-raio_player = upgrade_valor("alcance_coleta");
+raio_player = 20 * (1 + upgrade_valor("alcance_coleta") / 100);
 raio_coleta = 10;
 tempo_andar = 30;
 timer_andar = tempo_andar;

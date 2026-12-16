@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"outros",
-    "path":"folders/hud/outros.yy",
+    "name":"moeda",
+    "path":"folders/hud/moeda.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

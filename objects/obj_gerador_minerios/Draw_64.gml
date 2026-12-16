@@ -1,1 +1,1 @@
-//desenha_debug_porcentagens();
+desenha_debug_porcentagens();

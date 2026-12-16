@@ -9,15 +9,11 @@ function cria_minerio(_info) constructor
     peso            = _info[$ "peso"] ?? 1;
     vida            = _info[$ "vida"] ?? 0;
     tempo_refina    = _info[$ "tempo_refina"] ?? 0;
-    tem_upgrade     = _info[$ "tem_upgrade"] ?? true;
     picareta        = _info[$ "picareta"] ?? 0;
     
     //calcula o valor de venda
     static get_valor = function()
     {
-        //se n recebe upgrade, retorna o valor base
-        if (!tem_upgrade) return valor;
-        
         //valor com upgrade
         return valor * (1 + upgrade_valor("valor_minerio") / 100);
     }
@@ -37,7 +33,6 @@ global.minerios =
         valor:          2,
         peso:           1,
         vida:           50,
-        tem_upgrade:    false
     }),
     
     b1_rocha1: new cria_minerio(

@@ -2,7 +2,7 @@ escala = new efeito_escala();
 
 //posição do fundo
 margem = 20;
-width = 220;
+width = 250;
 height = 120;
 x = margem;
 y = margem;
@@ -11,8 +11,8 @@ y = margem;
 x_sprite = x + 50;
 x_moeda = x + width - margem - 10;
 y_moeda = y + height / 2 - 7;
-xscale = 1.5 * escala.xscale;
-yscale = 1.5 * escala.yscale;
+xscale = 2 * escala.xscale;
+yscale = 2 * escala.yscale;
 
 //efeito do texto
 texto_desenhado = noone;
@@ -54,7 +54,7 @@ efeitos = function()
     if (!instance_exists(texto_desenhado))
     {
         texto_desenhado = instance_create_depth(_x, _y, depth, obj_efx_numero_somando);
-        texto_desenhado.scale = 1.5;
+        texto_desenhado.scale = 2;
         total_desenhado = 0;
     }   
     

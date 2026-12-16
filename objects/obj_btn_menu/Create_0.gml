@@ -22,7 +22,7 @@ selecao = function()
         
         case "Novo Jogo":
             new_game();
-            cria_transicao(rm_vila);
+            cria_transicao(rm_mina);
         break;
         
         case "Opções":

@@ -41,7 +41,7 @@ grade = noone;
 path = path_add();
 x_inicio = 205;
 y_inicio = 280;
-spd_voo = 1.2;
+spd_voo = 2;
 
 
 
@@ -53,7 +53,7 @@ inputs = function()
     right   = keyboard_check(ord("D"));
     up      = keyboard_check(ord("W"));
     down    = keyboard_check(ord("S"));
-    click   = mouse_check_button(mb_left);
+    click   = upgrade_valor("inicio") > 0 ? global.mouse_hold : global.mouse_pressed;
 }
 
 som_passo = function()
@@ -398,7 +398,7 @@ estado_desativado = function()
         //se estiver fora da mina, recarrega a stamina
         if (!array_contains(global.rooms_mina, room))
         {
-            global.dados.stamina_atual = upgrade_valor("stamina");
+            global.dados.stamina_atual = global.stamina_max * (1 + upgrade_valor("stamina") / 100);
         }
         //se estiver na mina
         else

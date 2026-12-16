@@ -4,7 +4,12 @@ if (array_contains(global.rooms_mina, room))
 {
     instance_create_layer(0, 0, "HUD", obj_hud_stamina);
     instance_create_layer(0, 0, "HUD", obj_hud_mochila);
-    instance_create_layer(0, 0, "HUD", obj_hud_botao_vila);
+    
+    //so cria com o upgrade
+    if (upgrade_valor("botao_voltar") > 0)
+    {
+        instance_create_layer(0, 0, "HUD", obj_hud_botao_vila);
+    }
 }
 //na vila
 else
