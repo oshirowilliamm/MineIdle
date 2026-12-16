@@ -48,7 +48,7 @@ function texto_scribble_ext(_x, _y, _texto, _xscale = 2, _yscale = _xscale, _hal
 function formata_numero(_valor)
 {
     //sufixos
-    static _sufixos = ["", "K", "M", "B", "T", "QD"];
+    static _sufixos = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
     
     var _num = _valor;
     var _sufixo_atual = 0;

@@ -40,7 +40,7 @@ timer_passo = 0;
 grade = noone;
 path = path_add();
 x_inicio = 205;
-y_inicio = y + 5;
+y_inicio = 280;
 spd_voo = 1.2;
 
 

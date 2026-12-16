@@ -23,7 +23,7 @@ if (y >= y_dest)
         //se n tem texto, cria um novo
         if (!instance_exists(texto_voador))
         {
-            texto_voador = instance_create_depth(_x, _y, -9999, obj_efx_texto_mochila);
+            texto_voador = instance_create_depth(_x, _y, -9999, obj_efx_numero_somando);
             texto_voador.scale = 3;
             peso_voador  = 0;
         }
