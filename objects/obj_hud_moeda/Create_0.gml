@@ -1,7 +1,25 @@
 escala = new efeito_escala();
+
+//posição do fundo
+margem = 20;
+width = 220;
+height = 120;
+x = margem;
+y = margem;
+
+//posição da moeda
+x_sprite = x + 50;
+x_moeda = x + width - margem - 10;
+y_moeda = y + height / 2 - 7;
+xscale = 1.5 * escala.xscale;
+yscale = 1.5 * escala.yscale;
+
+//efeito do texto
+texto_desenhado = noone;
+total_desenhado = 0;
 dinheiro_desenhada = global.dados.moeda;
 dinheiro_anterior = global.dados.moeda;
-dinheiro_cor = c_white;
+
 
 
 
@@ -19,35 +37,43 @@ player_desmaio = function()
     return false;
 }
 
-
 efeitos = function()
 {
-    var _valor_real = global.dados.moeda;
-    var _valor_anterior = dinheiro_anterior;
+    var _diferenca = global.dados.moeda - dinheiro_anterior;
     
-    //checando se ganhou ou perder moeda
-    if (_valor_real != _valor_anterior)
+    //se n mudou, n faz nada
+    if (_diferenca == 0) return;
+    
+    dinheiro_anterior = global.dados.moeda;
+    
+    //posição do efeito
+    var _x = x + width + margem;
+    var _y = y + height - 25;
+    
+    //criando o efeito 
+    if (!instance_exists(texto_desenhado))
     {
-        //se ganhou
-        if (_valor_real > _valor_anterior)
-        {
-            dinheiro_cor = cor_positivo;
-            escala.squash(1.5, 1.5);
-        }
-        //se perdeu
-        else
-        {
-            dinheiro_cor = cor_negativo;
-            escala.squash(.8, .8);
-        }
-        
-        //atualizando o valor anterior
-        dinheiro_anterior = _valor_real;       
-    }
+        texto_desenhado = instance_create_depth(_x, _y, depth, obj_efx_numero_somando);
+        texto_desenhado.scale = 1.5;
+        total_desenhado = 0;
+    }   
     
-    //retornando os efeitos
-    escala.retorna();
-    dinheiro_cor = merge_colour(dinheiro_cor, c_white, .07);
+    //zerando o total se mudar o sinal
+    if (sign(_diferenca) != sign(total_desenhado)) total_desenhado = 0;
+    
+    //aplicando a diferenca
+    total_desenhado += _diferenca;
+    
+    //sinal e cor
+    var _sinal = total_desenhado > 0 ? "+" : "-";
+    var _cor   = total_desenhado > 0 ? cor_positivo : cor_negativo;
+    
+    //dados do efeito
+    texto_desenhado.texto = _sinal + formata_numero(abs(total_desenhado));
+    texto_desenhado.cor   = _cor;
+    texto_desenhado.tempo = 60;
+    texto_desenhado.timer = texto_desenhado.tempo;
+    texto_desenhado.pop();
 }
 
 desenha_moeda = function()
@@ -57,31 +83,19 @@ desenha_moeda = function()
     //efeitos
     efeitos();
     
-    //posição do fundo
-    var _margem = 10;
-    var _w = 250;
-    var _h = 120;
-    var _x = _margem;
-    var _y = _margem;
-    
-    //posição da moeda
-    var _xitem = _x + 30;
-    var _yitem = _y + _h / 2 - 7;
-    var _xscale = 2 * escala.xscale;
-    var _yscale = 2 * escala.yscale;
-    
     //desenhando fundo
-    draw_sprite_stretched(spr_caixa_gui, 0, _x, _y, _w, _h);
+    draw_sprite_stretched(spr_caixa_gui, 0, x, y, width, height);
     
-    //desenhando dinheiro
-    //efeito suave
-    dinheiro_desenhada = lerp(dinheiro_desenhada, global.dados.moeda, .1);
+    //efeito suave só quando o efeito sumir
+    if (!instance_exists(texto_desenhado))
+    {
+        dinheiro_desenhada = lerp(dinheiro_desenhada, global.dados.moeda, .05);
+    }
     
     //sprite de moeda
-    var _sprite = "[scale, 2][spr_moeda, 0][scale, 1]";
+    draw_sprite_ext(spr_moeda, 0, x_sprite, y_moeda - 2, 2 * xscale, 2 * yscale, 0, c_white, 1);
     
     //texto com formatação de moeda
-    var _texto = string("{1} ${0}", formata_numero(dinheiro_desenhada), _sprite)
-    
-    texto_scribble(_xitem, _yitem, _texto, _xscale, _yscale,, 1, dinheiro_cor);
+    var _texto = string("${0}", formata_numero(dinheiro_desenhada));
+    texto_scribble(x_moeda, y_moeda, _texto, xscale, yscale, 2, 1);
 }

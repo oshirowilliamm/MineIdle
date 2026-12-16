@@ -16,6 +16,7 @@ timer = tempo;
 
 //texto
 texto = "";
+cor = c_white;
 
 
 
@@ -28,6 +29,14 @@ reinicia = function(_x, _y)
     
     //efeito
     vspd = -5;
+    timer = tempo;
+    image_alpha  = 1;
+    image_xscale = scale * 1.4;
+    image_yscale = image_xscale;
+}
+
+pop = function()
+{
     timer = tempo;
     image_alpha  = 1;
     image_xscale = scale * 1.4;

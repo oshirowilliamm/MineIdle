@@ -263,7 +263,7 @@ desenha_upgrade = function()
     draw_sprite_ext(spr_upgrade, dados.sprite, x, y_efeito, _xscale, _yscale, 0, c_white, alpha);
     
     //desenhando o efeito de brilho
-    if (alpha_brilho > 0)
+    if (alpha_brilho > .1)
     {
         shader_set(sh_muda_cor);
         draw_sprite_ext(sprite_index, image_index, x, y_efeito, _xscale, _yscale, image_angle, c_white, alpha_brilho);

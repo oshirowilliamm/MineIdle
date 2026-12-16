@@ -1,13 +1,13 @@
 {
   "$GMObject":"",
-  "%Name":"obj_efx_texto_mochila",
+  "%Name":"obj_efx_numero_somando",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":64,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_efx_texto_mochila",
+  "name":"obj_efx_numero_somando",
   "overriddenProperties":[],
   "parent":{
     "name":"textos",

@@ -116,7 +116,7 @@ monta_textos = function()
         var _custo  = dados.get_custo();
         var _cor    = global.dados.moeda >= _custo ? "cor_upgrade_compra" : "cor_upgrade_bloqueado";
         
-        texto_custo = string("[scale, 3][spr_moeda, 0][scale, 1] [{0}]${1}", _cor, formata_numero(_custo));
+        texto_custo = string("[scale, 2][spr_moeda, 0][scale, 1] [{0}]${1}", _cor, formata_numero(_custo));
     }
 }
 
@@ -160,7 +160,7 @@ desenha_caixa = function()
 
 desenha_caixa_brilha = function()
 {
-    if (alpha_brilho > 0)
+    if (alpha_brilho > .1)
     {
         shader_set(sh_muda_cor);
         draw_sprite_stretched_ext(spr_caixa_upgrade, 0, x_caixa, y_caixa, caixa_width, caixa_height, c_white, alpha_brilho);
