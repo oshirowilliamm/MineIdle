@@ -74,22 +74,22 @@ global.upgrades =
     stamina: new cria_upgrade(
     {
         nome:           "Estamina I",
-        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]50%[/]",
+        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]10%[/]",
         sprite:         1,
-        custo_base:     20,
+        custo_base:     15,
         valor_base:     0,
-        incremento:     50,
+        incremento:     10,
         sufixo:         "%"
     }),
     
     stamina2: new cria_upgrade(
     {
         nome:           "Estamina II",
-        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]100%[/]",
+        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]50%[/]",
         sprite:         1,
         custo_base:     1200,
         valor_base:     0,
-        incremento:     100,
+        incremento:     50,
         sufixo:         "%",
         soma_em:        "stamina"
     }),
@@ -112,7 +112,7 @@ global.upgrades =
         descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]20%[/]",
         sprite:         7,
         cristal:        "b1_cristal",
-        custo_cristal:  20,
+        custo_cristal:  10,
         level_max:      1,
         valor_base:     100,
         incremento:     20,
@@ -167,7 +167,7 @@ global.upgrades =
         nome:           "Mochila I",
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]20kg[/]",
         sprite:         2,
-        custo_base:     20,
+        custo_base:     15,
         valor_base:     30,
         incremento:     20,
         sufixo:         "kg"
@@ -201,8 +201,8 @@ global.upgrades =
     {
         nome:           "Ímã de Coleta",
         descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]50%[/]",
-        sprite:         9,
-        custo_base:     40,
+        sprite:         10,
+        custo_base:     25,
         valor_base:     0,
         incremento:     50,
         sufixo:         "%"
@@ -213,7 +213,7 @@ global.upgrades =
         nome:           "Lanterna",
         descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]80%[/]",
         sprite:         5,
-        custo_base:     40,
+        custo_base:     25,
         level_max:      3,
         valor_base:     0,
         incremento:     80,
@@ -240,7 +240,7 @@ global.upgrades =
         nome:           "Dano da Picareta I",
         descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/]",
         sprite:         3,
-        custo_base:     35,
+        custo_base:     25,
         valor_base:     0,
         incremento:     50,
         sufixo:         "%"
@@ -331,7 +331,7 @@ global.upgrades =
         nome:           "Cristais!!",
         descricao:      "Desbloqueia o [cor_b1_cristal]Cristal Pererita[/] na mina",
         sprite:         8,  
-        custo_base:     60,
+        custo_base:     50,
         level_max:      1,
         aumento_custo:  1,
         valor_base:     0,
@@ -343,7 +343,7 @@ global.upgrades =
         nome:           "Mais Minérios",
         descricao:      "Aumenta a chance de aparecer [cor_minerio]minério[/] em [cor_valor]30%[/]",
         sprite:         4,
-        custo_base:     40,
+        custo_base:     30,
         valor_base:     0,
         incremento:     30,
         sufixo:         "%"
@@ -354,7 +354,7 @@ global.upgrades =
         nome:           "Mais Cristais",
         descricao:      "Aumenta a chance de aparecer [cor_minerio]cristais[/] em [cor_valor]30%[/]",
         sprite:         9,
-        custo_base:     200,
+        custo_base:     100,
         valor_base:     0,
         incremento:     30,
         sufixo:         "%"
@@ -379,11 +379,13 @@ global.upgrades =
     valor_minerio: new cria_upgrade(
     {
         nome:           "Valor dos Minérios I",
-        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]10%[/]",
+        descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]40%[/]",
         sprite:         11,
         custo_base:     60,
         valor_base:     0,
-        incremento:     10,
+        level_max:      3,
+        aumento_custo:  1.5,
+        incremento:     40,
         sufixo:         "%"
     }),
     
@@ -394,7 +396,9 @@ global.upgrades =
         sprite:         11,
         custo_base:     3000,
         valor_base:     0,
-        incremento:     40,
+        level_max:      3,
+        aumento_custo:  1.5,
+        incremento:     50,
         sufixo:         "%",
         soma_em:        "valor_minerio"
     }),
@@ -406,6 +410,8 @@ global.upgrades =
         sprite:         11,
         custo_base:     80000,
         valor_base:     0,
+        level_max:      3,
+        aumento_custo:  1.5,
         incremento:     100,
         sufixo:         "%",
         soma_em:        "valor_minerio"

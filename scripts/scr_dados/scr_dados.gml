@@ -1,4 +1,4 @@
-global.stamina_max = 50;
+global.stamina_max = 100;
 
 global.dados = 
 {

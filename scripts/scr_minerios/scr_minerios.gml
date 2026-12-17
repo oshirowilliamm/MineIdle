@@ -15,7 +15,7 @@ function cria_minerio(_info) constructor
     static get_valor = function()
     {
         //valor com upgrade
-        return valor * (1 + upgrade_valor("valor_minerio") / 100);
+        return ceil(valor * (1 + upgrade_valor("valor_minerio") / 100));
     }
 }
 
@@ -41,7 +41,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha1,
-        valor:          10,
+        valor:          5,
         peso:           4,
         vida:           100,
         tempo_refina:   3 * FPS
@@ -53,7 +53,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         2,
         cor:            cor_b1_rocha2,
-        valor:          30,
+        valor:          20,
         peso:           6,
         vida:           200,
         tempo_refina:   6 * FPS,
@@ -67,7 +67,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         0,
         cor:            cor_b1_rocha1,
-        valor:          20,
+        valor:          10,
         peso:           4,
         tempo_refina:   6 * FPS
     }),
@@ -78,7 +78,7 @@ global.minerios =
         tipo:           "rocha",
         sprite:         1,
         cor:            cor_b1_rocha2,
-        valor:          60,
+        valor:          40,
         peso:           6,
         tempo_refina:   12 * FPS
     }),
@@ -114,7 +114,7 @@ global.minerios =
         tipo:           "cristal",
         sprite:         3,
         cor:            cor_b1_cristal,
-        peso:           5,
+        peso:           2,
         vida:           80
     }),
     

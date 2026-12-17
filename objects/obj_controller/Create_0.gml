@@ -1,6 +1,8 @@
-
 //atualizando o tamanho do display pra full hd
 display_set_gui_size(1920, 1080);
+
+//escondendo cursor
+window_set_cursor(cr_none);
 
 //salvando o jogo cru para o new game
 global.jogo_zerado = json_stringify(guarda_dados());
