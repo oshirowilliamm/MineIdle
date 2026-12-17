@@ -199,7 +199,7 @@ cria_info = function()
     if (!instance_exists(info))
     {
         var _struct = {dados_upgrade: dados, id_upgrade: upgrade, cor: cor};
-        info = instance_create_depth(x, y, -999, obj_upgrade_info, _struct);
+        info = instance_create_layer(x, y, "Infos", obj_upgrade_info, _struct);
     }
     //se eu voltar com o mouse, ele para de se destruir
     else

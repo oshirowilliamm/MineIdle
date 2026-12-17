@@ -11,6 +11,12 @@ if (array_contains(global.rooms_mina, room))
         instance_create_layer(0, 0, "HUD", obj_hud_botao_vila);
     }
 }
+//nos upgrades
+else if (room == rm_upgrade)
+{
+    instance_create_layer(0, 0, "HUD", obj_hud_moeda);
+    instance_create_layer(0, 0, "HUD", obj_hud_cristal);
+}
 //na vila
 else
 {

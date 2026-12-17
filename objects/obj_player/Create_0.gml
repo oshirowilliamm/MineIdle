@@ -88,7 +88,7 @@ aplica_velocidade = function()
         var _dir = point_direction(0, 0, _xaxis, _yaxis);
         
         //aplicando as velocidades
-        var _spd = upgrade_valor("velocidade") * 1.5 / 100;
+        var _spd = upgrade_valor("velocidade") * 1.2 / 100;
         hspd = lengthdir_x(_spd, _dir);
         vspd = lengthdir_y(_spd, _dir);
         
@@ -373,10 +373,21 @@ estado_desativado = function()
     //stamina
     perde_itens = function()
     {
+        var _salvos = [];
+        var _upgrade = upgrade_valor("perde_menos");
+        
         //drops saindo do player
         for (var i = 0; i < array_length(global.mochila.itens); i++) 
         {
-        	var _drop = global.mochila.itens[i];
+            var _drop = global.mochila.itens[i];
+            
+            //sorteando os itens que vão perder
+            if (random(100) < _upgrade)
+            {
+                array_push(_salvos, _drop);
+                continue;
+            }
+            
             var _minerio = global.minerios[$ _drop];
             
             //criando os drops
@@ -390,7 +401,15 @@ estado_desativado = function()
         
         //esvaziando a mochila
         mochila_esvazia();
-        obj_hud_mochila.peso_atual = 0;
+        
+        //colocando de volta os itens salvos na mochila
+        for (var i = 0; i < array_length(_salvos); i++) 
+        {
+        	mochila_guarda(_salvos[i]);
+        }
+        
+        //aplicando o peso
+        obj_hud_mochila.peso_atual = global.mochila.peso_atual;
     }
     
     efeito_stamina = function()
@@ -412,7 +431,7 @@ estado_desativado = function()
             //estamina acabou
             if (global.dados.stamina_atual <= 0)
             {
-                if (estado != estado_desmaio)
+                if (estado != estado_desmaio && estado != estado_transicao)
                 {
                     //tirando o path do voo
                     path_end();

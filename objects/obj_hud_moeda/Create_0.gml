@@ -1,4 +1,5 @@
-escala = new efeito_escala();
+escala = 2;
+escala = 2;
 
 //posição do fundo
 margem = 20;
@@ -11,8 +12,6 @@ y = margem;
 x_sprite = x + 50;
 x_moeda = x + width - margem - 10;
 y_moeda = y + height / 2 - 7;
-xscale = 2 * escala.xscale;
-yscale = 2 * escala.yscale;
 
 //efeito do texto
 texto_desenhado = noone;
@@ -78,8 +77,6 @@ efeitos = function()
 
 desenha_moeda = function()
 {
-    if (array_contains(global.rooms_mina, room)) return;
-    
     //efeitos
     efeitos();
     
@@ -93,9 +90,10 @@ desenha_moeda = function()
     }
     
     //sprite de moeda
-    draw_sprite_ext(spr_moeda, 0, x_sprite, y_moeda - 2, 2 * xscale, 2 * yscale, 0, c_white, 1);
+    var _scale = 2 * escala;
+    draw_sprite_ext(spr_moeda, 0, x_sprite, y_moeda - 2, _scale, _scale, 0, c_white, 1);
     
     //texto com formatação de moeda
     var _texto = string("${0}", formata_numero(dinheiro_desenhada));
-    texto_scribble(x_moeda, y_moeda, _texto, xscale, yscale, 2, 1);
+    texto_scribble(x_moeda, y_moeda, _texto, escala, escala, 2, 1);
 }

@@ -108,24 +108,54 @@ global.upgrades =
     
     velocidade: new cria_upgrade(
     {
-        nome:           "Velocidade Anfíbia",
-        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]10%[/]",
+        nome:           "Velocidade Anfíbia I",
+        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]20%[/]",
         sprite:         7,
-        custo_base:     100,
-        level_max:      3,
+        cristal:        "b1_cristal",
+        custo_cristal:  20,
+        level_max:      1,
         valor_base:     100,
-        incremento:     10,
+        incremento:     20,
         sufixo:         "%"
+    }),
+    
+    velocidade2: new cria_upgrade(
+    {
+        nome:           "Velocidade Anfíbia II",
+        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]50%[/]",
+        sprite:         7,
+        cristal:        "b1_cristal",
+        custo_cristal:  100,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%",
+        soma_em:        "velocidade"
     }),
     
     perde_menos: new cria_upgrade(
     {
-        nome:           "Estamina I",
-        descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]10[/]",
+        nome:           "Perde Menos Minérios I",
+        descricao:      "Você perde [cor_valor]10%[/] menos minérios ao desmaiar",
         sprite:         0,
-        custo_base:     20,
-        valor_base:     50,
-        incremento:     10  
+        cristal:        "b1_cristal",
+        custo_cristal:  5,
+        valor_base:     0,
+        incremento:     10,
+        sufixo:         "%"
+    }),
+    
+    perde_menos2: new cria_upgrade(
+    {
+        nome:           "Perde Menos Minérios II",
+        descricao:      "Você perde [cor_valor]30%[/] menos minérios ao desmaiar",
+        sprite:         0,
+        cristal:        "b1_cristal",
+        custo_cristal:  100,
+        valor_base:     0,
+        incremento:     30,
+        sufixo:         "%",
+        soma_em:        "perde_menos"
     }),
     
     #endregion
@@ -182,7 +212,7 @@ global.upgrades =
     {
         nome:           "Lanterna",
         descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]80%[/]",
-        sprite:         6,
+        sprite:         5,
         custo_base:     40,
         level_max:      3,
         valor_base:     0,
