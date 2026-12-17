@@ -15,7 +15,7 @@ dados_linha = function(_filho)
         _cor = cor_upgrade_compra;
         
         //n tem dinheiro
-        if (global.dados.moeda < _filho.dados.get_custo())
+        if (global.dados.moeda < _filho.dados.get_custo() || !_filho.dados.tem_cristal())
         {
             _cor = cor_upgrade_bloqueado;
         }

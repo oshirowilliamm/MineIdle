@@ -6,12 +6,14 @@ y_geral = display_get_gui_height() / 2 - 200;
 //variaveis do livro
 x_livro = 0;
 y_livro = (display_get_gui_height() / 2) + 60;
+x_minerio = 0;
+y_minerio = 0;
 
 //variaveis do texto
 texto_xscale = .15;
 texto_yscale = .15;
 espaco_x = 130;
-espaco_y = 130;
+espaco_y = 170;
 espaco_y_linha = 65;
 
 //variaveis de controle
@@ -21,6 +23,7 @@ desenhar = false;
 //controle para criar a pagina somente uma vez
 pagina_criada = false;
 colunas_atual = 0;
+cristal_atual = false;
 
 //pagina que muda o bioma
 pagina_atual = 0;
@@ -71,6 +74,8 @@ abre_inventario = function()
 atualiza_livro = function()
 {
     x_livro = x_geral - (sprite_get_width(spr_livro) * escala) + 80;
+    x_minerio = x_livro + 105;
+    y_minerio = y_livro - 225;
 }
 
 checa_colunas = function()
@@ -92,10 +97,27 @@ checa_colunas = function()
     return _col;
 }
 
+checa_cristais = function()
+{
+    //rodando os itens da pagina atual para separar o cristal
+    for (var i = 0; i < array_length(global.paginas_livro[pagina_atual]); i++) 
+    {
+    	var _item = global.paginas_livro[pagina_atual][i];
+        
+        if (global.minerios[$ _item].tipo == "cristal")
+        {
+            //se o cristal ja tiver sido pego, retorna true
+            return global.inventario_global.minerios[$ _item] != undefined;
+        }
+    }
+    
+    return false;
+}
+
 colunas_novas = function()
 {
     //se a coluna aumentou, reseta as colunas
-    if (pagina_criada && checa_colunas() != colunas_atual)
+    if (pagina_criada && (checa_colunas() != colunas_atual || checa_cristais() != cristal_atual))
     {
         instance_destroy(obj_minerio_inv);
         pagina_criada = false;
@@ -112,40 +134,57 @@ cria_pagina = function()
     if (colunas_novas()) return;
     if (pagina_criada) return;
     
-    //posição dos minerios
-    var _x = x_livro + 105;
-    var _yinicial   = y_livro - 280;
-    
     //pagina em que estamos
     var _pagina = global.paginas_livro[pagina_atual];
     
-    //quantidade de colunas
-    var _colunas = checa_colunas();
-    colunas_atual = _colunas;
+    //checando os refinados e os cristais para não aparecerem no começo
+    colunas_atual = checa_colunas();
+    cristal_atual = checa_cristais();
+    
+    //pegando a posição da pedra e do cristal
+    var _xpedra;
+    
+    if (cristal_atual && room == rm_vila)
+    {
+        _xpedra = x_minerio + espaco_x - espaco_x / 2;
+    }
+    else
+    {
+        _xpedra = x_minerio + espaco_x;
+    }
     
     //desenhando todos os minerios
     for (var i = 0; i < array_length(_pagina); i++)
     {
         var _item   = _pagina[i];
         
-        //centralizando so a pedra
+        //criando a pedra
         if (global.minerios[$ _item].tipo == "pedra")
         {
             var _infos = {item: _item, categoria: "minerios", sprite: spr_minerios};
-            instance_create_depth(_x + espaco_x, _yinicial, -9999, obj_minerio_inv, _infos);
+            instance_create_depth(_xpedra, y_minerio, -9999, obj_minerio_inv, _infos);
+        }
+        //criando o cristal
+        else if (global.minerios[$ _item].tipo == "cristal")
+        {
+            if (checa_cristais() && room == rm_vila)
+            {
+                var _infos = {item: _item, categoria: "minerios", sprite: spr_minerios};
+                instance_create_depth(_xpedra + espaco_x, y_minerio, -9999, obj_minerio_inv, _infos);
+            }
         }
         //resto dos minerios
         else
         {
-            var _xpos = _x + espaco_x - (_colunas - 1) * espaco_x / 2;
-            var _yatual = _yinicial + (i * espaco_y);
+            var _xpos = x_minerio + espaco_x - (colunas_atual - 1) * espaco_x / 2;
+            var _yatual = y_minerio + (i * espaco_y);
             
             //////// BRUTOS /////////
             var _infos = {item: _item, categoria: "minerios", sprite: spr_minerios};
             instance_create_depth(_xpos, _yatual, -9999, obj_minerio_inv, _infos);
             
             //////// REFINADOS /////////
-            if (_colunas >= 2)
+            if (colunas_atual >= 2)
             {
                 var _item_refinado = _item + "_refinado";
                 
@@ -154,7 +193,7 @@ cria_pagina = function()
             }
             
             //////// ESPECIAIS /////////   
-            if (_colunas >= 3)
+            if (colunas_atual >= 3)
             {
                 var _item_especial = _item + "_especial";
                 
@@ -173,11 +212,11 @@ desenha_linhas = function()
     
     var _total_linhas = array_length(global.paginas_livro[pagina_atual]);
     
-    var _x1 = x_livro + 48;
-    var _x2 = x_livro + 420;
-    var _yinicial = y_livro - 280;
+    var _x1 = x_minerio - 57;
+    var _x2 = x_minerio + 315;
+    var _yinicial = y_minerio;
     
-    for (var i = 0; i < _total_linhas; i++)
+    for (var i = 0; i < _total_linhas - 1; i++)
     {
         var _y =  _yinicial + (i * espaco_y) + espaco_y_linha;
         draw_line_width_colour(_x1, _y, _x2, _y, 4, #DEC6A4, #DEC6A4);
@@ -193,7 +232,7 @@ desenha_inventario = function()
     desenha_linhas();
     
     //selo
-    draw_sprite_ext(spr_selo, 0, x_geral - 221, y_livro + 225, escala, escala, 0, c_white, 1);
+    //draw_sprite_ext(spr_selo, 0, x_geral - 221, y_livro + 225, escala, escala, 0, c_white, 1);
     
     //interagindo
     if (mouse_sobre_ui(x_livro, y_livro, spr_livro, escala))

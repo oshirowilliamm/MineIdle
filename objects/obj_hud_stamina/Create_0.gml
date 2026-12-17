@@ -49,7 +49,7 @@ efeito_squash_stamina = function(_blocos)
     //efeito de squash
     if (_blocos < bloco_atual)
     {
-        escala.squash(1.2, .8);
+        //escala.squash(1.2, .8);
         timer_branca = tempo_branca;
     }
     

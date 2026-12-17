@@ -5,7 +5,7 @@ function cria_minerio(_info) constructor
     tipo            = _info.tipo;   //pedra, rocha ou cristal
     sprite          = _info.sprite;
     cor             = _info.cor;
-    valor           = _info.valor;
+    valor           = _info[$ "valor"] ?? 0;
     peso            = _info[$ "peso"] ?? 1;
     vida            = _info[$ "vida"] ?? 0;
     tempo_refina    = _info[$ "tempo_refina"] ?? 0;
@@ -60,19 +60,6 @@ global.minerios =
         picareta:       1
     }),
     
-    b1_cristal: new cria_minerio(
-    {
-        nome:           "Diarã",
-        tipo:           "cristal",
-        sprite:         3,
-        cor:            cor_b1_cristal,
-        valor:          120,
-        peso:           10,
-        vida:           500,
-        tempo_refina:   24 * FPS,
-        picareta:       1
-    }),
-    
     //refinados
     b1_rocha1_refinado: new cria_minerio(
     {
@@ -96,17 +83,6 @@ global.minerios =
         tempo_refina:   12 * FPS
     }),
     
-    b1_cristal_refinado: new cria_minerio(
-    {
-        nome:           "[cor_minerio_refinado]Jóia Diarã[/]",
-        tipo:           "cristal",
-        sprite:         2,
-        cor:            cor_b1_cristal,
-        valor:          240,
-        peso:           10,
-        tempo_refina:   36 * FPS
-    }),
-    
     //especiais
     b1_rocha1_especial: new cria_minerio(
     {
@@ -128,14 +104,18 @@ global.minerios =
         peso:           6
     }),
     
-    b1_cristal_especial: new cria_minerio(
+    #endregion
+    
+    #region Cristais
+       
+    b1_cristal: new cria_minerio(
     {
-        nome:           "[rainbow]Jóia Diarã[/]",
+        nome:           "Pererita",
         tipo:           "cristal",
-        sprite:         2,
+        sprite:         3,
         cor:            cor_b1_cristal,
-        valor:          960,
-        peso:           10
+        peso:           5,
+        vida:           80
     }),
     
     #endregion

@@ -37,8 +37,8 @@ bloqueando_item = function()
     
     if (global.refinacao_aberta)
     {
-        //tirando a interação das pedras e dos especiais
-        if (minerio.tipo == "pedra" || categoria == "especiais")
+        //tirando a interação das pedras, dos cristais e dos especiais
+        if (minerio.tipo == "pedra" || minerio.tipo == "cristal" || categoria == "especiais")
         {
             bloqueado = true;
         }
@@ -198,7 +198,7 @@ selecao = function()
                 }
                 
                 //som
-                if (!hover)
+                if (!hover && !bloqueado)
                 {
                     toca_som(snd_hover);
                     hover = true;

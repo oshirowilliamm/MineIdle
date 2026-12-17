@@ -36,18 +36,6 @@ global.tipos_picareta =
         minerio: "b1_rocha2_refinado",
         comprada: false
     },
-    
-    {
-        nome: "Picareta de Diarã", 
-        dano: 60, 
-        cooldown: 20, 
-        largura: 2,
-        profundidade: 2,
-        
-        preco: 10, 
-        minerio: "b1_cristal_refinado",
-        comprada: false
-    },
 ]
 
 //picareta atual

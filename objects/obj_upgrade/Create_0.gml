@@ -95,8 +95,11 @@ atualiza_cor = function()
     }
     else
     {
-        //cor quando n tem dinheiro suficiente
-        if (global.dados.moeda < dados.get_custo())
+        var _moeda_insuficiente = global.dados.moeda < dados.get_custo();
+        var _cristal_insuficiente = !dados.tem_cristal();
+        
+        //se n tem moeda ou cristal o suficiente
+        if (_moeda_insuficiente || _cristal_insuficiente)
         {
             cor = cor_upgrade_bloqueado;
             alpha = .5;
@@ -164,13 +167,20 @@ comprando = function()
     //se esta disponivel
     if (estado == "disponivel")
     {
-        var _custo_atual = dados.get_custo();
+        var _custo_moeda = dados.get_custo();
+        var _custo_cristal = dados.get_custo_cristal();
         
         //comprando
-        if (global.dados.moeda >= _custo_atual)
+        if (global.dados.moeda >= _custo_moeda && dados.tem_cristal())
         {
-            //tirando dinheiro
-            global.dados.moeda -= _custo_atual;
+            //tirando dinheiro 
+            global.dados.moeda -= _custo_moeda;
+            
+            //tirando cristal
+            if (dados.cristal != "")
+            {
+                global.inventario_global.minerios[$ dados.cristal] -= _custo_cristal;
+            }
             
             //sobe de level
             dados.level_atual++;

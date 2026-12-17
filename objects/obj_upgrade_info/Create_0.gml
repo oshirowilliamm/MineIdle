@@ -103,7 +103,7 @@ monta_textos = function()
     texto_level = string("[cor_upgrade_max]{0} / {1}[/]", dados.level_atual, dados.level_max);
     
     //custo
-    if (dados.custo_base == 0) //gratuito
+    if (dados.custo_base == 0 && dados.custo_cristal == 0) //gratuito
     {
         texto_custo = "[wave][cor_upgrade_compra]Grátis![/]";
     }
@@ -113,10 +113,28 @@ monta_textos = function()
     }
     else //pode comprar ou não
     {
-        var _custo  = dados.get_custo();
-        var _cor    = global.dados.moeda >= _custo ? "cor_upgrade_compra" : "cor_upgrade_bloqueado";
+        var _custo, _texto, _cor, _sprite, _frame;
         
-        texto_custo = string("[scale, 2][spr_moeda, 0][scale, 1] [{0}]${1}", _cor, formata_numero(_custo));
+        //dados da moeda
+        if (dados.cristal == "")
+        {
+            _custo  = dados.get_custo();
+            _texto  = "$" + formata_numero(_custo);
+            _cor    = global.dados.moeda >= _custo ? "cor_upgrade_compra" : "cor_upgrade_bloqueado";
+            _sprite = sprite_get_name(spr_moeda);
+            _frame  = 0; 
+        }
+        //dados do cristal
+        else
+        {
+            _custo  = dados.get_custo_cristal();
+            _texto  = formata_numero(_custo);
+            _cor    = dados.tem_cristal() ? "cor_upgrade_compra" : "cor_upgrade_bloqueado";
+            _sprite = sprite_get_name(spr_minerios);
+            _frame  = global.minerios[$ dados.cristal].sprite; 
+        }
+        
+        texto_custo = string("[scale, 2][{2}, {3}][scale, 1] [{0}]{1}", _cor, _texto, _sprite, _frame);
     }
 }
 
