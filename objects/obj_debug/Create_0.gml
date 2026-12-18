@@ -717,7 +717,7 @@ if (!DEBUG_MODE)
         dbg_section("Mina", true);
         dbg_checkbox(ref_create(id, "sem_escuridao"), "Sem escuridão (F7)");
         dbg_checkbox(ref_create(id, "mostra_chances"), "Porcentagens dos minérios (run atual)");
-        dbg_slider_int(ref_create(global.dados, "run_atual"), 0, 50, "Run atual (rocha 2 só depois da 3)");
+        dbg_slider_int(ref_create(global.dados, "run_atual"), 0, 50, "Run atual");
         dbg_button("Limpar blocos da tela", limpa_blocos_tela);
         dbg_button("Regenerar mina", regenera_mina);
 
@@ -1042,11 +1042,11 @@ if (!DEBUG_MODE)
         }
 
         var _chances = obj_gerador_minerios.pega_chances(global.biomas[$ room_get_name(room)].minerios);
-        var _pedra   = 100 - _chances.rocha1 - _chances.rocha2 - _chances.cristal;
+        var _pedra   = 100 - _chances.rocha1 - _chances.rocha2 - _chances.rocha3 - _chances.cristal;
 
-        var _txt = string("Run {0}\nPedra: {1}%\nRocha 1: {2}%\nRocha 2: {3}%\nCristal: {4}%",
+        var _txt = string("Run {0}\nPedra: {1}%\nRocha 1: {2}%\nRocha 2: {3}%\nRocha 3: {4}%\nCristal: {5}%",
             global.dados.run_atual, round(_pedra * 10) / 10, round(_chances.rocha1 * 10) / 10,
-            round(_chances.rocha2 * 10) / 10, round(_chances.cristal * 10) / 10);
+            round(_chances.rocha2 * 10) / 10, round(_chances.rocha3 * 10) / 10, round(_chances.cristal * 10) / 10);
 
         caixa_texto(_x, _y, _txt);
     }

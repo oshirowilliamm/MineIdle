@@ -41,5 +41,7 @@ scribble_color_set("cor_b1_pedra", #292961);
 scribble_color_set("cor_b1_rocha1", #68377B);
 #macro cor_b1_rocha2    #D7897A
 scribble_color_set("cor_b1_rocha2", #D7897A);
+#macro cor_b1_rocha3    #990E4B
+scribble_color_set("cor_b1_rocha3", #990E4B);
 #macro cor_b1_cristal  #4B8623
 scribble_color_set("cor_b1_cristal", #4B8623);

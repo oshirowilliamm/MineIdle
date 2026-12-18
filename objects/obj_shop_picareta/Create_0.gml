@@ -7,6 +7,7 @@ escala_botao = new efeito_escala();
 //dados da picareta
 picareta = global.tipos_picareta[index];
 status = "";
+eh_barra = string_pos("_refinado", picareta.minerio) > 0;
 
 //variaveis de posição
 x_dest = 110;
@@ -174,11 +175,15 @@ interacao_botao = function(_mouse_sobre)
             //comprando
             if (picareta.comprada == false)
             {
-                var _barra_atual = global.inventario_global.refinados[$ picareta.minerio] ?? 0;
+                var _minerio = eh_barra ? global.inventario_global.refinados : global.inventario_global.minerios;
+                var _barra_atual = _minerio[$ picareta.minerio] ?? 0;
                 
-                if (_barra_atual >= picareta.preco)
+                if (_barra_atual >= picareta_preco(picareta))
                 {
-                    global.inventario_global.refinados[$ picareta.minerio] -= picareta.preco;
+                    //tirando o valor do inventario
+                    _minerio[$ picareta.minerio] -= picareta_preco(picareta);
+                    
+                    //avisando q foi comprada
                     picareta.comprada = true;
                     
                     //equipando tbm
@@ -251,11 +256,15 @@ botao_comprar = function(_y)
     //se a picareta não foi adquirida
     else
     {
-        var _barra_atual = global.inventario_global.refinados[$ picareta.minerio] ?? 0;
-        var _cor = _barra_atual >= picareta.preco ? "cor_positivo" : "cor_negativo";
-        var _minerio = global.minerios[$ picareta.minerio].sprite;
-        var _texto = string("[wave][scale, 2][spr_refinados, {1}][/scale] [{2}]{0}[/]", picareta.preco, _minerio, _cor);
+        var _minerio     = eh_barra ? global.inventario_global.refinados : global.inventario_global.minerios;
+        var _barra_atual = _minerio[$ picareta.minerio] ?? 0;
         
+        //cor e sprite
+        var _cor        = _barra_atual >= picareta_preco(picareta) ? "cor_positivo" : "cor_negativo";
+        var _minerio    = global.minerios[$ picareta.minerio].sprite;
+        var _sprite     = eh_barra ? spr_refinados : spr_minerios;
+        
+        var _texto = string("[wave][scale, 2][{3}, {1}][/scale] [{2}]{0}[/]", picareta_preco(picareta), _minerio, _cor, _sprite);
         texto_scribble(_x, _y, _texto, 2 * escala_botao.xscale,, 1, 1);
     }
 }

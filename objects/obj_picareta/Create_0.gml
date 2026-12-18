@@ -252,20 +252,6 @@ efeito_numero = function(_bloco, _dano, _critico)
     instance_create_depth(_x, _y, -9999, obj_efx_numero_dano, _variaveis);
 }
 
-//upgrade
-stamina_critico = function(_critico)
-{
-    if (_critico)
-    {
-        //calculando porcentagem do critico_stamina
-        if (random(100) < upgrade_valor("critico_stamina"))
-        {
-            //chamando o metodo da stamina
-            obj_hud_stamina.recupera_stamina();
-        }
-    }
-}
-
 //metodos de mineração
 golpeia_bloco = function(_bloco)
 {
@@ -280,9 +266,6 @@ golpeia_bloco = function(_bloco)
         
         //aplicando dano
         _bloco.recebe_dano(_dano, _critico);
-        
-        //critico stamina
-        stamina_critico(_critico);
         
         //efeito de numero (n tem no bloco explosivo)
         if (!_bloco.explosivo)

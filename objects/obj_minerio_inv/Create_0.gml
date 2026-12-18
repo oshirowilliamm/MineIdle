@@ -112,7 +112,8 @@ interage_shop = function()
         global.inventario_global[$ categoria][$item] -= _qtd_venda;
         
         //ganhando dinheiro
-        global.dados.moeda += minerio.get_valor() * _qtd_venda;
+        var _valor = random(100) < upgrade_valor("critico_venda") ? minerio.get_valor() * 2 : minerio.get_valor();
+        global.dados.moeda += _valor * _qtd_venda;
         
         //som
         var _sons = choose(snd_venda0, snd_venda1, snd_venda2);

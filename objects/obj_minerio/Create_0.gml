@@ -134,6 +134,15 @@ cria_drop = function()
     {
     	instance_create_layer(x, y, "Drops", obj_drop, _infos);
     }
+    
+    //criando drop de moeda
+    if (random(100) < upgrade_valor("minerio_moeda"))
+    {
+        var _drop = instance_create_layer(x, y, "Drops", obj_drop, _infos);
+        _drop.moeda = true;
+        _drop.sprite_index = spr_moeda;
+        _drop.image_index = 0;
+    }
 }
 
 marca_quebrado = function()

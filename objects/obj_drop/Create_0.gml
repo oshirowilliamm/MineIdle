@@ -1,6 +1,7 @@
 //aplicando as infos que veio do bloco
 image_index = index;
 tipo_item = tipo;
+moeda = false;
 
 //variaveis de movimentação
 spd  = 0;
@@ -80,6 +81,32 @@ item_caindo = function()
 }
 
 //se atrai até o player
+coleta_moeda = function(_dist)
+{
+    //se for moeda
+    if (_dist <= raio_coleta && moeda)
+    {
+        global.dados.moeda += 5;
+        
+        //efeito no player
+        with (obj_player) 
+        {
+        	var _escala = random_range(.1, .3);
+            escala.squash(1 + _escala, 1 + _escala);
+            aplica_efeito_brilho(scribble_color_get("cor_venda"));
+        }
+        
+        //som
+        audio_stop_sound(snd_drop1);
+        toca_som(snd_drop1, .5);
+        
+        //destruindo o drop
+        instance_destroy();
+        
+        return;
+    }
+}
+
 coleta = function(_dist)
 {
     //se o drop ta no raio da coleta e tem espaço
@@ -120,7 +147,7 @@ atrai = function()
     var _player_desmaio = obj_player.estado != obj_player.estado_desmaio;
     
     //se pode ser puxado
-    if (_verifica_peso && _timer_acabou && _dentro_raio && _player_desmaio && !global.transicao)
+    if ((moeda || _verifica_peso) && _timer_acabou && _dentro_raio && _player_desmaio && !global.transicao)
     {
         //direção do drop pro player
         var _dir = point_direction(x, y, obj_player.x, obj_player.yy);
@@ -130,7 +157,14 @@ atrai = function()
         hspd = lengthdir_x(spd, _dir);
         vspd = lengthdir_y(spd, _dir);
         
-        coleta(_dist);
+        if (!moeda)
+        {
+            coleta(_dist);
+        }
+        else
+        {
+            coleta_moeda(_dist);
+        }
     }
     else 
     {
@@ -144,6 +178,7 @@ controla_drop = function()
     
     pula();
     atrai();
+    
     
     //movendo
     x += hspd;

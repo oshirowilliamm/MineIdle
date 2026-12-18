@@ -14,8 +14,9 @@ function cria_minerio(_info) constructor
     //calcula o valor de venda
     static get_valor = function()
     {
-        //valor com upgrade
-        return ceil(valor * (1 + upgrade_valor("valor_minerio") / 100));
+        var _valor = valor * (1 + upgrade_valor("valor_minerio") / 100);
+        
+        return ceil(_valor);
     }
 }
 
@@ -56,7 +57,19 @@ global.minerios =
         valor:          20,
         peso:           6,
         vida:           300,
-        tempo_refina:   6 * FPS,
+        tempo_refina:   6 * FPS
+    }),
+    
+    b1_rocha3: new cria_minerio(
+    {
+        nome:           "Sapônix",
+        tipo:           "rocha",
+        sprite:         3,
+        cor:            cor_b1_rocha3,
+        valor:          60,
+        peso:           10,
+        vida:           600,
+        tempo_refina:   12 * FPS,
         picareta:       1
     }),
     
@@ -83,6 +96,17 @@ global.minerios =
         tempo_refina:   12 * FPS
     }),
     
+    b1_rocha3_refinado: new cria_minerio(
+    {
+        nome:           "[cor_minerio_refinado]Barra de Sapônix[/]",
+        tipo:           "rocha",
+        sprite:         2,
+        cor:            cor_b1_rocha3,
+        valor:          40,
+        peso:           6,
+        tempo_refina:   12 * FPS
+    }),
+    
     //especiais
     b1_rocha1_especial: new cria_minerio(
     {
@@ -104,6 +128,16 @@ global.minerios =
         peso:           6
     }),
     
+    b1_rocha3_especial: new cria_minerio(
+    {
+        nome:           "[rainbow]Barra de Sapônix[/]",
+        tipo:           "rocha",
+        sprite:         2,
+        cor:            cor_b1_rocha3,
+        valor:          1000,
+        peso:           10
+    }),
+    
     #endregion
     
     #region Cristais
@@ -112,7 +146,7 @@ global.minerios =
     {
         nome:           "Pererita",
         tipo:           "cristal",
-        sprite:         3,
+        sprite:         4,
         cor:            cor_b1_cristal,
         peso:           2,
         vida:           80

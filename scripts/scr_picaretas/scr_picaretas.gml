@@ -20,8 +20,8 @@ global.tipos_picareta =
         largura: 2,
         profundidade: 1,
         
-        preco: 15, 
-        minerio: "b1_rocha1_refinado",
+        preco: 30, 
+        minerio: "b1_rocha2",
         comprada: false
     },
     
@@ -54,10 +54,24 @@ function picareta_dano(_critico)
     //calculando o dano
     var _dano = global.picareta.dano * (1 + upgrade_valor("dano_picareta") / 100);
     
+    //se tiver stamina dano, recalcula o dano
+    var _stamina_max = global.stamina_max * (1 + upgrade_valor("stamina") / 100);
+    if (global.dados.stamina_atual <= _stamina_max * .2)
+    {
+        _dano *= (1 + upgrade_valor("stamina_dano") / 100);
+    }
+    
     //se tiver critico, recalcula o dano
     if (_critico)
     {
         _dano *= upgrade_valor("dano_critico");
+        
+        //calculando porcentagem do critico_stamina
+        if (random(100) < upgrade_valor("critico_stamina"))
+        {
+            //chamando o metodo da stamina
+            obj_hud_stamina.recupera_stamina();
+        }
     }
     
     return ceil(_dano);
@@ -68,6 +82,11 @@ function picareta_cooldown()
     var _cooldown = global.picareta.cooldown * (1 - upgrade_valor("velocidade_picareta") / 100);
     
     return max(_cooldown, 10);
+}
+
+function picareta_preco(_picareta)
+{
+    return _picareta.preco - upgrade_valor("valor_picareta");
 }
 
 
