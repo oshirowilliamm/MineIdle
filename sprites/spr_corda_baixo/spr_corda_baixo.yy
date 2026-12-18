@@ -2,11 +2,11 @@
   "$GMSprite":"v2",
   "%Name":"spr_corda_baixo",
   "bboxMode":2,
-  "bbox_bottom":8,
-  "bbox_left":5,
-  "bbox_right":34,
+  "bbox_bottom":11,
+  "bbox_left":7,
+  "bbox_right":37,
   "bbox_top":0,
-  "collisionKind":1,
+  "collisionKind":2,
   "collisionTolerance":0,
   "ConfigValues":{
     "debug":{
@@ -21,7 +21,7 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":24,
+  "height":30,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"35c724b0-15bb-4d4c-84b1-434a3ec36746","blendMode":0,"displayName":"default","isLocked":false,"name":"35c724b0-15bb-4d4c-84b1-434a3ec36746","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -47,7 +47,7 @@
     ],
     "top":8,
   },
-  "origin":4,
+  "origin":9,
   "parent":{
     "name":"sprites",
     "path":"folders/mina/decoracao/sprites.yy",
@@ -99,8 +99,8 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":19,
-    "yorigin":12,
+    "xorigin":23,
+    "yorigin":7,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
@@ -110,5 +110,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":39,
+  "width":45,
 }

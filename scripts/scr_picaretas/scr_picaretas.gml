@@ -4,7 +4,7 @@ global.tipos_picareta =
     {
         nome: "Picareta de Pedra", 
         dano: 10, 
-        cooldown: 28, 
+        cooldown: 36, 
         largura: 1,
         profundidade: 1,
         
@@ -16,7 +16,7 @@ global.tipos_picareta =
     {
         nome: "Picareta de Ametilita", 
         dano: 20, 
-        cooldown: 26, 
+        cooldown: 46, 
         largura: 2,
         profundidade: 1,
         
@@ -28,7 +28,7 @@ global.tipos_picareta =
     {
         nome: "Picareta de Malacuru", 
         dano: 35, 
-        cooldown: 23, 
+        cooldown: 56, 
         largura: 3,
         profundidade: 1,
         
@@ -41,3 +41,40 @@ global.tipos_picareta =
 //picareta atual
 global.nivel_picareta = 0;
 global.picareta = global.tipos_picareta[global.nivel_picareta];
+
+
+//funções da picareta
+function picareta_critico()
+{
+    return random(100) < upgrade_valor("chance_critico");
+}
+
+function picareta_dano(_critico)
+{
+    //calculando o dano
+    var _dano = global.picareta.dano * (1 + upgrade_valor("dano_picareta") / 100);
+    
+    //se tiver critico, recalcula o dano
+    if (_critico)
+    {
+        _dano *= upgrade_valor("dano_critico");
+    }
+    
+    return ceil(_dano);
+}
+
+function picareta_cooldown()
+{
+    var _cooldown = global.picareta.cooldown * (1 - upgrade_valor("velocidade_picareta") / 100);
+    
+    return max(_cooldown, 10);
+}
+
+
+
+
+
+
+
+
+

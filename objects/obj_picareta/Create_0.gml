@@ -101,6 +101,19 @@ primeiro_bloco = function(_pos, _inicial, _quantidade)
 
 define_alvos = function(_x, _y, _dir)
 {   
+    //se eh apenas um bloco
+    if (global.picareta.profundidade <= 1 && global.picareta.largura <= 1)
+    {
+        alvos = [bloco];
+        xscale_sel = 0;
+        yscale_sel = 0;
+        x_sel = bloco.x;
+        y_sel = bloco.y;
+        
+        return;
+    }
+    
+    //se eh mais de um bloco
     var _dx = lengthdir_x(1, _dir);
     var _dy = lengthdir_y(1, _dir);
     
@@ -240,13 +253,6 @@ efeito_numero = function(_bloco, _dano, _critico)
 }
 
 //upgrade
-critico = function()
-{
-    //se aconteceu o critico, retorna true ou false
-    return random(100) < upgrade_valor("chance_critico");
-    //return random(100) < 100;
-}
-
 stamina_critico = function(_critico)
 {
     if (_critico)
@@ -261,21 +267,6 @@ stamina_critico = function(_critico)
 }
 
 //metodos de mineração
-calcula_dano = function(_critico)
-{
-    //calculando o dano
-    var _upgrade = 1 + upgrade_valor("dano_picareta") / 100;
-    var _dano = global.picareta.dano * _upgrade;
-    
-    //se tiver critico, recalcula o dano
-    if (_critico)
-    {
-        _dano *= 2;
-    }
-    
-    return ceil(_dano);
-}
-
 golpeia_bloco = function(_bloco)
 {
     if (!instance_exists(_bloco)) return;
@@ -284,8 +275,8 @@ golpeia_bloco = function(_bloco)
     if (global.nivel_picareta >= _bloco.dados.picareta)
     {
         //pegando o dano e o critico
-        var _critico = critico();
-        var _dano = calcula_dano(_critico);
+        var _critico = picareta_critico();
+        var _dano = picareta_dano(_critico);
         
         //aplicando dano
         _bloco.recebe_dano(_dano, _critico);
@@ -327,7 +318,7 @@ aplica_golpe = function()
     }
     
     //ativando cooldown
-    cooldown_atual = global.picareta.cooldown;
+    cooldown_atual = picareta_cooldown();
 }   
 
 //metodos de selecao    

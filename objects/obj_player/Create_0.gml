@@ -195,7 +195,7 @@ usa_equipamento = function()
             image_index = 0;
             
             //velocidade da picareta
-            image_speed = 30 / max(1, global.picareta.cooldown);
+            image_speed = 30 / max(1, picareta_cooldown());
         }
     }
 }

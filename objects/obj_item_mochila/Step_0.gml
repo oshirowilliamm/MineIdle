@@ -24,13 +24,13 @@ if (y >= y_dest)
         if (!instance_exists(texto_voador))
         {
             texto_voador = instance_create_depth(_x, _y, -9999, obj_efx_numero_somando);
-            texto_voador.scale = 3;
+            texto_voador.scale = 2;
             peso_voador  = 0;
         }
         
         //aplicando texto e efeito
         peso_voador += other.peso;
-        texto_voador.texto = string("[wave]+{0}kg[/]", peso_voador);
+        texto_voador.texto = string("[wave]+{0}kg[/]", string_format(peso_voador, 1, 1));
         texto_voador.reinicia(_x, _y);
         
         //som

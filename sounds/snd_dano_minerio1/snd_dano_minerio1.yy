@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.86941046,
+  "duration":0.35637188,
   "exportDir":"",
   "name":"snd_dano_minerio1",
   "parent":{

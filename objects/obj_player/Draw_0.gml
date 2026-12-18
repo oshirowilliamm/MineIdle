@@ -9,6 +9,7 @@ if (alpha_brilho > 0)
     shader_reset();
 }   
 
+show_debug_message(picareta_cooldown())
 
 //debug desenhando o path
 //if (grade != noone) draw_path(path, x_inicio, y_inicio, true);

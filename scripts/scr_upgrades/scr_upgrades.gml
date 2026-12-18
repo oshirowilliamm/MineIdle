@@ -197,6 +197,42 @@ global.upgrades =
         soma_em:        "mochila"
     }),
     
+    alcance_lanterna: new cria_upgrade(
+    {
+        nome:           "Lanterna I",
+        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]80%[/]",
+        sprite:         5,
+        custo_base:     25,
+        level_max:      3,
+        valor_base:     0,
+        incremento:     80,
+        sufixo:         "%"
+    }),
+    
+    peso_pedra: new cria_upgrade(
+    {
+        nome:           "Pedra Leve I",
+        descricao:      "Diminui o peso da Pedra em [cor_valor]50%[/]",
+        sprite:         16,
+        custo_base:     100,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%"
+    }),
+    
+    peso_cristal: new cria_upgrade(
+    {
+        nome:           "Cristal Leve I",
+        descricao:      "Diminui o peso do Cristal em [cor_valor]50%[/]",
+        sprite:         17,
+        custo_base:     200,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     50,
+        sufixo:         "%"
+    }),
+    
     alcance_coleta: new cria_upgrade(
     {
         nome:           "Ímã de Coleta",
@@ -205,18 +241,6 @@ global.upgrades =
         custo_base:     25,
         valor_base:     0,
         incremento:     50,
-        sufixo:         "%"
-    }),
-    
-    alcance_lanterna: new cria_upgrade(
-    {
-        nome:           "Lanterna",
-        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]80%[/]",
-        sprite:         5,
-        custo_base:     25,
-        level_max:      3,
-        valor_base:     0,
-        incremento:     80,
         sufixo:         "%"
     }),
     
@@ -238,11 +262,11 @@ global.upgrades =
     dano_picareta: new cria_upgrade(
     {
         nome:           "Dano da Picareta I",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/]",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]20%[/]",
         sprite:         3,
         custo_base:     25,
         valor_base:     0,
-        incremento:     50,
+        incremento:     20,
         sufixo:         "%"
     }),
     
@@ -272,16 +296,27 @@ global.upgrades =
         soma_em:        "dano_picareta"
     }),
     
-    desbloqueia_picaretas: new cria_upgrade(
+    velocidade_picareta: new cria_upgrade(
     {
-        nome:           "Abrir Loja de Picaretas",
-        descricao:      "Desbloqueia a [rainbow]Loja de Picaretas[/]",
-        sprite:         0,
-        cristal:        "b1_cristal",
-        custo_cristal:  15,
-        level_max:      1,
+        nome:           "Velocidade da Picareta I",
+        descricao:      "Aumenta a [cor_picareta]velocidade da picareta[/] em [cor_valor]5%[/]",
+        sprite:         3,
+        custo_base:     40,
         valor_base:     0,
-        incremento:     1
+        incremento:     5,
+        sufixo:         "%"
+    }),
+    
+    velocidade_picareta2: new cria_upgrade(
+    {
+        nome:           "Velocidade da Picareta II",
+        descricao:      "Aumenta a [cor_picareta]velocidade da picareta[/] em [cor_valor]15%[/]",
+        sprite:         3,
+        custo_base:     4000,
+        valor_base:     0,
+        incremento:     15,
+        sufixo:         "%",
+        soma_em:        "velocidade_picareta"
     }),
     
     chance_critico: new cria_upgrade(
@@ -294,6 +329,19 @@ global.upgrades =
         level_max:      3,
         valor_base:     0,
         incremento:     5,
+        sufixo:         "%"
+    }),
+    
+    dano_critico: new cria_upgrade(
+    {
+        nome:           "Dano do Crítico I",
+        descricao:      "Aumenta o [cor_picareta]dano do crítico[/] da picareta em [cor_valor]0.25[/]",
+        sprite:         6,
+        cristal:        "b1_cristal",
+        custo_cristal:  2,
+        level_max:      3,
+        valor_base:     1.25,
+        incremento:     0.25,
         sufixo:         "%"
     }),
     
@@ -310,16 +358,54 @@ global.upgrades =
         sufixo:         "%"
     }),
     
-    drop_duplo: new cria_upgrade(
+    chance_drop: new cria_upgrade(
     {
-        nome:           "Drop Duplo",
-        descricao:      "Aumenta a chance do minério deixar [cor_minerio]2 drops[/] em [cor_valor]5%[/]",
+        nome:           "Mais Drops I",
+        descricao:      "Aumenta a chance do minério [cor_minerio]deixar mais drops[/] em [cor_valor]1%[/]",
         sprite:         0,
         cristal:        "b1_cristal",
         custo_cristal:  5,
         valor_base:     0,
-        incremento:     5,
+        incremento:     1,
         sufixo:         "%"
+    }),
+    
+    chance_drop2: new cria_upgrade(
+    {
+        nome:           "Mais Drops II",
+        descricao:      "Aumenta a chance do minério [cor_minerio]deixar mais drops[/] em [cor_valor]5%[/]",
+        sprite:         0,
+        cristal:        "b1_cristal",
+        custo_cristal:  5000,
+        valor_base:     0,
+        incremento:     5,
+        sufixo:         "%",
+        soma_em:        "chance_drop"
+    }),
+    
+    drop_triplo: new cria_upgrade(
+    {
+        nome:           "Drop Triplo",
+        descricao:      "Minério tem chance de [cor_minerio]deixar 3 drops[/]",
+        sprite:         0,
+        cristal:        "b1_cristal",
+        custo_cristal:  5000,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     1,
+        sufixo:         "%"
+    }),
+    
+    desbloqueia_picaretas: new cria_upgrade(
+    {
+        nome:           "Abrir Loja de Picaretas",
+        descricao:      "Desbloqueia a [rainbow]Loja de Picaretas[/]",
+        sprite:         0,
+        cristal:        "b1_cristal",
+        custo_cristal:  30,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     1
     }),
     
     #endregion

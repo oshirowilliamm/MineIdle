@@ -54,6 +54,12 @@ som_bloco = function(_som)
     {
         toca_som(snd_dano, .1);
     }
+    //som do cristal
+    else if (dados.tipo == "cristal")
+    {
+        var _sons = choose(snd_dano_cristal0, snd_dano_cristal1, snd_dano_cristal2, snd_dano_cristal3, snd_dano_cristal4);
+        toca_som(_sons, .1);
+    }
     //som minerio
     else
     {
@@ -104,9 +110,19 @@ cria_drop = function()
     var _qtd = 1;
     
     //chance de drop duplo
-    if (random(100) < upgrade_valor("drop_duplo"))
+    if (random(100) < upgrade_valor("chance_drop"))
     {
-        _qtd = 2;
+        //drop duplo
+        if (upgrade_valor("drop_triplo") <= 0)
+        {
+            _qtd = 2;
+        }
+        //drop triplo
+        else
+        {
+            _qtd = 3;
+        }
+        
         toca_som(snd_drop_duplo, .2);
     }
     

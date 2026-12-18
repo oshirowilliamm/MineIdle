@@ -55,7 +55,7 @@ global.minerios =
         cor:            cor_b1_rocha2,
         valor:          20,
         peso:           6,
-        vida:           200,
+        vida:           300,
         tempo_refina:   6 * FPS,
         picareta:       1
     }),

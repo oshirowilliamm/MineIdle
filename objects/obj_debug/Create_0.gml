@@ -26,8 +26,6 @@ if (!DEBUG_MODE)
     exit;
 }
 
-depth = -99999;
-
 
 
 #region Estado (variáveis de instância — os checkboxes do painel apontam pra elas)
@@ -42,6 +40,7 @@ depth = -99999;
     mostra_vida_blocos  = false;
     mostra_mapa         = false;
     mostra_chances      = false;
+    mapa_prende_mouse   = false;
     mostra_log          = true;
 
     //cheats
@@ -306,13 +305,19 @@ depth = -99999;
 
     clique_mapa = function()
     {
-        if (!mostra_mapa || !na_mina()) return;
+        var _cel = (mostra_mapa && na_mina()) ? mapa_celula_mouse() : undefined;
 
-        var _cel = mapa_celula_mouse();
-        if (_cel == undefined) return;
+        //mouse saiu do mapa (ou o mapa fechou): devolve o clique pro jogo
+        if (_cel == undefined)
+        {
+            if (mapa_prende_mouse) global.mouse_hud = false;
+            mapa_prende_mouse = false;
+            return;
+        }
 
         //mouse em cima do mapa: o jogo não deve minerar
         global.mouse_hud = true;
+        mapa_prende_mouse = true;
 
         if (global.mouse_pressed)
         {
@@ -347,6 +352,12 @@ depth = -99999;
         if (!noclip) log_debug("Teleportado. Se ficou preso na parede, liga o noclip (F5).");
     }
 
+    //stamina máxima atual (a base é global.stamina_max e o upgrade é uma porcentagem)
+    stamina_maxima = function()
+    {
+        return global.stamina_max * (1 + upgrade_valor("stamina") / 100);
+    }
+
     //faz o texto da HUD acompanhar a mochila
     atualiza_hud_mochila = function()
     {
@@ -360,7 +371,7 @@ depth = -99999;
 
         for (var i = 0; i < array_length(global.mochila.itens); i++)
         {
-            _peso += global.minerios[$ global.mochila.itens[i]].peso;
+            _peso += item_peso(global.mochila.itens[i]);
         }
 
         global.mochila.peso_atual = _peso;
@@ -378,7 +389,7 @@ depth = -99999;
         noclip_anterior = noclip;
 
         //stamina infinita
-        if (stamina_infinita) global.dados.stamina_atual = upgrade_valor("stamina");
+        if (stamina_infinita) global.dados.stamina_atual = stamina_maxima();
 
         //mochila infinita (zera o peso todo frame; ao desligar, soma os itens de novo)
         if (mochila_infinita) global.mochila.peso_atual = 0;
@@ -424,6 +435,12 @@ depth = -99999;
 
 #region Ações dos botões
 
+    dinheiro_cem = function()
+    {
+        global.dados.moeda += 100;
+        log_debug("+100 de moeda");
+    }
+
     ganha_dinheiro = function()
     {
         global.dados.moeda = (global.dados.moeda <= 0) ? 10 : global.dados.moeda * 10;
@@ -459,8 +476,13 @@ depth = -99999;
             {
                 var _item = _pagina[i];
 
+                var _tipo = global.minerios[$ _item].tipo;
+
+                //cristal tem botão próprio
+                if (_tipo == "cristal") continue;
+
                 //pedra não tem refinado nem especial
-                if (_categoria != "minerios" && global.minerios[$ _item].tipo == "pedra") continue;
+                if (_categoria != "minerios" && _tipo == "pedra") continue;
 
                 soma_item(_categoria, _item + _sufixo, 10);
             }
@@ -483,6 +505,32 @@ depth = -99999;
         ganha_categoria("especiais", "_especial");
     }
 
+    //cristais são a moeda dos upgrades, então tem um botão só pra eles
+    ganha_cristais = function()
+    {
+        for (var p = 0; p < array_length(global.paginas_livro); p++)
+        {
+            var _pagina = global.paginas_livro[p];
+            for (var i = 0; i < array_length(_pagina); i++)
+            {
+                if (global.minerios[$ _pagina[i]].tipo == "cristal") soma_item("minerios", _pagina[i], 10);
+            }
+        }
+        log_debug("+10 de cada cristal");
+    }
+
+    zera_cristais = function()
+    {
+        var _inv = global.inventario_global.minerios;
+        var _chaves = struct_get_names(_inv);
+        for (var i = 0; i < array_length(_chaves); i++)
+        {
+            var _minerio = global.minerios[$ _chaves[i]];
+            if (_minerio != undefined && _minerio.tipo == "cristal") _inv[$ _chaves[i]] = 0;
+        }
+        log_debug("Cristais zerados");
+    }
+
     ganha_itens = function()
     {
         ganha_brutos();
@@ -499,13 +547,21 @@ depth = -99999;
     enche_mochila = function()
     {
         var _pedra = global.pedra_atual;
-        var _peso  = global.minerios[$ _pedra].peso;
+        var _peso  = item_peso(_pedra);
+        if (_peso <= 0) return;
+
         var _qtd   = floor((upgrade_valor("mochila") - global.mochila.peso_atual) / _peso);
         if (_qtd <= 0) return;
 
         repeat (_qtd) mochila_guarda(_pedra);
         atualiza_hud_mochila();
         log_debug(string("Mochila cheia (+{0} pedras)", _qtd));
+    }
+
+    enche_stamina = function()
+    {
+        global.dados.stamina_atual = stamina_maxima();
+        log_debug("Stamina cheia");
     }
 
     esvazia_mochila = function()
@@ -637,7 +693,6 @@ depth = -99999;
         dbg_checkbox(ref_create(id, "mostra_tooltip"), "Bloco no mouse (F3)");
         dbg_checkbox(ref_create(id, "mostra_vida_blocos"), "Vida de todos os blocos");
         dbg_checkbox(ref_create(id, "mostra_mapa"), "Mapa da mina (F4)");
-        dbg_checkbox(ref_create(id, "mostra_chances"), "Chances da coluna do mouse");
         dbg_checkbox(ref_create(id, "mostra_log"), "Log na tela");
 
         dbg_section("Player", true);
@@ -646,24 +701,36 @@ depth = -99999;
         dbg_checkbox(ref_create(id, "stamina_infinita"), "Stamina infinita (F6)");
         dbg_checkbox(ref_create(id, "mochila_infinita"), "Mochila infinita");
         dbg_checkbox(ref_create(id, "turbo_player"), "Turbo (velocidade e lanterna)");
+        dbg_button("Encher stamina", enche_stamina);
+
+        //esses sliders mexem no valor base dos upgrades (velocidade: 100 = normal)
+        dbg_slider(ref_create(global.upgrades.velocidade, "valor_base"), 10, 600, "Velocidade (base)", 10);
+        dbg_slider(ref_create(global.upgrades.alcance_lanterna, "valor_base"), 0, 1000, "Lanterna (base)", 10);
 
         dbg_section("Picareta", false);
         dbg_slider_int(ref_create(id, "nivel_picareta_dbg"), 0, array_length(global.tipos_picareta) - 1, "Tipo");
         dbg_slider(ref_create(global.picareta, "dano"), 1, 500, "Dano", 1);
         dbg_slider(ref_create(global.picareta, "cooldown"), 1, 60, "Cooldown (frames)", 1);
+        dbg_slider_int(ref_create(global.picareta, "largura"), 1, 5, "Largura (blocos)");
+        dbg_slider_int(ref_create(global.picareta, "profundidade"), 1, 5, "Profundidade (blocos)");
 
         dbg_section("Mina", true);
         dbg_checkbox(ref_create(id, "sem_escuridao"), "Sem escuridão (F7)");
+        dbg_checkbox(ref_create(id, "mostra_chances"), "Porcentagens dos minérios (run atual)");
+        dbg_slider_int(ref_create(global.dados, "run_atual"), 0, 50, "Run atual (rocha 2 só depois da 3)");
         dbg_button("Limpar blocos da tela", limpa_blocos_tela);
         dbg_button("Regenerar mina", regenera_mina);
 
-        dbg_section("Economia", true);
-        dbg_button("Moeda x10", ganha_dinheiro);
+        dbg_section("Moedas", true);
+        dbg_button("+100", dinheiro_cem);
         dbg_same_line();
+        dbg_button("x10", ganha_dinheiro);
         dbg_button("+1M", dinheiro_milhao);
         dbg_same_line();
         dbg_button("Zerar", zera_dinheiro);
-        dbg_button("+10 de cada item", ganha_itens);
+
+        dbg_section("Inventário", true);
+        dbg_button("+10 todos (sem cristal)", ganha_itens);
         dbg_same_line();
         dbg_button("Zerar inventário", zera_inventario);
         dbg_button("+10 brutos", ganha_brutos);
@@ -671,6 +738,10 @@ depth = -99999;
         dbg_button("+10 refinados", ganha_refinados);
         dbg_same_line();
         dbg_button("+10 especiais", ganha_especiais);
+
+        dbg_button("+10 cristais", ganha_cristais);
+        dbg_same_line();
+        dbg_button("Zerar cristais", zera_cristais);
         dbg_button("Encher mochila", enche_mochila);
         dbg_same_line();
         dbg_button("Esvaziar mochila", esvazia_mochila);
@@ -949,13 +1020,35 @@ depth = -99999;
         if (mostra_tooltip)     desenha_tooltip_bloco();
         if (mostra_mapa && na_mina()) desenha_mapa();
         if (mostra_monitor)     desenha_monitor();
-        if (mostra_chances && na_mina()) with (obj_gerador_minerios) desenha_debug_porcentagens();
+        if (mostra_chances)     desenha_chances();
         if (mostra_log)         desenha_log();
 
         //devolvendo o estado do desenho pro resto do jogo
         draw_set_font(-1);
         draw_set_alpha(1);
         draw_set_colour(c_white);
+    }
+
+    //porcentagens do gerador de minérios (já com os upgrades de Mais Minérios e Mais Cristais)
+    desenha_chances = function()
+    {
+        var _x = 300;
+        var _y = 20;
+
+        if (!na_mina() || !instance_exists(obj_gerador_minerios))
+        {
+            caixa_texto(_x, _y, "Porcentagens: só aparecem dentro da mina", c_yellow);
+            return;
+        }
+
+        var _chances = obj_gerador_minerios.pega_chances(global.biomas[$ room_get_name(room)].minerios);
+        var _pedra   = 100 - _chances.rocha1 - _chances.rocha2 - _chances.cristal;
+
+        var _txt = string("Run {0}\nPedra: {1}%\nRocha 1: {2}%\nRocha 2: {3}%\nCristal: {4}%",
+            global.dados.run_atual, round(_pedra * 10) / 10, round(_chances.rocha1 * 10) / 10,
+            round(_chances.rocha2 * 10) / 10, round(_chances.cristal * 10) / 10);
+
+        caixa_texto(_x, _y, _txt);
     }
 
     desenha_monitor = function()
@@ -1020,7 +1113,7 @@ depth = -99999;
 
         var _txt = string("{0}\nx {1}  y {2}\ndepth {3}\nstamina {4}/{5}\nmochila {6}/{7}",
             nome_estado(_p), round(_p.x), round(_p.y), _p.depth,
-            round(global.dados.stamina_atual), upgrade_valor("stamina"),
+            round(global.dados.stamina_atual), round(stamina_maxima()),
             global.mochila.peso_atual, upgrade_valor("mochila"));
 
         caixa_texto(_gx + 40, _gy - 120, _txt, c_white, .5);

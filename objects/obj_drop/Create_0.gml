@@ -76,7 +76,7 @@ item_caindo = function()
     
     _drop.sprite_index = spr_minerios;
     _drop.image_index = global.minerios[$ tipo_item].sprite;
-    _drop.peso = global.minerios[$ tipo_item].peso;
+    _drop.peso = item_peso(tipo_item);
 }
 
 //se atrai até o player

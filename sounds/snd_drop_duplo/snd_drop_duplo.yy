@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.50342405,
+  "duration":0.46730158,
   "exportDir":"",
   "name":"snd_drop_duplo",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_drop_duplo.wav",
-  "volume":0.8,
+  "soundFile":"snd_drop_duplo.ogg",
+  "volume":0.1,
 }
