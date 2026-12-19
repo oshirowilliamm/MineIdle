@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_texto",
+  "%Name":"scr_funcoes_texto",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_texto",
+  "name":"scr_funcoes_texto",
   "parent":{
     "name":"scripts",
     "path":"folders/geral/scripts.yy",

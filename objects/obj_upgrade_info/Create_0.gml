@@ -53,7 +53,7 @@ espaco_fundo_custo = 45;
 wrap = caixa_w - ((margem + 10) * 2);
 
 //altura da descrição
-desc_height = scribble(dados.descricao)
+desc_height = scribble(txt(dados.descricao))
     .starting_format("fnt_pixel_outline", c_white)
     .scale(escala_txt)
     .wrap(wrap)
@@ -191,7 +191,7 @@ desenha_nome = function(_x, _y)
 {
     var _xscale = (escala_txt * escala_efeito.xscale) * 1.5;
     var _yscale = (escala_txt * escala_efeito.yscale) * 1.5;
-    var _texto  = string("[rainbow][wave]{0}[/]", dados.nome);
+    var _texto  = string("[rainbow][wave]{0}[/]", txt(dados.nome));
     
     texto_scribble(_x, _y, _texto, _xscale, _yscale, 1, 1,, alpha);
 }
@@ -202,7 +202,7 @@ desenha_descricao = function(_x, _y)
     var _yscale = escala_txt;
     
     //distancia do wrap
-    texto_scribble_ext(_x, _y, dados.descricao, _xscale, _yscale, 1,,, alpha_desc,,, wrap);
+    texto_scribble_ext(_x, _y, txt(dados.descricao), _xscale, _yscale, 1,,, alpha_desc,,, wrap);
 }
 
 desenha_valor = function(_x, _y)
