@@ -217,6 +217,8 @@ selecao = function()
     
     if (_mouse_sobre)
     {
+        global.cursor = 2;
+        
         //hover 
         if (!hover)
         {

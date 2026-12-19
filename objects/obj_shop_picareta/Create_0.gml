@@ -150,6 +150,7 @@ interacao_botao = function(_mouse_sobre)
         {
             if (global.nivel_picareta != index)
             {
+                global.cursor = 2;
                 escala_botao.atualiza(.9,, 1);
             }
         }
@@ -158,6 +159,8 @@ interacao_botao = function(_mouse_sobre)
         {
             if (global.nivel_picareta != index)
             {
+                global.cursor = 2;
+                
                 //efeitos
                 botao_efx = lerp(botao_efx, -30, .1);
                 escala_botao.atualiza(1.1);

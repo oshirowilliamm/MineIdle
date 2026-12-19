@@ -126,6 +126,12 @@ cria_drop = function()
         toca_som(snd_drop_duplo, .2);
     }
     
+    //se for cristal
+    if (dados.tipo == "cristal")
+    {
+        _qtd++;
+    }
+    
     //infos pra mandar pro drop
     var _infos = {index: dados.sprite, tipo: tipo_bloco};
     

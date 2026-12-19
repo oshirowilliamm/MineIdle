@@ -202,6 +202,9 @@ desenha_escuridao = function()
     
     gpu_set_blendmode(bm_normal);
     
+    //picareta por cima do halo
+    with (obj_picareta) event_perform(ev_draw, 0);
+    
     //aplicando a surface
     gpu_set_blendmode_ext(bm_dest_colour, bm_zero);
     draw_surface(sombra_surface, _cam_x, _cam_y);

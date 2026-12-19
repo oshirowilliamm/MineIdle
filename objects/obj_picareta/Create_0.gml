@@ -197,6 +197,7 @@ linha_mineracao = function()
         {
             bloco = _bloco;
             define_alvos(_x, _y, _dir);
+            global.cursor = 1;
             break;
         }
     }

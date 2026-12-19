@@ -3,7 +3,7 @@
 #macro Y_INICIAL 111
 
 //colunas e linhas
-#macro MAX_COLUNAS 40 
+#macro MAX_COLUNAS 50 
 #macro MAX_LINHAS 10
 
 //margem de visualização dos blocos
@@ -34,7 +34,7 @@ pega_chances = function(_minerio, _col = MAX_COLUNAS)
 {
     var _upgrade_minerio1 = 1 + upgrade_valor("mais_minerios") / 100;
     var _upgrade_minerio2 = 1 + (upgrade_valor("mais_minerios") * 5) / 100;
-    var _upgrade_minerio3 = 1 + (upgrade_valor("mais_minerios") * 10) / 100;
+    var _upgrade_minerio3 = 1 + (upgrade_valor("mais_minerios") * 7) / 100;
     var _upgrade_cristal = 1 + upgrade_valor("mais_cristais") / 100;
     
     //chances dos minerios e cristal
@@ -48,10 +48,8 @@ pega_chances = function(_minerio, _col = MAX_COLUNAS)
     }
     
     //disposição dos minerios
-    var _terco = MAX_COLUNAS / 3;
-    
-    if (_col < _terco) _chances.rocha2 = 0;
-    if (_col < _terco * 2) _chances.rocha3 = 0;
+    if (_col < MAX_COLUNAS * .25) _chances.rocha2 = 0;
+    if (_col < MAX_COLUNAS * .7) _chances.rocha3 = 0;
     
     //cristal so dps do upgrade
     if (!upgrade_valor("desbloqueia_cristal")) _chances.cristal = 0;
@@ -103,9 +101,24 @@ sorteia_bloco = function(_col, _linha)
     
     //sorteando um numero
     var _sorteio = random(100);
-    var _limite = _chances.cristal;
+    
+    //paredão no final do bioma
+    if (_col >= MAX_COLUNAS - 2) return "b2_pedra";
+    if (_col == MAX_COLUNAS - 3) 
+    {
+        if (random(100) < 70) return "b2_pedra";
+    }
+    if (_col == MAX_COLUNAS - 4) 
+    {
+        if (random(100) < 50) return "b2_pedra";
+    }
+    if (_col == MAX_COLUNAS - 5) 
+    {
+        if (random(100) < 30) return "b2_pedra";
+    }
     
     //cristal
+    var _limite = _chances.cristal;
     if (_sorteio < _limite) return _minerios.cristal.nome;
     
     //rocha3

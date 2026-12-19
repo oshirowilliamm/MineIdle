@@ -56,7 +56,7 @@ global.minerios =
         cor:            cor_b1_rocha2,
         valor:          20,
         peso:           6,
-        vida:           300,
+        vida:           200,
         tempo_refina:   6 * FPS
     }),
     
@@ -66,9 +66,9 @@ global.minerios =
         tipo:           "rocha",
         sprite:         3,
         cor:            cor_b1_rocha3,
-        valor:          60,
+        valor:          40,
         peso:           10,
-        vida:           600,
+        vida:           400,
         tempo_refina:   12 * FPS,
         picareta:       1
     }),
@@ -140,6 +140,23 @@ global.minerios =
     
     #endregion
     
+    #region Bioma 2
+    
+    //brutos
+    b2_pedra: new cria_minerio(
+    {
+        nome:           "Pedra 2",
+        tipo:           "pedra",
+        sprite:         5,
+        cor:            cor_b2_pedra,
+        valor:          15,
+        peso:           5,
+        vida:           200,
+        picareta:       1
+    }),
+    
+    #endregion
+    
     #region Cristais
        
     b1_cristal: new cria_minerio(
@@ -149,7 +166,7 @@ global.minerios =
         sprite:         4,
         cor:            cor_b1_cristal,
         peso:           2,
-        vida:           80
+        vida:           50
     }),
     
     #endregion

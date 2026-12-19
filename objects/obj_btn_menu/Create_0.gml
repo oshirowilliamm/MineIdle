@@ -57,6 +57,8 @@ desenha_menu = function(_mx = mouse_x, _my = mouse_y)
     
     if (_mouse_sobre)
     {
+        global.cursor = 2;
+        escala.retorna();
         
         //desloca pra direita
         deslocamento = lerp(deslocamento, 10, .1);
@@ -77,6 +79,7 @@ desenha_menu = function(_mx = mouse_x, _my = mouse_y)
         {
             selecao();
             toca_som(snd_click, .1);
+            escala.squash(.8);
         }
     }
     else

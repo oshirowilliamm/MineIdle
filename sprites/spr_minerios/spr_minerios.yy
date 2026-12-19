@@ -17,6 +17,7 @@
     {"$GMSpriteFrame":"v1","%Name":"65b99ecb-aeab-4928-9221-41c0637a5e2b","name":"65b99ecb-aeab-4928-9221-41c0637a5e2b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"fe7b1561-0ec0-4084-909d-a632834df54b","name":"fe7b1561-0ec0-4084-909d-a632834df54b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"5e5be3a4-150f-4f1f-84aa-7c4bb9fad2b3","name":"5e5be3a4-150f-4f1f-84aa-7c4bb9fad2b3","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"16e30d2f-4f48-4830-8166-f35b0847a4bd","name":"16e30d2f-4f48-4830-8166-f35b0847a4bd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"3b56a888-3b4b-4569-959b-ab43e7fb2c05","name":"3b56a888-3b4b-4569-959b-ab43e7fb2c05","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":1,
@@ -54,7 +55,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":6.0,
+    "length":7.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -89,8 +90,11 @@
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5e5be3a4-150f-4f1f-84aa-7c4bb9fad2b3","path":"sprites/spr_minerios/spr_minerios.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"bca2b892-3136-4230-b50a-a4ea095ed344","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"16e30d2f-4f48-4830-8166-f35b0847a4bd","path":"sprites/spr_minerios/spr_minerios.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"67b8ae1b-7f6d-4acc-b466-8a01bf121b2d","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"3b56a888-3b4b-4569-959b-ab43e7fb2c05","path":"sprites/spr_minerios/spr_minerios.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"31dc8a1c-e863-42ce-9fe7-43fadd994722","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"31dc8a1c-e863-42ce-9fe7-43fadd994722","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

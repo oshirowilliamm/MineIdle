@@ -30,7 +30,8 @@ if (y >= y_dest)
         
         //aplicando texto e efeito
         peso_voador += other.peso;
-        texto_voador.texto = string("[wave]+{0}kg[/]", string_format(peso_voador, 1, 1));
+        var _casas = frac(peso_voador) == 0 ? 0 : 1;
+        texto_voador.texto = string("[wave]+{0}kg[/]", string_format(peso_voador, 1, _casas));
         texto_voador.reinicia(_x, _y);
         
         //som

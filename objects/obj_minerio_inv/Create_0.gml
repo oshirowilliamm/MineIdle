@@ -178,12 +178,16 @@ selecao = function()
     //verifica se o mouse esta em cima
     if (mouse_sobre_ui(x, y, sprite, escala))
     {
+        global.cursor = 3;
+        
         //se foi descoberto
         if (_qtd != undefined)
         {
             //se tem mais que 0
             if (_qtd > 0)
             {
+                global.cursor = 2;
+                
                 //interação
                 if (room == rm_shop)
                 {

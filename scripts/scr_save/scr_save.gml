@@ -161,6 +161,7 @@ function new_game()
 {
     //zerando os dados do jogo
     aplica_dados(json_parse(global.jogo_zerado));
+    global.dados.stamina_atual = global.stamina_max;
     
     //garatindo que a mochila fique vazia
     mochila_esvazia();

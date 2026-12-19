@@ -36,8 +36,10 @@ voltar_click = function()
     var _rect = point_in_rectangle(_mx, _my, _x1, _y1, _x2, _y2);
     
     //ao clicar no retangulo, sai
-    if (_rect && global.mouse_pressed)
+    if (_rect)
     {
-        voltar();
+        global.cursor = 2;
+        
+        if (global.mouse_pressed) voltar();
     }
 }

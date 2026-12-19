@@ -19,12 +19,16 @@ global.mouse_hud        = false;
 global.mouse_hold       = noone;
 global.mouse_pressed    = noone;
 global.mouse_released   = noone;
+global.cursor           = 0;
 
 //contador de click
 global.mouse_clicado    = noone;
 atraso_click = 20;
 intervalo_click = 6;
 timer_click = 0;
+
+
+
 
 //função para o click segurado
 click_segurado = function()

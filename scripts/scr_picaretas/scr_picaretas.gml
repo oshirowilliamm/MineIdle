@@ -2,7 +2,7 @@
 global.tipos_picareta =
 [
     {
-        nome: "Picareta de Pedra", 
+        nome: "Picareta Inicial", 
         dano: 10, 
         cooldown: 36, 
         largura: 1,
@@ -14,19 +14,19 @@ global.tipos_picareta =
     },
     
     {
-        nome: "Picareta de Ametilita", 
+        nome: "Picareta de Malacuru", 
         dano: 20, 
         cooldown: 46, 
         largura: 2,
         profundidade: 1,
         
-        preco: 30, 
+        preco: 20, 
         minerio: "b1_rocha2",
         comprada: false
     },
     
     {
-        nome: "Picareta de Malacuru", 
+        nome: "Picareta de Sapônix", 
         dano: 35, 
         cooldown: 56, 
         largura: 3,

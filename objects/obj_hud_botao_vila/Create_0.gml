@@ -45,6 +45,7 @@ selecao = function(_x, _y, _xscale, _yscale)
 {
     if (mouse_sobre_ui(_x, _y, spr_caixa_vila, _xscale, _yscale))
     {
+        global.cursor = 2;
         global.mouse_hud = true;
         
         //efeito

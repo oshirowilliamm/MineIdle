@@ -13,7 +13,7 @@ y_minerio = 0;
 texto_xscale = .15;
 texto_yscale = .15;
 espaco_x = 130;
-espaco_y = 170;
+espaco_y = 130;
 espaco_y_linha = 65;
 
 //variaveis de controle
@@ -75,7 +75,7 @@ atualiza_livro = function()
 {
     x_livro = x_geral - (sprite_get_width(spr_livro) * escala) + 80;
     x_minerio = x_livro + 105;
-    y_minerio = y_livro - 225;
+    y_minerio = y_livro - 240;
 }
 
 checa_colunas = function()
