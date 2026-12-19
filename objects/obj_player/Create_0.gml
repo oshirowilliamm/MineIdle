@@ -43,6 +43,9 @@ x_inicio = 205;
 y_inicio = 280;
 spd_voo = 2;
 
+//reinicio da mina
+reiniciando = false;
+
 
 
 
@@ -338,7 +341,7 @@ estado_desmaio = function()
     //qnd o tempo passar, rola a transição
     if (tempo_desmaio >= 1.5 * FPS)
     {
-        cria_transicao(rm_vila);
+        with (obj_corda) tela = true;
     }
 }
 
@@ -423,7 +426,7 @@ estado_desativado = function()
         else
         {
             //perdendo stamina aos poucos
-            if (!global.transicao)
+            if (!global.transicao && estado != estado_desativado)
             {
                 global.dados.stamina_atual -= dano_stamina;
             }
@@ -456,8 +459,6 @@ estado_desativado = function()
     //mochila
     descarrega_mochila = function()
     {
-        if (room != rm_vila) return;
-        
         for (var i = 0; i < array_length(global.mochila.itens); i++)
         {
             var _item = global.mochila.itens[i];

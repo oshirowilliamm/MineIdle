@@ -9,7 +9,5 @@ if (alpha_brilho > 0)
     shader_reset();
 }   
 
-texto_scribble(x, y, texto("upg_dano_desc"), .5)
-
 //debug desenhando o path
 //if (grade != noone) draw_path(path, x_inicio, y_inicio, true);

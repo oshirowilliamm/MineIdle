@@ -27,6 +27,8 @@ atraso_click = 20;
 intervalo_click = 6;
 timer_click = 0;
 
+global.tempo_run = 0;
+
 
 
 
@@ -103,13 +105,14 @@ pausando = function()
     if (keyboard_check_pressed(vk_escape))
     {
         //n pode pausar
-        if (!pause && (room == rm_menu || global.transicao || instance_exists(obj_voltar))) return;   
+        var _tela_run = instance_exists(obj_corda) && obj_corda.tela;
+        
+        if (!pause && (room == rm_menu || global.transicao || instance_exists(obj_voltar) || _tela_run)) return;   
         
         alterna_pause();
     }
 }
 
-//tela do fundo do pause
 desenha_pause = function()
 {
     if (!pause) return;

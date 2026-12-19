@@ -109,7 +109,7 @@ luz_drop = function(_cam_x, _cam_y)
 
 luz_corda = function(_cam_x, _cam_y)
 {
-    if (!instance_exists(obj_corda_cima) || !instance_exists(obj_corda_baixo)) return
+    if (!instance_exists(obj_corda_cima) || !instance_exists(obj_corda)) return
     
     var _onda = (sin(3 * current_time / 1000) + 1) / 2 * .05;
     var _brilho = 1;
@@ -126,7 +126,7 @@ luz_corda = function(_cam_x, _cam_y)
         draw_sprite_ext(spr_circulo_luz_corda, 0, _x, _y, _escala, _escala, 0, cor_corda, _brilho);
     }
     
-    with (obj_corda_baixo) 
+    with (obj_corda) 
     {
         //posição
         var _x = x - _cam_x + 5;

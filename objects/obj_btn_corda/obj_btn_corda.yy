@@ -1,21 +1,18 @@
 {
   "$GMObject":"",
-  "%Name":"obj_corda_baixo",
+  "%Name":"obj_btn_corda",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":64,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_corda_baixo",
+  "name":"obj_btn_corda",
   "overriddenProperties":[],
   "parent":{
-    "name":"decoracao",
-    "path":"folders/mina/decoracao.yy",
+    "name":"tela_jornada",
+    "path":"folders/mina/tela_jornada.yy",
   },
-  "parentObjectId":{
-    "name":"obj_interagiveis",
-    "path":"objects/obj_interagiveis/obj_interagiveis.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -33,10 +30,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_corda_baixo",
-    "path":"sprites/spr_corda_baixo/spr_corda_baixo.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }
