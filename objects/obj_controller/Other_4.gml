@@ -1,0 +1,1 @@
+global.jornada_aberta = false;

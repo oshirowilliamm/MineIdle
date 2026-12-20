@@ -1,3 +1,10 @@
+global.transicao = false;
+
+#macro EM_TRANSICAO if (global.transicao) exit
+#macro EM_DESCOBRINDO if (instance_exists(obj_transicao) && obj_transicao.estado == obj_transicao.estado_descobrindo) exit
+
+
+
 //função que chama a transicao
 function cria_transicao(_destino = noone, _xplayer = -1, _yplayer = -1)
 {

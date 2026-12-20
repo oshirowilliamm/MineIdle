@@ -27,7 +27,9 @@ atraso_click = 20;
 intervalo_click = 6;
 timer_click = 0;
 
+//infos da tela de jornada
 global.tempo_run = 0;
+global.coluna_run = 0;
 
 
 
@@ -105,9 +107,8 @@ pausando = function()
     if (keyboard_check_pressed(vk_escape))
     {
         //n pode pausar
-        var _tela_run = instance_exists(obj_corda) && obj_corda.tela;
-        
-        if (!pause && (room == rm_menu || global.transicao || instance_exists(obj_voltar) || _tela_run)) return;   
+        var _situacoes = room == rm_menu || global.transicao || instance_exists(obj_voltar) || global.jornada_aberta;
+        if (!pause && _situacoes) return;   
         
         alterna_pause();
     }

@@ -3,7 +3,7 @@
 #macro Y_INICIAL 111
 
 //colunas e linhas
-#macro MAX_COLUNAS 50 
+#macro MAX_COLUNAS 60 
 #macro MAX_LINHAS 10
 
 //margem de visualização dos blocos
@@ -14,7 +14,7 @@
 #macro BLOCO_HEIGHT 32
 
 //porcentagem de uma pedra virar um minerio
-#macro CHANCE_VEIA 20
+#macro CHANCE_VEIA 15
 
 //contando a run
 global.dados.run_atual++;
@@ -32,24 +32,22 @@ for (var i = 0; i < MAX_COLUNAS; i++)
 //pegando as chances de cada minerio/cristal
 pega_chances = function(_minerio, _col = MAX_COLUNAS)
 {
-    var _upgrade_minerio1 = 1 + upgrade_valor("mais_minerios") / 100;
-    var _upgrade_minerio2 = 1 + (upgrade_valor("mais_minerios") * 5) / 100;
-    var _upgrade_minerio3 = 1 + (upgrade_valor("mais_minerios") * 7) / 100;
+    var _upgrade_minerio = 1 + upgrade_valor("mais_minerios") / 100;
     var _upgrade_cristal = 1 + upgrade_valor("mais_cristais") / 100;
     
     //chances dos minerios e cristal
     var _chances =
     {
-        rocha1: _minerio.rocha1.chance * _upgrade_minerio1,
-        rocha2: _minerio.rocha2.chance * _upgrade_minerio2,
-        rocha3: _minerio.rocha3.chance * _upgrade_minerio3,
+        rocha1: _minerio.rocha1.chance * _upgrade_minerio,
+        rocha2: _minerio.rocha2.chance * _upgrade_minerio,
+        rocha3: _minerio.rocha3.chance * _upgrade_minerio,
         cristal: _minerio.cristal.chance * _upgrade_cristal,
         explosivo: upgrade_valor("bloco_explosivo")
     }
     
     //disposição dos minerios
-    if (_col < MAX_COLUNAS * .25) _chances.rocha2 = 0;
-    if (_col < MAX_COLUNAS * .7) _chances.rocha3 = 0;
+    if (_col < MAX_COLUNAS / 4.6) _chances.rocha2 = 0;
+    if (_col < MAX_COLUNAS / 2.4) _chances.rocha3 = 0;
     
     //cristal so dps do upgrade
     if (!upgrade_valor("desbloqueia_cristal")) _chances.cristal = 0;

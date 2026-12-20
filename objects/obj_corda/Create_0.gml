@@ -7,7 +7,6 @@ height = display_get_gui_height();
 
 //controle pra tela
 fundo = noone;
-tela  = false;
 tempo = 0;
 
 
@@ -20,9 +19,9 @@ volta_vila = function()
 
 tela_jornada = function()
 {
-    tela = !tela;
+    global.jornada_aberta = true;
     
-    if (tela)
+    if (global.jornada_aberta)
     {
         //tirando a tecla
         with (obj_tecla) 
@@ -97,6 +96,12 @@ texto_minerios = function(_x, _y, _escala)
     }
 }
 
+texto_coluna = function(_x, _y, _escala)
+{
+    var _texto = string("Profundidade:              {0}", global.coluna_run);
+    texto_scribble(_x, _y, _texto, _escala, _escala, 1, 1);
+}
+
 texto_tempo = function(_x, _y, _escala)
 {
     //tempo
@@ -110,7 +115,7 @@ texto_tempo = function(_x, _y, _escala)
     var _txt_seg = string_replace_all(string_format(_seg, 2, 0), " ", "0");
     var _txt_ms  = string_replace_all(string_format(_ms, 2, 0), " ", "0");
     
-    var _tempo = string("Tempo:         {0}:{1}:{2}", _txt_min, _txt_seg, _txt_ms);
+    var _tempo = string("Tempo:             {0}:{1}:{2}", _txt_min, _txt_seg, _txt_ms);
     texto_scribble(_x, _y, _tempo, _escala, _escala, 1, 1);
 }
 
@@ -143,15 +148,17 @@ infos = function()
     
     texto_minerios(_x, _y, _escala);
     _y += 200;
+    texto_coluna(_x, _y, _escala);
+    _y += 100;
     texto_tempo(_x, _y, _escala);
-    _y += 250;
+    _y += 150;
     botoes(_x - 120, _y);
 }
 
 //desenhando a tela
 desenha_tela = function()
 {
-    if (!tela) return;
+    if (!global.jornada_aberta) return;
     
     //desenhando blur
     shader_set(sh_blur);

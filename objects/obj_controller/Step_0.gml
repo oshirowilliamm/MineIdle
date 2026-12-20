@@ -10,12 +10,19 @@ if (DEBUG_MODE)
 //pegando tempo da jornada
 if (array_contains(global.rooms_mina, room))
 {
-    var _tela_run = instance_exists(obj_corda) && obj_corda.tela;
-    
     //so roda o tempo se n esta com a tela da jornada ou pausada
-    if (!_tela_run && !pause) global.tempo_run++;
+    if (!global.jornada_aberta && !pause) global.tempo_run++;
+    
+    //pegando a coluna atual
+    if (instance_exists(obj_player))
+    {
+        var _col = floor((obj_player.x - X_INICIAL + BLOCO_WIDTH / 2) / BLOCO_WIDTH) + 1;
+        
+        global.coluna_run = max(global.coluna_run, _col);
+    }
 }
 else
 {
     global.tempo_run = 0;
+    global.coluna_run = 0;
 }

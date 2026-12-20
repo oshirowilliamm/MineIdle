@@ -83,6 +83,7 @@ global.upgrades =
         descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]10%[/]",
         sprite:         1,
         custo_base:     15,
+        level_max:      10,
         valor_base:     0,
         incremento:     10,
         sufixo:         "%"
@@ -93,7 +94,8 @@ global.upgrades =
         nome:           "Estamina II",
         descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]30%[/]",
         sprite:         1,
-        custo_base:     150,
+        custo_base:     500,
+        level_max:      10,
         valor_base:     0,
         incremento:     30,
         sufixo:         "%",
@@ -106,6 +108,7 @@ global.upgrades =
         descricao:      "Aumenta a [cor_stamina]estamina[/] em [cor_valor]300%[/]",
         sprite:         1,
         custo_base:     99999,
+        level_max:      10,
         valor_base:     0,
         incremento:     300,
         sufixo:         "%",
@@ -115,12 +118,12 @@ global.upgrades =
     velocidade: new cria_upgrade(
     {
         nome:           "Velocidade Anfíbia I",
-        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]10%[/]",
+        descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]5%[/]",
         sprite:         7,
         custo_base:     40,
-        level_max:      3,
+        level_max:      5,
         valor_base:     100,
-        incremento:     10,
+        incremento:     5,
         sufixo:         "%"
     }),
     
@@ -130,7 +133,7 @@ global.upgrades =
         descricao:      "Aumenta sua velocidade de movimentação em [cor_valor]50%[/]",
         sprite:         7,
         custo_base:     99999,
-        level_max:      1,
+        level_max:      5,
         valor_base:     0,
         incremento:     50,
         sufixo:         "%",
@@ -171,6 +174,7 @@ global.upgrades =
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]15kg[/]",
         sprite:         2,
         custo_base:     15,
+        level_max:      10,
         valor_base:     30,
         incremento:     15,
         sufixo:         "kg"
@@ -181,7 +185,8 @@ global.upgrades =
         nome:           "Mochila II",
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]35kg[/]",
         sprite:         2,
-        custo_base:     120,
+        custo_base:     500,
+        level_max:      10,
         valor_base:     0,
         incremento:     35,
         sufixo:         "kg",
@@ -194,6 +199,7 @@ global.upgrades =
         descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]120kg[/]",
         sprite:         2,
         custo_base:     99999,
+        level_max:      10,
         valor_base:     0,
         incremento:     120,
         sufixo:         "kg",
@@ -203,12 +209,12 @@ global.upgrades =
     alcance_lanterna: new cria_upgrade(
     {
         nome:           "Lanterna I",
-        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]60%[/]",
+        descricao:      "Aumenta o [cor_lanterna]alcance da lanterna[/] em [cor_valor]40%[/]",
         sprite:         5,
         custo_base:     20,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     60,
+        incremento:     40,
         sufixo:         "%"
     }),
     
@@ -255,6 +261,7 @@ global.upgrades =
         descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]50%[/]",
         sprite:         10,
         custo_base:     15,
+        level_max:      10,
         valor_base:     0,
         incremento:     50,
         sufixo:         "%"
@@ -281,6 +288,7 @@ global.upgrades =
         descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]30%[/]",
         sprite:         3,
         custo_base:     25,
+        aumento_custo:  1.5,
         valor_base:     0,
         incremento:     30,
         sufixo:         "%"
@@ -292,7 +300,8 @@ global.upgrades =
         descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]50%[/]",
         sprite:         3,
         cristal:        "b1_cristal",
-        custo_cristal:  50,
+        custo_cristal:  40,
+        aumento_custo:  1.5,
         valor_base:     0,
         incremento:     50,
         sufixo:         "%",
@@ -319,6 +328,7 @@ global.upgrades =
         sprite:         3,
         cristal:        "b1_cristal",
         custo_cristal:  5,
+        level_max:      10,
         valor_base:     0,
         incremento:     5,
         sufixo:         "%"
@@ -331,6 +341,7 @@ global.upgrades =
         sprite:         3,
         cristal:        "b1_cristal",
         custo_cristal:  99999,
+        level_max:      10,
         valor_base:     0,
         incremento:     15,
         sufixo:         "%",
@@ -340,12 +351,13 @@ global.upgrades =
     chance_critico: new cria_upgrade(
     {
         nome:           "Golpe Crítico",
-        descricao:      "Aumenta a [cor_picareta]chance de crítico[/] da picareta em [cor_valor]2%[/]",
+        descricao:      "Aumenta a [cor_picareta]chance de crítico[/] da picareta em [cor_valor]1%[/]",
         sprite:         6,
         cristal:        "b1_cristal",
         custo_cristal:  2,
+        level_max:      10,
         valor_base:     0,
-        incremento:     2,
+        incremento:     1,
         sufixo:         "%"
     }),
     
@@ -357,6 +369,7 @@ global.upgrades =
         cristal:        "b1_cristal",
         custo_cristal:  5,
         level_max:      3,
+        aumento_custo:  1.5,
         valor_base:     1.5,
         incremento:     0.25
     }),
@@ -367,48 +380,49 @@ global.upgrades =
         descricao:      "Sempre que você der um [cor_picareta]dano crítico[/], tem [cor_valor]5%[/] de chance de recuperar [cor_stamina]estamina[/]",
         sprite:         12,
         cristal:        "b1_cristal",
-        custo_cristal:  99999,
+        custo_cristal:  10,
         level_max:      3,
         valor_base:     0,
         incremento:     5,
         sufixo:         "%"
     }),
     
-    chance_drop: new cria_upgrade(
+    drop_duplo: new cria_upgrade(
     {
         nome:           "Mais Drops I",
-        descricao:      "Aumenta a chance do minério [cor_minerio]deixar mais drops[/] em [cor_valor]1%[/]",
+        descricao:      "Minério tem [cor_valor]5%[/] de chance de [cor_minerio]drop duplo[/]",
         sprite:         0,
         cristal:        "b1_cristal",
         custo_cristal:  5,
+        level_max:      10,
         valor_base:     0,
-        incremento:     1,
+        incremento:     5,
         sufixo:         "%"
     }),
     
-    chance_drop2: new cria_upgrade(
+    drop_duplo2: new cria_upgrade(
     {
         nome:           "Mais Drops II",
-        descricao:      "Aumenta a chance do minério [cor_minerio]deixar mais drops[/] em [cor_valor]5%[/]",
+        descricao:      "Minério tem [cor_valor]15%[/] de chance de [cor_minerio]drop duplo[/]",
         sprite:         0,
         cristal:        "b1_cristal",
-        custo_cristal:  99999,
+        custo_cristal:  30,
         valor_base:     0,
         incremento:     5,
         sufixo:         "%",
-        soma_em:        "chance_drop"
+        soma_em:        "drop_duplo"
     }),
     
     drop_triplo: new cria_upgrade(
     {
-        nome:           "Drop Triplo",
-        descricao:      "Minério tem chance de [cor_minerio]deixar 3 drops[/]",
+        nome:           "Drop Triplo I",
+        descricao:      "Minério tem [cor_valor]5%[/] de chance de [cor_minerio]drop triplo[/]",
         sprite:         0,
         cristal:        "b1_cristal",
-        custo_cristal:  99999,
-        level_max:      1,
+        custo_cristal:  40,
+        level_max:      10,
         valor_base:     0,
-        incremento:     1,
+        incremento:     5,
         sufixo:         "%"
     }),
     
@@ -443,11 +457,11 @@ global.upgrades =
     mais_minerios: new cria_upgrade(
     {
         nome:           "Mais Minérios I",
-        descricao:      "Aumenta a chance de aparecer [cor_minerio]minério[/] em [cor_valor]20%[/]",
+        descricao:      "Aumenta a chance de aparecer [cor_minerio]minério[/] em [cor_valor]30%[/]",
         sprite:         4,
         custo_base:     25,
         valor_base:     0,
-        incremento:     20,
+        incremento:     30,
         sufixo:         "%"
     }),
     
@@ -466,11 +480,11 @@ global.upgrades =
     mais_cristais: new cria_upgrade(
     {
         nome:           "Mais Cristais I",
-        descricao:      "Aumenta a chance de aparecer [cor_minerio]cristais[/] em [cor_valor]30%[/]",
+        descricao:      "Aumenta a chance de aparecer [cor_minerio]cristais[/] em [cor_valor]20%[/]",
         sprite:         9,
-        custo_base:     100,
+        custo_base:     30,
         valor_base:     0,
-        incremento:     30,
+        incremento:     20,
         sufixo:         "%"
     }),
     
@@ -519,7 +533,7 @@ global.upgrades =
         sprite:         11,
         custo_base:     40,
         valor_base:     0,
-        aumento_custo:  1.5,
+        aumento_custo:  1.7,
         level_max:      3,
         incremento:     20,
         sufixo:         "%"
@@ -568,11 +582,11 @@ global.upgrades =
     valor_upgrade_moeda: new cria_upgrade(
     {
         nome:           "Valor dos Upgrades I",
-        descricao:      "Diminui o [cor_venda]valor de moedas dos upgrades[/] em [cor_valor]5%[/]",
+        descricao:      "Diminui o [cor_venda]valor de moedas dos upgrades[/] em [cor_valor]10%[/]",
         sprite:         11,
         custo_base:     100,
         valor_base:     0,
-        incremento:     5,
+        incremento:     10,
         sufixo:         "%"
     }),
     

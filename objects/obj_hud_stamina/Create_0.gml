@@ -18,7 +18,7 @@ cor_base = cor_stamina;
 cor_atual = cor_base;
 
 //variaveis da borda vermelha
-limite_borda = 20;
+limite_borda = 30;
 fase = 0
 alpha = 0;
 
@@ -136,7 +136,7 @@ desenha_stamina = function()
     
     //pegando valor da stamina descendo em blocos
     var _blocos     = ceil(global.dados.stamina_atual / 5);
-    var _stamina    = _blocos * 5 / stamina_max;
+    var _stamina    = global.dados.stamina_atual / stamina_max;
     stamina_desenhada = lerp(stamina_desenhada, _stamina, .1);
     
     //efeitos
@@ -158,7 +158,7 @@ desenha_stamina = function()
     
     //desenhando a barra
     draw_sprite_stretched(spr_barra_stamina, 1, _x, _y, _width, _height);
-    draw_sprite_stretched_ext(spr_barra_stamina, 3, _x, _y, _width * stamina_branca, _height, c_white, 1);
+    //draw_sprite_stretched_ext(spr_barra_stamina, 3, _x, _y, _width * stamina_branca, _height, c_white, 1);
     draw_sprite_stretched_ext(spr_barra_stamina, 2, _x, _y, _width * stamina_desenhada, _height, cor_atual, 1);
     draw_sprite_stretched(spr_barra_stamina, 0, _x, _y, _width, _height);
     

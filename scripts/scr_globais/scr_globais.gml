@@ -21,3 +21,6 @@ global.pedra_atual = "b1_pedra";
 global.modos = [1, 5, "MAX"];
 global.modo_atual = 0;
 global.modo_venda = global.modos[global.modo_atual];
+
+//tela da jornada aberta
+global.jornada_aberta = false;

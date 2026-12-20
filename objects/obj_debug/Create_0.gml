@@ -435,6 +435,12 @@ if (!DEBUG_MODE)
 
 #region Ações dos botões
 
+    dinheiro_dez = function()
+    {
+        global.dados.moeda += 10;
+        log_debug("+10 de moeda");
+    }
+
     dinheiro_cem = function()
     {
         global.dados.moeda += 100;
@@ -722,6 +728,8 @@ if (!DEBUG_MODE)
         dbg_button("Regenerar mina", regenera_mina);
 
         dbg_section("Moedas", true);
+        dbg_button("+10", dinheiro_dez);
+        dbg_same_line();
         dbg_button("+100", dinheiro_cem);
         dbg_same_line();
         dbg_button("x10", ganha_dinheiro);

@@ -26,7 +26,7 @@ picareta = instance_create_depth(x, y, depth, obj_picareta);
 picareta.dono = id;
 
 //variaveis de stamina
-dano_stamina = 1 / FPS;
+dano_stamina = 1.5 / FPS;
 
 //variaveis para tecla de interação
 tecla = noone;
@@ -341,7 +341,7 @@ estado_desmaio = function()
     //qnd o tempo passar, rola a transição
     if (tempo_desmaio >= 1.5 * FPS)
     {
-        with (obj_corda) tela = true;
+        global.jornada_aberta = true;
     }
 }
 

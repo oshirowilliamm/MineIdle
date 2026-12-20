@@ -1,3 +1,5 @@
+#macro USA_SAVE true
+
 global.save_atual = 1;
 
 function save_upgrade()

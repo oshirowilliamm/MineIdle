@@ -20,7 +20,7 @@ selecao = function()
         if (global.mouse_pressed && !global.transicao)
         {
             //player volta ao normal
-            with (obj_player) estado = estado_parado;
+            with (obj_player) estado = estado_transicao;
             
             //acao
             if (!reiniciar)

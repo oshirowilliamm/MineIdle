@@ -16,6 +16,8 @@ if (y >= y_dest)
     	//efeito
         escala.squash(1.5, .5);
         
+        if (global.jornada_aberta) break;
+        
         //efeito de texto voador
         var _x = x_mochila + 120;
         var _y = y_mochila + 30;
