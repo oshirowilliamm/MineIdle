@@ -57,6 +57,7 @@ estado_explodindo = function()
 {
     //determinando o alcance da explosão (quantos blocos olhar)
     var _alcance = floor(raio_total);
+    var _dano = picareta_dano(false, false) * 5;
     
     //rodando os blocos do lado (5x5)
     for (var i = -_alcance; i <= _alcance; i++)
@@ -74,18 +75,18 @@ estado_explodindo = function()
             var _y = y + j * BLOCO_HEIGHT;
             var _bloco = instance_position(_x, _y, obj_minerio);
             
-            //ignorando quem n existe
-            if (_bloco == noone) continue;
+            //ignorando quem n existe e se o bloco n pode ser quebrado
+            if (_bloco == noone || _bloco.dados.picareta > global.nivel_picareta) continue;
             
             //dano do centro
             if (_dist <= raio_quebra)
             {
-                _bloco.recebe_dano(_bloco.vida, false, false);
+                _bloco.recebe_dano(_dano, false, false);
             }
             //dano da borda
             else
             {
-                _bloco.recebe_dano(_bloco.vida * .4, false, false);
+                _bloco.recebe_dano(_dano / 2, false, false);
             }
         }
     }

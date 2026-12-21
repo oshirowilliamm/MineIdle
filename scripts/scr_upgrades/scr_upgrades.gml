@@ -348,6 +348,44 @@ global.upgrades =
         soma_em:        "velocidade_picareta"
     }),
     
+    impacto: new cria_upgrade(
+    {
+        nome:           "Impacto da Picareta",
+        descricao:      "Ao atingir um bloco, dá dano aos blocos ao redor.",
+        sprite:         3,
+        cristal:        "b1_cristal",
+        custo_cristal:  2,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     1
+    }),
+    
+    impacto_chance: new cria_upgrade(
+    {
+        nome:           "Chance do Impacto I",
+        descricao:      "Aumenta a chance do impacto em [cor_valor]2%[/].",
+        sprite:         3,
+        cristal:        "b1_cristal",
+        custo_cristal:  5,
+        level_max:      10,
+        valor_base:     10,
+        incremento:     1,
+        sufixo:         "%"
+    }),
+    
+    impacto_dano: new cria_upgrade(
+    {
+        nome:           "Dano do Impacto I",
+        descricao:      "Aumenta o dano do impacto em [cor_valor]10%[/].",
+        sprite:         3,
+        cristal:        "b1_cristal",
+        custo_cristal:  5,
+        level_max:      10,
+        valor_base:     20,
+        incremento:     10,
+        sufixo:         "%"
+    }),
+    
     chance_critico: new cria_upgrade(
     {
         nome:           "Golpe Crítico",
@@ -531,7 +569,8 @@ global.upgrades =
         nome:           "Valor dos Minérios I",
         descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]20%[/]",
         sprite:         11,
-        custo_base:     40,
+        cristal:        "b1_cristal",
+        custo_cristal:  10,
         valor_base:     0,
         aumento_custo:  1.7,
         level_max:      3,
@@ -544,7 +583,8 @@ global.upgrades =
         nome:           "Valor dos Minérios II",
         descricao:      "Aumenta o [cor_venda]valor de venda[/] dos minérios em [cor_valor]50%[/]",
         sprite:         11,
-        custo_base:     99999,
+        cristal:        "b1_cristal",
+        custo_cristal:  40,
         valor_base:     0,
         aumento_custo:  1.5,
         level_max:      3,
@@ -584,7 +624,8 @@ global.upgrades =
         nome:           "Valor dos Upgrades I",
         descricao:      "Diminui o [cor_venda]valor de moedas dos upgrades[/] em [cor_valor]10%[/]",
         sprite:         11,
-        custo_base:     100,
+        cristal:        "b1_cristal",
+        custo_cristal:  10,
         valor_base:     0,
         incremento:     10,
         sufixo:         "%"

@@ -1,3 +1,4 @@
+atualiza_dano_atraso();
 estado();
 
 //efeitos

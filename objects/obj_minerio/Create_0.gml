@@ -16,13 +16,18 @@ vida = dados.vida;
 max_vida = dados.vida;
 
 //tempo pra regeneração
-tempo_regen = 5 * FPS;
+tempo_regen = 7 * FPS;
 timer_regen = tempo_regen;
 
 //brilhinho
 brilho_timer    = irandom_range(1 * FPS, 6 * FPS);
 brilho_frame    = -1;
 brilho_sprite   = spr_brilhinho1;
+
+//dano em area
+dano_atraso = 0;
+timer_atraso = 0;
+
 
 
 
@@ -52,6 +57,7 @@ descarrega_bloco = function()
     }
 }
 
+//recebendo dano
 som_bloco = function(_som)
 {
     if (!_som) return;
@@ -75,7 +81,61 @@ som_bloco = function(_som)
     }
 }
 
-recebe_dano = function(_dano, _critico = false, _som = true)
+atualiza_dano_atraso = function()
+{
+    if (timer_atraso <= 0) return;
+    
+    timer_atraso--;
+    
+    if (timer_atraso <= 0)
+    {
+        recebe_dano(dano_atraso, false, false);
+        dano_atraso = 0;
+    }
+}
+
+impacto = function(_dano, _picareta)
+{
+    if (!_picareta) return
+    
+    //se n teve chance, n faz nada
+    if (upgrade_valor("impacto") <= 0) return;
+    if (random(100) >= upgrade_valor("impacto_chance")) return;
+    
+    var _raio = 1;
+    var _alcance = floor(_raio);
+    
+    //rodando os blocos do lado (5x5)
+    for (var i = -_alcance; i <= _alcance; i++)
+    {
+        for (var j = -_alcance; j <= _alcance; j++)
+        {
+            //tirando o proprio bloco
+            if (j == 0 && i == 0) continue;
+            
+            //pegando distancia em blocos
+            var _dist = sqrt(i * i + j * j);
+            
+            //fora da explosão
+            if (_dist > _raio) continue
+            
+            //pegando os blocos do lado
+            var _x = x + i * BLOCO_WIDTH;
+            var _y = y + j * BLOCO_HEIGHT;
+            var _bloco = instance_position(_x, _y, obj_minerio);
+            
+            //ignorando quem n existe e se o bloco n pode ser quebrado
+            if (_bloco == noone || _bloco.dados.picareta > global.nivel_picareta) continue;
+            
+            //aplicando dano
+            var _damage = _dano * (upgrade_valor("impacto_dano") / 100);
+            _bloco.dano_atraso += _damage;
+            _bloco.timer_atraso = ceil(_dist * 4);
+        }
+    }
+}
+
+recebe_dano = function(_dano, _critico = false, _som = true, _picareta = false)
 {
     //golpe sem dano
     if (_dano <= 0)
@@ -98,6 +158,7 @@ recebe_dano = function(_dano, _critico = false, _som = true)
     
     //tirando vida
     vida -= _dano;
+    impacto(_dano, _picareta);
     
     //tempo de regeneração
     timer_regen = tempo_regen;
@@ -112,6 +173,7 @@ recebe_dano = function(_dano, _critico = false, _som = true)
     aplica_efeito_brilho(_critico ? cor_negativo : c_white);
 }
 
+//morrendo
 cria_drop = function()
 {
     var _qtd = 1;
@@ -184,6 +246,7 @@ morre = function()
     }
 }
 
+//regenera vida
 regenera_vida = function()
 {
     //se a vida estiver cheia, n faz nada
@@ -200,6 +263,7 @@ regenera_vida = function()
     }
 }
 
+//desenho dos efeitos
 desenha_rachaduras = function()
 {
     //se a vida tiver cheia, n faz nada
@@ -253,9 +317,4 @@ desenha_brilho = function()
     {
         draw_sprite(brilho_sprite, brilho_frame, x, y);
     }
-}
-
-desenha_minerio = function()
-{
-    draw_sprite_ext(sprite_index, image_index, x, y, escala.xscale, escala.yscale, image_angle, image_blend, image_alpha);
 }

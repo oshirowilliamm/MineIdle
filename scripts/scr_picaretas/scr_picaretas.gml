@@ -49,16 +49,19 @@ function picareta_critico()
     return random(100) < upgrade_valor("chance_critico");
 }
 
-function picareta_dano(_critico)
+function picareta_dano(_critico, _stamina = true)
 {
     //calculando o dano
     var _dano = global.picareta.dano * (1 + upgrade_valor("dano_picareta") / 100);
     
     //se tiver stamina dano, recalcula o dano
-    var _stamina_max = global.stamina_max * (1 + upgrade_valor("stamina") / 100);
-    if (global.dados.stamina_atual <= _stamina_max * .2)
+    if (_stamina)
     {
-        _dano *= (1 + upgrade_valor("stamina_dano") / 100);
+        var _stamina_max = global.stamina_max * (1 + upgrade_valor("stamina") / 100);
+        if (global.dados.stamina_atual <= _stamina_max * .2)
+        {
+            _dano *= (1 + upgrade_valor("stamina_dano") / 100);
+        }
     }
     
     //se tiver critico, recalcula o dano

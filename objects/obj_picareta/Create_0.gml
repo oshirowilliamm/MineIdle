@@ -266,7 +266,7 @@ golpeia_bloco = function(_bloco)
         var _dano = picareta_dano(_critico);
         
         //aplicando dano
-        _bloco.recebe_dano(_dano, _critico);
+        _bloco.recebe_dano(_dano, _critico,, true);
         
         //efeito de numero (n tem no bloco explosivo)
         if (!_bloco.explosivo)
