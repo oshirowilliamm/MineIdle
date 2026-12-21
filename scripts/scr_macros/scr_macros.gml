@@ -12,7 +12,7 @@ global.debug = false;
 
 //posição de spawn do player
 #macro SPAWN_X_MINA 224
-#macro SPAWN_Y_MINA 288
+#macro SPAWN_Y_MINA 512
 
 #macro SPAWN_X_VILA 480
 #macro SPAWN_Y_VILA 832

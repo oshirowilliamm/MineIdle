@@ -31,15 +31,22 @@ descarrega_bloco = function()
 {
     //informações da camera
     var _vx = camera_get_view_x(view_camera[0]);
+    var _vy = camera_get_view_y(view_camera[0]);
     var _vw = camera_get_view_width(view_camera[0]);
+    var _vh = camera_get_view_height(view_camera[0]);
+    
+    //margens
+    var _margem_x = (MARGEM + 1) * BLOCO_WIDTH;
+    var _margem_y = (MARGEM + 1) * BLOCO_HEIGHT;
     
     //pegando inicio e fim da camera
-    var _margem = (MARGEM + 1) * BLOCO_WIDTH;
-    var _inicio = _vx - _margem;
-    var _fim    = _vx + _vw + _margem;
+    var _xinicio = _vx - _margem_x;
+    var _xfim    = _vx + _vw + _margem_x;
+    var _yinicio = _vy - _margem_y;
+    var _yfim    = _vy + _vh + _margem_y;
     
     //se ficar fora da camera, se destroi
-    if (x < _inicio || x > _fim)
+    if ((x < _xinicio || x > _xfim) || (y < _yinicio || y > _yfim))
     {
         instance_destroy();
     }

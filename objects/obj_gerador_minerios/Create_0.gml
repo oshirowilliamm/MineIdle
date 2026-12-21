@@ -1,10 +1,10 @@
- //posição inicial da primeira colunas
+//posição inicial da primeira colunas
 #macro X_INICIAL 336
 #macro Y_INICIAL 111
 
 //colunas e linhas
 #macro MAX_COLUNAS 60 
-#macro MAX_LINHAS 10
+#macro MAX_LINHAS 25
 
 //margem de visualização dos blocos
 #macro MARGEM 2 
@@ -25,6 +25,13 @@ for (var i = 0; i < MAX_COLUNAS; i++)
 {
     global.blocos_struct[i] = array_create(MAX_LINHAS, undefined);
 }
+
+//variaveis para atualizar os blocos
+coluna_inicio   = -1;
+coluna_fim      = -1;
+linha_inicio    = -1;
+linha_fim       = -1;
+
 
 
 
@@ -180,20 +187,36 @@ atualiza_blocos_visiveis = function()
 {
     //infos da camera
     var _vx = camera_get_view_x(view_camera[0]);
+    var _vy = camera_get_view_y(view_camera[0]);
     var _vw = camera_get_view_width(view_camera[0]);
+    var _vh = camera_get_view_height(view_camera[0]);
     
-    //colunas inicial e final
-    var _inicio = floor((_vx - X_INICIAL) / BLOCO_WIDTH) - MARGEM;
-    var _fim    = ceil((_vx + _vw - X_INICIAL) / BLOCO_WIDTH) + MARGEM
+    //colunas e linhas inicial e final
+    var _col_inicio = floor((_vx - X_INICIAL) / BLOCO_WIDTH) - MARGEM;
+    var _col_fim    = ceil((_vx + _vw - X_INICIAL) / BLOCO_WIDTH) + MARGEM;
+    var _row_inicio = floor((_vy - Y_INICIAL) / BLOCO_HEIGHT) - MARGEM;
+    var _row_fim    = ceil((_vy + _vh - Y_INICIAL) / BLOCO_HEIGHT) + MARGEM;
     
     //travando as colunas
-    _inicio = max(0, _inicio);
-    _fim    = min(MAX_COLUNAS - 1, _fim);
+    _col_inicio = max(0, _col_inicio);
+    _col_fim    = min(MAX_COLUNAS - 1, _col_fim);
+    _row_inicio = max(0, _row_inicio);
+    _row_fim    = min(MAX_LINHAS - 1, _row_fim);
+    
+    //se n mudou nada, nao faz nada
+    if (coluna_inicio == _col_inicio && coluna_fim == _col_fim && 
+        linha_inicio == _row_inicio && linha_fim == _row_fim) return;
+    
+    //guardando as colunas e linhas atuais
+    coluna_inicio   = _col_inicio;
+    coluna_fim      = _col_fim;
+    linha_inicio    = _row_inicio;
+    linha_fim       = _row_fim;
     
     //gerando os blocos
-    for (var i = _inicio; i <= _fim; i++)
+    for (var i = coluna_inicio; i <= coluna_fim; i++)
     {
-        for (var j = 0; j < MAX_LINHAS; j++)
+        for (var j = linha_inicio; j <= linha_fim; j++)
         {
             cria_bloco(i, j);
         }

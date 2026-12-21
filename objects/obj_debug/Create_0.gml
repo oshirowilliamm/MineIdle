@@ -628,6 +628,14 @@ if (!DEBUG_MODE)
             var _coluna = global.blocos_struct[c];
             for (var l = 0; l < array_length(_coluna); l++) _coluna[l] = undefined;
         }
+        //zera a faixa guardada do gerador, senão ele n recria os blocos
+        with (obj_gerador_minerios)
+        {
+            coluna_inicio = -1;
+            coluna_fim    = -1;
+            linha_inicio  = -1;
+            linha_fim     = -1;
+        }
         mapa_sujo = true;
         reseta_monitor();
         log_debug("Mina regenerada");

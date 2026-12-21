@@ -550,10 +550,12 @@ estado_desativado = function()
     
     ajusta_depth = function()
     {
+        //fora da mina
         if (!array_contains(global.rooms_mina, room))
         {
             depth = -y;
         }
+        //na mina
         else
         {
             depth = layer_get_depth("Tile_Parede") - 10;
