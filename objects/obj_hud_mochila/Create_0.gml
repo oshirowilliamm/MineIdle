@@ -31,6 +31,8 @@ porcentagem = function(_peso = peso_atual)
 
 avisa_cheia = function()
 {
+    if (global.jornada_aberta) return;
+    
     //se a mochila n tiver cheia, n tem aviso
     if (porcentagem() < 100) return;
     
@@ -136,7 +138,7 @@ estado_fechado = function()
     draw_sprite_ext(spr_mochila_fechada, 0, x_mochila, y_mochila, global.escala_hud, global.escala_hud, 0, c_white, 1);
     
     //quando tiver algum item na mochila, a mochila abre
-    if (global.mochila.peso_atual > 0)
+    if (array_length(global.mochila.itens) > 0)
     {
         frame = 0;
         estado = estado_abrindo;

@@ -49,8 +49,11 @@ pega_chances = function(_minerio, _col = MAX_COLUNAS)
         rocha2: _minerio.rocha2.chance * _upgrade_minerio,
         rocha3: _minerio.rocha3.chance * _upgrade_minerio,
         cristal: _minerio.cristal.chance * _upgrade_cristal,
-        explosivo: upgrade_valor("bloco_explosivo")
+        explosivo: 1
     }
+    
+    //bloco explosivo so aparece dps
+    if (global.dados.run_atual <= 5) _chances.explosivo = 0;
     
     //disposição dos minerios
     if (_col < MAX_COLUNAS / 4.6) _chances.rocha2 = 0;

@@ -90,8 +90,16 @@ aplica_velocidade = function()
         //pegando a direção q o player vai andar
         var _dir = point_direction(0, 0, _xaxis, _yaxis);
         
-        //aplicando as velocidades
+        //velocidade base
         var _spd = upgrade_valor("velocidade") * 1.2 / 100;
+        
+        //se tiver no limite, fica rapido
+        if (global.dados.stamina_atual <= global.stamina_limite)
+        {
+            _spd *= 1 + upgrade_valor("stamina_velocidade") / 100;
+        }
+        
+        //aplicando as velocidades de movimento
         hspd = lengthdir_x(_spd, _dir);
         vspd = lengthdir_y(_spd, _dir);
         

@@ -164,6 +164,32 @@ global.upgrades =
         soma_em:        "perde_menos"
     }),
     
+    stamina_velocidade: new cria_upgrade(
+    {
+        nome:           "Pressa I",
+        descricao:      "Você fica [cor_valor]20%[/] mais veloz quando a estamina tiver baixa",
+        sprite:         0,
+        cristal:        "b1_cristal",
+        custo_cristal:  20,
+        level_max:      5,
+        valor_base:     0,
+        incremento:     20,
+        sufixo:         "%"
+    }),
+    
+    stamina_dano: new cria_upgrade(
+    {
+        nome:           "Fúria Fofa I",
+        descricao:      "Seu dano aumenta em [cor_valor]20%[/] quando a estamina tiver baixa",
+        sprite:         0,
+        cristal:        "b1_cristal",
+        custo_cristal:  99999,
+        level_max:      5,
+        valor_base:     0,
+        incremento:     20,
+        sufixo:         "%"
+    }),
+    
     #endregion
     
     #region EQUIP (ferramentas e utilitários)
@@ -171,12 +197,12 @@ global.upgrades =
     mochila: new cria_upgrade(
     {
         nome:           "Mochila I",
-        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]15kg[/]",
+        descricao:      "Aumenta a [cor_mochila]capacidade da mochila[/] em [cor_valor]10kg[/]",
         sprite:         2,
         custo_base:     15,
         level_max:      10,
         valor_base:     30,
-        incremento:     15,
+        incremento:     10,
         sufixo:         "kg"
     }),
     
@@ -231,40 +257,50 @@ global.upgrades =
         soma_em:        "alcance_lanterna"
     }),
     
-    peso_pedra: new cria_upgrade(
+    peso_itens: new cria_upgrade(
     {
-        nome:           "Pedra Leve I",
-        descricao:      "Diminui o peso da Pedra em [cor_valor]50%[/]",
+        nome:           "Itens Leves I",
+        descricao:      "Diminui o peso dos itens em [cor_valor]0.5kg[/]",
         sprite:         16,
-        custo_base:     50,
-        level_max:      1,
+        custo_base:     40,
         valor_base:     0,
-        incremento:     50,
-        sufixo:         "%"
+        incremento:     .5
     }),
     
-    peso_cristal: new cria_upgrade(
+    peso_itens2: new cria_upgrade(
     {
-        nome:           "Cristal Leve I",
-        descricao:      "Diminui o peso do Cristal em [cor_valor]50%[/]",
-        sprite:         17,
-        custo_base:     99999,
-        level_max:      1,
+        nome:           "Itens Leves II",
+        descricao:      "Diminui o peso dos itens em [cor_valor]5kg[/]",
+        sprite:         16,
+        custo_base:     40,
         valor_base:     0,
-        incremento:     50,
-        sufixo:         "%"
+        incremento:     5,
+        soma_em:        "peso_itens"
     }),
     
     alcance_coleta: new cria_upgrade(
     {
-        nome:           "Ímã de Coleta",
-        descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]50%[/]",
+        nome:           "Ímã de Coleta I",
+        descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]100%[/]",
         sprite:         10,
         custo_base:     15,
-        level_max:      10,
+        level_max:      1,
         valor_base:     0,
-        incremento:     50,
+        incremento:     100,
         sufixo:         "%"
+    }),
+    
+    alcance_coleta2: new cria_upgrade(
+    {
+        nome:           "Ímã de Coleta II",
+        descricao:      "Aumenta o [cor_minerio]alcance de coleta[/] dos minérios em [cor_valor]200%[/]",
+        sprite:         10,
+        custo_base:     15,
+        level_max:      1,
+        valor_base:     0,
+        incremento:     200,
+        sufixo:         "%",
+        soma_em:        "alcance_coleta"
     }),
     
     botao_voltar: new cria_upgrade(
@@ -340,7 +376,7 @@ global.upgrades =
         descricao:      "Aumenta a [cor_picareta]velocidade da picareta[/] em [cor_valor]15%[/]",
         sprite:         3,
         cristal:        "b1_cristal",
-        custo_cristal:  99999,
+        custo_cristal:  50,
         level_max:      10,
         valor_base:     0,
         incremento:     15,
@@ -427,7 +463,7 @@ global.upgrades =
     
     drop_duplo: new cria_upgrade(
     {
-        nome:           "Mais Drops I",
+        nome:           "Drop Duplo I",
         descricao:      "Minério tem [cor_valor]5%[/] de chance de [cor_minerio]drop duplo[/]",
         sprite:         0,
         cristal:        "b1_cristal",
@@ -440,7 +476,7 @@ global.upgrades =
     
     drop_duplo2: new cria_upgrade(
     {
-        nome:           "Mais Drops II",
+        nome:           "Drop Duplo II",
         descricao:      "Minério tem [cor_valor]15%[/] de chance de [cor_minerio]drop duplo[/]",
         sprite:         0,
         cristal:        "b1_cristal",
@@ -461,19 +497,6 @@ global.upgrades =
         level_max:      10,
         valor_base:     0,
         incremento:     5,
-        sufixo:         "%"
-    }),
-    
-    stamina_dano: new cria_upgrade(
-    {
-        nome:           "Fúria Fofa I",
-        descricao:      "Ao chegar em 20% de sua [cor_stamina]estamina[/], seu [cor_picareta]dano[/] aumenta em [cor_valor]25%[/]",
-        sprite:         0,
-        cristal:        "b1_cristal",
-        custo_cristal:  99999,
-        level_max:      5,
-        valor_base:     0,
-        incremento:     25,
         sufixo:         "%"
     }),
     
@@ -538,24 +561,12 @@ global.upgrades =
         soma_em:        "mais_cristais"
     }),
     
-    bloco_explosivo: new cria_upgrade(
-    {
-        nome:           "Blocos Explosivos!",
-        descricao:      "[cor_picareta]Blocos explosivos[/] têm [cor_valor]1%[/] de chance de aparecer",
-        sprite:         0,
-        custo_base:     100,
-        level_max:      1,
-        valor_base:     0,
-        incremento:     1,
-        sufixo:         "%"
-    }),
-    
     minerio_moeda: new cria_upgrade(
     {
         nome:           "Minério Capitalista I",
         descricao:      "Aumenta a chance do minério deixar moedas em [cor_valor]1%[/]",
         sprite:         11,
-        custo_base:     99999,
+        custo_base:     100,
         valor_base:     0,
         incremento:     1
     }),

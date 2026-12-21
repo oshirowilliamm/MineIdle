@@ -1,4 +1,5 @@
 escala = new efeito_escala();
+image_alpha = 0;
 
 texto = "";
 scale = 4;
@@ -52,6 +53,6 @@ desenha = function()
 {
     selecao();
     
-    draw_sprite_ext(sprite_index, image_index, x, y, scale * escala.xscale, scale * escala.yscale, 0, c_white, 1);
-    texto_scribble(x, y, texto, 2 * escala.xscale, 2 * escala.yscale, 1, 1);
+    draw_sprite_ext(sprite_index, image_index, x, y, scale * escala.xscale, scale * escala.yscale, 0, c_white, image_alpha);
+    texto_scribble(x, y, texto, 2 * escala.xscale, 2 * escala.yscale, 1, 1,, image_alpha);
 }

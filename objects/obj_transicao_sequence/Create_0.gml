@@ -53,10 +53,10 @@ atualiza_posicao_sequence = function()
         }
         
         //atualizando a escala de acordo com o zoom
-        if (room == rm_upgrade && instance_exists(obj_camera))
+        if (room == rm_upgrade && instance_exists(obj_camera_zoom))
         {
-            layer_sequence_xscale(seq, camera_get_view_width(view_camera[0]) / obj_camera.cam_width);
-            layer_sequence_yscale(seq, camera_get_view_height(view_camera[0]) / obj_camera.cam_height);
+            layer_sequence_xscale(seq, camera_get_view_width(view_camera[0]) / obj_camera_zoom.cam_width);
+            layer_sequence_yscale(seq, camera_get_view_height(view_camera[0]) / obj_camera_zoom.cam_height);
         }
     }
 }

@@ -1,16 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"obj_camera_alvo",
+  "%Name":"obj_camera_zoom",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":2,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":4,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_camera_alvo",
+  "name":"obj_camera_zoom",
   "overriddenProperties":[],
   "parent":{
-    "name":"vila",
-    "path":"folders/vila.yy",
+    "name":"outros",
+    "path":"folders/upgrades/outros.yy",
   },
   "parentObjectId":null,
   "persistent":false,

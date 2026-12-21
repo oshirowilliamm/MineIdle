@@ -9,6 +9,7 @@
     {"name":"inst_862320_1","path":"rooms/rm_shop_picareta/rm_shop_picareta.yy",},
     {"name":"inst_52D15FBD","path":"rooms/rm_shop_picareta/rm_shop_picareta.yy",},
     {"name":"inst_43C78299","path":"rooms/rm_shop_picareta/rm_shop_picareta.yy",},
+    {"name":"inst_403873E8","path":"rooms/rm_shop_picareta/rm_shop_picareta.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -23,6 +24,7 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_voltar","path":"objects/obj_voltar/obj_voltar.yy",},"propertyId":{"name":"texto_tutorial","path":"objects/obj_voltar/obj_voltar.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"[\"Voltar\", \"Selecionar / Equipar / Comprar\"]",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_voltar","path":"objects/obj_voltar/obj_voltar.yy",},"propertyId":{"name":"sprite_tutorial","path":"objects/obj_voltar/obj_voltar.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"[spr_esc, spr_mouse_left]",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":16.0,"y":-16.0,},
+        {"$GMRInstance":"v4","%Name":"inst_403873E8","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_403873E8","objectId":{"name":"obj_camera","path":"objects/obj_camera/obj_camera.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":48.0,"y":-16.0,},
       ],"layers":[],"name":"HUD","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Itens","depth":100,"effectEnabled":true,"effectType":"none","gridX":8,"gridY":8,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Itens","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"Mesa","assets":[
@@ -56,7 +58,7 @@
   },
   "sequenceId":null,
   "views":[
-    {"hborder":300,"hport":720,"hspeed":-1,"hview":360,"inherit":false,"objectId":null,"vborder":160,"visible":true,"vspeed":-1,"wport":1280,"wview":640,"xport":0,"xview":0,"yport":0,"yview":0,},
+    {"hborder":300,"hport":1080,"hspeed":-1,"hview":360,"inherit":false,"objectId":null,"vborder":160,"visible":true,"vspeed":-1,"wport":1920,"wview":640,"xport":0,"xview":0,"yport":0,"yview":0,},
     {"hborder":32,"hport":768,"hspeed":-1,"hview":768,"inherit":false,"objectId":null,"vborder":32,"visible":false,"vspeed":-1,"wport":1366,"wview":1366,"xport":0,"xview":0,"yport":0,"yview":0,},
     {"hborder":32,"hport":768,"hspeed":-1,"hview":768,"inherit":false,"objectId":null,"vborder":32,"visible":false,"vspeed":-1,"wport":1366,"wview":1366,"xport":0,"xview":0,"yport":0,"yview":0,},
     {"hborder":32,"hport":768,"hspeed":-1,"hview":768,"inherit":false,"objectId":null,"vborder":32,"visible":false,"vspeed":-1,"wport":1366,"wview":1366,"xport":0,"xview":0,"yport":0,"yview":0,},

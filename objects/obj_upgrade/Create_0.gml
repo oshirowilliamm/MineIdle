@@ -48,6 +48,20 @@ busca_pai = function()
     }
 }
 
+pais_comprados = function()
+{
+    //verificando se os pais foram desbloqueados
+    for (var i = 0; i < array_length(pais); i++)
+    {
+        if (pais[i].dados.level_atual <= 0)
+        {
+            return false;
+        }
+    }
+    
+    return true;
+}
+
 checa_estado = function()
 {
     //se chegou no level maximo
@@ -63,20 +77,11 @@ checa_estado = function()
         {
             estado = "disponivel";
         }
-        //se tem, começa bloqueado
+        //se tem
         else
         {   
-            estado = "bloqueado";
-            
-            //se o pai dele foi comprado uma vez, fica disponivel
-            for (var i = 0; i < array_length(pais); i++)
-            {
-                if (pais[i].dados.level_atual > 0)
-                {
-                    estado = "disponivel";
-                    break;
-                }
-            }
+            //se os pais foram comprados, disponivel, se nao, bloqueado
+            estado = pais_comprados() ? "disponivel" : "bloqueado";
         }
     }
 }
@@ -128,13 +133,23 @@ efeitos_compra = function()
     alpha_brilho = 1;
     
     //outros
-    screenshake(5);
+    screenshake(10);
+}
+
+pais_revelados = function()
+{
+    for (var i = 0; i < array_length(pais); i++)
+    {
+        if (!pais[i].revelado) return false;
+    }
+    
+    return true;
 }
 
 efeito_cascata = function()
 {
     //linha crescendo
-    if (dados.level_atual > 0 && revelado)
+    if (pais_comprados() && pais_revelados())
     {
         progresso_linha = min(progresso_linha + progresso_spd, 1);
     }
@@ -143,13 +158,10 @@ efeito_cascata = function()
     if (!revelado)
     {
         //se a linha ja chegou, revela
-        for (var i = 0; i < array_length(pais); i++) 
+        if (progresso_linha >= .8)
         {
-            if (pais[i].progresso_linha >= .8)
-            {
-                revelado = true;
-                escala.squash(.2);
-            }
+            revelado = true;
+            escala.squash(.2);
         }
         
         //se eh o primeiro upgrade, tbm revela

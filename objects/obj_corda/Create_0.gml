@@ -1,6 +1,8 @@
 event_inherited();
 scribble_anim_wave(2, .1, .1);
 
+alpha = 0;
+
 //posição tela
 width  = display_get_gui_width();
 height = display_get_gui_height();
@@ -50,7 +52,7 @@ texto_minerios = function(_x, _y, _escala)
     if (array_length(global.mochila.itens) <= 0)
     {
         var _texto = "[wave][c_ltgrey]-- Mochila está vazia --[/]";
-        texto_scribble(_x, _y, _texto, _escala,, 1, 1);
+        texto_scribble(_x, _y, _texto, _escala,, 1, 1,, alpha);
         return;
     }
     
@@ -91,15 +93,18 @@ texto_minerios = function(_x, _y, _escala)
         var _texto = string("x{0}", formata_numero(_qtd[$ _item]));
         
         //desenhando
-        draw_sprite_ext(spr_minerios, _minerio.sprite, _xitem, _yitem, _escala + 2, _escala + 2, 0, c_white, 1);
-        texto_scribble(_xitem + 10, _yitem, _texto, _escala);
+        draw_sprite_ext(spr_minerios, _minerio.sprite, _xitem, _yitem, _escala + 2, _escala + 2, 0, c_white, alpha);
+        texto_scribble(_xitem + 10, _yitem, _texto, _escala,,,,, alpha);
     }
 }
 
 texto_coluna = function(_x, _y, _escala)
 {
+    var _texto = string("Jornada:                   {0}", global.dados.run_atual);
+    texto_scribble(_x, _y, _texto, _escala, _escala, 1, 1,, alpha);
+    
     var _texto = string("Profundidade:              {0}", global.coluna_run);
-    texto_scribble(_x, _y, _texto, _escala, _escala, 1, 1);
+    texto_scribble(_x, _y + 70, _texto, _escala, _escala, 1, 1,, alpha);
 }
 
 texto_tempo = function(_x, _y, _escala)
@@ -116,7 +121,7 @@ texto_tempo = function(_x, _y, _escala)
     var _txt_ms  = string_replace_all(string_format(_ms, 2, 0), " ", "0");
     
     var _tempo = string("Tempo:             {0}:{1}:{2}", _txt_min, _txt_seg, _txt_ms);
-    texto_scribble(_x, _y, _tempo, _escala, _escala, 1, 1);
+    texto_scribble(_x, _y, _tempo, _escala, _escala, 1, 1,, alpha);
 }
 
 botoes = function(_x, _y)
@@ -141,17 +146,17 @@ infos = function()
     var _escala = 2; 
     
     //titulo
-    texto_scribble(width / 2, 130, "Resumo da Jornada", _escala + 2, _escala + 2, 1, 1);
+    texto_scribble(width / 2, 130, "Resumo da Jornada", _escala + 2, _escala + 2, 1, 1,, alpha);
     
     var _x = width / 2;
     var _y = 400;
     
     texto_minerios(_x, _y, _escala);
-    _y += 200;
+    _y += 130;
     texto_coluna(_x, _y, _escala);
-    _y += 100;
-    texto_tempo(_x, _y, _escala);
     _y += 150;
+    texto_tempo(_x, _y, _escala);
+    _y += 200;
     botoes(_x - 120, _y);
 }
 
@@ -162,11 +167,11 @@ desenha_tela = function()
     
     //desenhando blur
     shader_set(sh_blur);
-    draw_surface_stretched(application_surface, 0, 0, width, height);
+    draw_surface_stretched_ext(application_surface, 0, 0, width, height, c_white, alpha);
     shader_reset();
     
     //desenhando retangulo preto
-    draw_set_alpha(.5);
+    draw_set_alpha(alpha / 2);
     draw_set_colour(c_black);
     draw_rectangle(0, 0, width, height, false);
     draw_set_colour(c_white);

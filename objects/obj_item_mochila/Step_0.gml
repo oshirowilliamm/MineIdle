@@ -16,25 +16,26 @@ if (y >= y_dest)
     	//efeito
         escala.squash(1.5, .5);
         
-        if (global.jornada_aberta) break;
-        
         //efeito de texto voador
         var _x = x_mochila + 120;
         var _y = y_mochila + 30;
         
-        //se n tem texto, cria um novo
-        if (!instance_exists(texto_voador))
+        if (other.peso > 0)
         {
-            texto_voador = instance_create_depth(_x, _y, -9999, obj_efx_numero_somando);
-            texto_voador.scale = 2;
-            peso_voador  = 0;
+            //se n tem texto, cria um novo
+            if (!instance_exists(texto_voador))
+            {
+                texto_voador = instance_create_depth(_x, _y, -9999, obj_efx_numero_somando);
+                texto_voador.scale = 2;
+                peso_voador  = 0;
+            }
+            
+            //aplicando texto e efeito
+            peso_voador += other.peso;
+            var _casas = frac(peso_voador) == 0 ? 0 : 1;
+            texto_voador.texto = string("[wave]+{0}kg[/]", string_format(peso_voador, 1, _casas));
+            texto_voador.reinicia(_x, _y);
         }
-        
-        //aplicando texto e efeito
-        peso_voador += other.peso;
-        var _casas = frac(peso_voador) == 0 ? 0 : 1;
-        texto_voador.texto = string("[wave]+{0}kg[/]", string_format(peso_voador, 1, _casas));
-        texto_voador.reinicia(_x, _y);
         
         //som
         var _sons = choose(snd_item_mochila0, snd_item_mochila1);

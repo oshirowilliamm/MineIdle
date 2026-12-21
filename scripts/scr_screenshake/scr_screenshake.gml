@@ -1,3 +1,6 @@
+global.shake_x = 0;
+global.shake_y = 0;
+
 function screenshake(_shake)
 {
     //se n existe, cria
@@ -9,7 +12,7 @@ function screenshake(_shake)
     //colocando o valor do shake
     with (obj_screenshake) 
     {
-        if (_shake > shake)
+    	if (_shake > shake)
         {
             shake = _shake;
         }

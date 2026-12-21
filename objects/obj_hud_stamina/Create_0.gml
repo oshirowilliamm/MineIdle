@@ -18,9 +18,10 @@ cor_base = cor_stamina;
 cor_atual = cor_base;
 
 //variaveis da borda vermelha
-limite_borda = 30;
 fase = 0
 alpha = 0;
+
+
 
 
 
@@ -61,7 +62,7 @@ efeito_squash_stamina = function(_blocos)
 efeito_cor = function()
 {
     //ficando vermelho
-    var _forca = clamp(1 - global.dados.stamina_atual / limite_borda, 0, 1);
+    var _forca = clamp(1 - global.dados.stamina_atual / (global.stamina_limite + 10), 0, 1);
     cor_base = merge_colour(cor_stamina, cor_negativo, _forca);
     
     //cor_atual
@@ -86,7 +87,7 @@ efeito_shake = function()
     var _shake = 0;
     
     //começa a tremer
-    if (global.dados.stamina_atual <= limite_borda)
+    if (global.dados.stamina_atual <= global.stamina_limite)
     {
         _shake = random_range(-2, 2);
     }
@@ -135,8 +136,10 @@ desenha_stamina = function()
     if (!array_contains(global.rooms_mina, room)) return;
     
     //pegando valor da stamina descendo em blocos
-    var _blocos     = ceil(global.dados.stamina_atual / 5);
-    var _stamina    = global.dados.stamina_atual / stamina_max;
+    var _passo      = .05;
+    var _fracao     = global.dados.stamina_atual / stamina_max;
+    var _blocos     = ceil(_fracao / _passo);
+    var _stamina    = min(_blocos * _passo, 1);
     stamina_desenhada = lerp(stamina_desenhada, _stamina, .1);
     
     //efeitos
@@ -158,7 +161,7 @@ desenha_stamina = function()
     
     //desenhando a barra
     draw_sprite_stretched(spr_barra_stamina, 1, _x, _y, _width, _height);
-    //draw_sprite_stretched_ext(spr_barra_stamina, 3, _x, _y, _width * stamina_branca, _height, c_white, 1);
+    draw_sprite_stretched_ext(spr_barra_stamina, 3, _x, _y, _width * stamina_branca, _height, c_white, 1);
     draw_sprite_stretched_ext(spr_barra_stamina, 2, _x, _y, _width * stamina_desenhada, _height, cor_atual, 1);
     draw_sprite_stretched(spr_barra_stamina, 0, _x, _y, _width, _height);
     
@@ -175,9 +178,9 @@ borda_vermelha = function()
         alpha = lerp(alpha, 0, .05);
     }
     //estamina acabando, começa o pulso
-    else if (global.dados.stamina_atual <= limite_borda)
+    else if (global.dados.stamina_atual <= global.stamina_limite)
     {
-        var _forca  = 1 - global.dados.stamina_atual / limite_borda;
+        var _forca  = 1 - global.dados.stamina_atual / global.stamina_limite;
         var _vel    = 160 - _forca * 20;
         fase        += 15 / _vel;
         var _onda   = (sin(fase) + 1) / 2;

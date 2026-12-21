@@ -94,7 +94,7 @@ atualiza_dano_atraso = function()
     }
 }
 
-impacto = function(_dano, _picareta)
+aplica_impacto = function(_dano, _picareta)
 {
     if (!_picareta) return
     
@@ -148,7 +148,7 @@ recebe_dano = function(_dano, _critico = false, _som = true, _picareta = false)
         }
         
         //efeitos
-        screenshake(2);
+        screenshake(1);
         escala.squash(.8);
         return;
     }
@@ -158,7 +158,7 @@ recebe_dano = function(_dano, _critico = false, _som = true, _picareta = false)
     
     //tirando vida
     vida -= _dano;
-    impacto(_dano, _picareta);
+    aplica_impacto(_dano, _picareta);
     
     //tempo de regeneração
     timer_regen = tempo_regen;
@@ -168,7 +168,7 @@ recebe_dano = function(_dano, _critico = false, _som = true, _picareta = false)
     
     //efeitos
     som_bloco(_som);
-    screenshake(2);
+    screenshake(1);
     escala.squash(.8);
     aplica_efeito_brilho(_critico ? cor_negativo : c_white);
 }
@@ -236,7 +236,7 @@ morre = function()
         
         //efeitos
         toca_som(snd_bloco_destruindo, .1);
-        screenshake(5);
+        screenshake(3);
         
         //dropando item
         cria_drop();

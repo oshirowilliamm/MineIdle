@@ -8,23 +8,7 @@ global.mochila =
 //funções da mochila
 function item_peso(_item)
 {
-    var _peso;
-    
-    //se for pedra
-    if (global.minerios[$ _item].tipo == "pedra")
-    {
-        _peso = global.minerios[$ _item].peso * (1 - upgrade_valor("peso_pedra") / 100);
-    }
-    //se for cristal
-    else if (global.minerios[$ _item].tipo == "cristal")
-    {
-        _peso = global.minerios[$ _item].peso * (1 - upgrade_valor("peso_cristal") / 100);
-    }
-    //se for rocha
-    else
-    {
-        _peso = global.minerios[$ _item].peso;
-    }
+    var _peso = global.minerios[$ _item].peso - upgrade_valor("peso_itens");
     
     return max(_peso, 0);
 }

@@ -9,6 +9,8 @@ with (obj_upgrade)
     {
     	var _filho = filhos[i];
         
+        if (!_filho.pais_comprados()) continue;
+        
         other.desenha_linha(id, _filho);
     }
 }

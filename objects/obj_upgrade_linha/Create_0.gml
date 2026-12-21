@@ -70,7 +70,7 @@ desenha_linha = function(_pai, _filho)
     
     //tamanho
     var _tam = _dist - _raio_pai - _raio_filho - margem * 2;
-    _tam *= _pai.progresso_linha;
+    _tam *= _filho.progresso_linha;
     var _yscale = _tam / sprite_height;
     
     //desenhando linha
