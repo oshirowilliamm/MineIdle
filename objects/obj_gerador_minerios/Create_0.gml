@@ -3,7 +3,7 @@
 #macro Y_INICIAL 111
 
 //colunas e linhas
-#macro MAX_COLUNAS 60 
+#macro MAX_COLUNAS 50 
 #macro MAX_LINHAS 25
 
 //margem de visualização dos blocos
@@ -49,7 +49,7 @@ pega_chances = function(_minerio, _col = MAX_COLUNAS)
         rocha2: _minerio.rocha2.chance * _upgrade_minerio,
         rocha3: _minerio.rocha3.chance * _upgrade_minerio,
         cristal: _minerio.cristal.chance * _upgrade_cristal,
-        explosivo: 1
+        explosivo: .5
     }
     
     //bloco explosivo so aparece dps

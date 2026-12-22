@@ -24,3 +24,8 @@ global.modo_venda = global.modos[global.modo_atual];
 
 //tela da jornada aberta
 global.jornada_aberta = false;
+
+//zoom dos upgrades
+global.zoom_niveis = [.2, .5, 1, 2, 3];
+global.indice_zoom = 2;
+global.zoom_upgrade = global.zoom_niveis[global.indice_zoom];

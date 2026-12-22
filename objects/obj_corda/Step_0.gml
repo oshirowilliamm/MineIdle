@@ -1,1 +1,1 @@
-alpha = global.jornada_aberta ? lerp(alpha, 1, .1) : 0;
+alpha = global.jornada_aberta ? lerp(alpha, 1, .05) : 0;

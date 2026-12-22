@@ -169,8 +169,7 @@ global.upgrades =
         nome:           "Pressa I",
         descricao:      "Você fica [cor_valor]20%[/] mais veloz quando a estamina tiver baixa",
         sprite:         0,
-        cristal:        "b1_cristal",
-        custo_cristal:  20,
+        custo_base:     20,
         level_max:      5,
         valor_base:     0,
         incremento:     20,
@@ -321,12 +320,12 @@ global.upgrades =
     dano_picareta: new cria_upgrade(
     {
         nome:           "Dano da Picareta I",
-        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]30%[/]",
+        descricao:      "Aumenta o [cor_picareta]dano da picareta[/] em [cor_valor]15%[/]",
         sprite:         3,
-        custo_base:     25,
+        custo_base:     20,
         aumento_custo:  1.5,
         valor_base:     0,
-        incremento:     30,
+        incremento:     15,
         sufixo:         "%"
     }),
     
@@ -402,23 +401,23 @@ global.upgrades =
         descricao:      "Aumenta a chance do impacto em [cor_valor]2%[/].",
         sprite:         3,
         cristal:        "b1_cristal",
-        custo_cristal:  5,
+        custo_cristal:  2,
         level_max:      10,
         valor_base:     10,
-        incremento:     1,
+        incremento:     2,
         sufixo:         "%"
     }),
     
     impacto_dano: new cria_upgrade(
     {
         nome:           "Dano do Impacto I",
-        descricao:      "Aumenta o dano do impacto em [cor_valor]10%[/].",
+        descricao:      "Aumenta o dano do impacto em [cor_valor]50%[/].",
         sprite:         3,
         cristal:        "b1_cristal",
         custo_cristal:  5,
         level_max:      10,
-        valor_base:     20,
-        incremento:     10,
+        valor_base:     0,
+        incremento:     50,
         sufixo:         "%"
     }),
     
@@ -467,7 +466,7 @@ global.upgrades =
         descricao:      "Minério tem [cor_valor]5%[/] de chance de [cor_minerio]drop duplo[/]",
         sprite:         0,
         cristal:        "b1_cristal",
-        custo_cristal:  5,
+        custo_cristal:  2,
         level_max:      10,
         valor_base:     0,
         incremento:     5,
@@ -624,7 +623,7 @@ global.upgrades =
         descricao:      "Desbloqueia a [rainbow]Loja de Picaretas[/]",
         sprite:         0,
         cristal:        "b1_cristal",
-        custo_cristal:  20,
+        custo_cristal:  30,
         level_max:      1,
         valor_base:     0,
         incremento:     1

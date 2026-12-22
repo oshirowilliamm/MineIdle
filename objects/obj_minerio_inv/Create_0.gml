@@ -122,7 +122,6 @@ interage_shop = function()
         //efeitos
         escala_efeito.squash(.6, 1.4);
         y_efeito = ystart - 30;
-        screenshake(.5);
         obj_balanca.aplica_efeitos();
     }
 }

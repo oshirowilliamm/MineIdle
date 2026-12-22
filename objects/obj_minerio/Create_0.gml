@@ -16,7 +16,7 @@ vida = dados.vida;
 max_vida = dados.vida;
 
 //tempo pra regeneração
-tempo_regen = 7 * FPS;
+tempo_regen = 10 * FPS;
 timer_regen = tempo_regen;
 
 //brilhinho
@@ -94,7 +94,7 @@ atualiza_dano_atraso = function()
     }
 }
 
-aplica_impacto = function(_dano, _picareta)
+aplica_impacto = function(_picareta)
 {
     if (!_picareta) return
     
@@ -128,7 +128,7 @@ aplica_impacto = function(_dano, _picareta)
             if (_bloco == noone || _bloco.dados.picareta > global.nivel_picareta) continue;
             
             //aplicando dano
-            var _damage = _dano * (upgrade_valor("impacto_dano") / 100);
+            var _damage = 10 * ( 1 + upgrade_valor("impacto_dano") / 100);
             _bloco.dano_atraso += _damage;
             _bloco.timer_atraso = ceil(_dist * 4);
         }
@@ -158,7 +158,7 @@ recebe_dano = function(_dano, _critico = false, _som = true, _picareta = false)
     
     //tirando vida
     vida -= _dano;
-    aplica_impacto(_dano, _picareta);
+    aplica_impacto(_picareta);
     
     //tempo de regeneração
     timer_regen = tempo_regen;

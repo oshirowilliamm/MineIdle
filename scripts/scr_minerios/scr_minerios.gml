@@ -10,11 +10,18 @@ function cria_minerio(_info) constructor
     vida            = _info[$ "vida"] ?? 0;
     tempo_refina    = _info[$ "tempo_refina"] ?? 0;
     picareta        = _info[$ "picareta"] ?? 0;
+    eh_pedra        = _info[$ "eh_pedra"] ?? false;
     
     //calcula o valor de venda
     static get_valor = function()
     {
-        var _valor = valor * (1 + upgrade_valor("valor_minerio") / 100);
+        var _valor = valor;
+        
+        //se for minerio, aplica o valor minerio
+        if (!eh_pedra)
+        {
+            _valor = valor * (1 + upgrade_valor("valor_minerio") / 100);
+        }
         
         return ceil(_valor);
     }
@@ -34,6 +41,7 @@ global.minerios =
         valor:          2,
         peso:           1,
         vida:           50,
+        eh_pedra:       true
     }),
     
     b1_rocha1: new cria_minerio(

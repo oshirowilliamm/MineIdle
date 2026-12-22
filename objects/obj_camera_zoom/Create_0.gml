@@ -5,9 +5,6 @@ cam_width = camera_get_view_width(cam);
 cam_height  = camera_get_view_height(cam);
 
 //zoom
-zooms = [.2, .5, 1, 2, 3];
-indice = 2;
-zoom_atual = zooms[indice];
 zoom_speed = .15; //speed do lerp do zoom
 
 //arrastar
@@ -26,8 +23,8 @@ centraliza_camera = function()
     if (instance_exists(obj_upgrade))
     {
         //pegando o tamanho da cam
-        var _w = cam_width * zoom_atual;
-        var _h = cam_height * zoom_atual;
+        var _w = cam_width * global.zoom_upgrade;
+        var _h = cam_height * global.zoom_upgrade;
         
         //centralizando
         var _x, _y;
@@ -63,16 +60,16 @@ processa_zoom = function()
     if (_scroll != 0)
     {
         //aplicando o zoom
-        indice += _scroll;
-        indice = clamp(indice, 0, array_length(zooms) - 1);
+        global.indice_zoom += _scroll;
+        global.indice_zoom = clamp(global.indice_zoom, 0, array_length(global.zoom_niveis) - 1);
     }
     
     //suavizando o zoom
-    zoom_atual = lerp(zoom_atual, zooms[indice], zoom_speed);
+    global.zoom_upgrade = lerp(global.zoom_upgrade, global.zoom_niveis[global.indice_zoom], zoom_speed);
     
     //novo tamanho do view
-    var _novo_w = cam_width * zoom_atual;
-    var _novo_h = cam_height  * zoom_atual;
+    var _novo_w = cam_width * global.zoom_upgrade;
+    var _novo_h = cam_height  * global.zoom_upgrade;
     
     //posicao relativa do mouse na tela (0.0 a 1.0)
     var _porc_x = window_mouse_get_x() / window_get_width();
@@ -156,8 +153,8 @@ camera_funcionamento = function()
     var _y_final = clamp(_pos.y, 0, room_height - _zoom.height);
     
     //valor do shake
-    shake_x = round(global.shake_x * zoom_atual);
-    shake_y = round(global.shake_y * zoom_atual);
+    shake_x = round(global.shake_x * global.zoom_upgrade);
+    shake_y = round(global.shake_y * global.zoom_upgrade);
     
     //aplicação na camera
     camera_set_view_size(cam, round(_zoom.width), round(_zoom.height));

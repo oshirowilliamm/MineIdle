@@ -1,3 +1,10 @@
+//posição do sapo
+alvo_x = noone;
+alvo_y = noone;
+
+//margem da camera
+margem = 10;
+
 //offset da camera
 altura = 30;
 
@@ -9,7 +16,6 @@ zoom = .8;
 foco = 0;
 
 
-
 segue_player = function()
 {
     if (!instance_exists(obj_player)) return;
@@ -18,11 +24,23 @@ segue_player = function()
     var _destino = global.refinacao_aberta ? 1 : 0;
     foco = lerp(foco, _destino, .05);
     
-    //ponto A: camera normal no sapo
-    var _x = clamp(obj_player.x - cam_width / 2, 0, room_width - cam_width);
-    var _y = clamp(obj_player.y - altura - cam_height / 2, 0, room_height - cam_height);
+    //camera normal no sapo
+    var _px = obj_player.x;
+    var _py = obj_player.y - altura;
     
-    //ponto B: camera na lesma, ja com o tamanho final
+    if (alvo_x == noone)
+    {
+        alvo_x = _px;
+        alvo_y = _py;
+    }
+    
+    alvo_x = clamp(alvo_x, _px - margem, _px + margem);
+    alvo_y = clamp(alvo_y, _py - margem, _py + margem);
+    
+    var _x = clamp(alvo_x - cam_width / 2, 0, room_width - cam_width);
+    var _y = clamp(alvo_y - cam_height / 2, 0, room_height - cam_height);
+    
+    //camera na lesma
     if (instance_exists(obj_lesma))
     {
         var _w = cam_width * zoom;
@@ -43,10 +61,12 @@ segue_player = function()
 
 atualiza_camera = function()
 {
+    //camera no player
     if (array_contains(global.rooms_mina, room) || room == rm_vila)
     {
         segue_player();
     }
+    //camera sem seguir ngm
     else
     {
         var _x = (room_width / cam_width) / 2;

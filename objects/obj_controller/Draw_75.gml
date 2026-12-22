@@ -1,6 +1,9 @@
 //tela de jornada
 with (obj_corda) desenha_tela();
 
+//transicao
+with (obj_transicao) desenha_transicao();
+
 //desenhando cursor
 var _onda = (sin(5 * current_time / 1000)) * .2;
 var _scale = global.cursor == 1 ? 2 + _onda : 2;
